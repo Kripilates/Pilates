@@ -3847,7 +3847,7 @@ function showAutoTrain(opts={}){
   const totalItems=dayObj.items.length*workoutTotalSets;
   const doneItems=workoutFinalStretch ? totalItems : (workoutCurrentSet-1)*dayObj.items.length + currentExercise;
   const progress=Math.min(100, Math.round((doneItems/Math.max(1,totalItems))*100));
-  const isSideSwitch = !workoutFinalStretch && info.side && !isAlternatingExercise(k,dose) && workoutPhase==='switch';
+  const isSideSwitch = info.side && !isAlternatingExercise(k,dose) && workoutPhase==='switch';
   const isTimedActive = ['prep','switch','roundRest'].includes(workoutPhase) || (info.timed && ['left','right','work'].includes(workoutPhase));
   const isConfirm = workoutPhase==='confirm';
   const isRepWork = !info.timed && ['work','left','right'].includes(workoutPhase);
