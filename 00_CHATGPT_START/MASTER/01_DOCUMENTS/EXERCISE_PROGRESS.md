@@ -15,7 +15,7 @@ Zdroj pravdy: aktuální `data.js`, `exercise-lifecycle.js`, runtime mapy v `app
 - ACTIVE Guide: **63/63**
 - ACTIVE Step: **63/63**
 - ACTIVE Muscle Card: **63/63**
-- ACTIVE MP4: **12/63**
+- ACTIVE MP4: **13/63**
 
 `✓` znamená, že runtime cesta existuje a cílový soubor byl fyzicky nalezen. `✓ reuse` znamená, že END vědomě používá START. Kódy `D25P` nebo `2AP` označují závěrečné protažení dne či Spešlu. Spešly: 1 = Břicho + pas, 2 = Nohy + hýždě, 3 = Horní část těla.
 
@@ -42,7 +42,7 @@ Klasifikace:
 - **C — statický cvik:** dávka je výdrž v jedné poloze; MP4 není potřebná.
 - **D — protažení a mobilita:** rozděleno na dynamické provedení, kde animace pomůže, a statickou výdrž, kde MP4 není potřebná.
 
-### A. Hotová MP4 animace — 12
+### A. Hotová MP4 animace — 13
 
 | ID | Zobrazovaný název | START | HERO | END | Guide | Step | Muscle | MP4 | 30denní program | Spešly | Použití celkem | Priorita |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---:|---|
@@ -55,15 +55,15 @@ Klasifikace:
 | `bird` | Bird Dog | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 4× (D3, D4, D10, D25) | 2× (1B, 3B) | 6 | HOTOVO |
 | `clam` | Clamshell | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 5× (D1, D4, D12, D19, D26) | 1× (2A) | 6 | HOTOVO |
 | `deadbug` | Dead Bug | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 5× (D2, D9, D16, D27, D29) | 1× (1A) | 6 | HOTOVO |
+| `chest_fly` | Rozpažování s činkami vleže | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 5× (D3, D11, D17, D24, D30) | 1× (3A) | 6 | HOTOVO |
 | `dumbbell_pullover` | Pullover s činkou | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 3× (D4, D11, D25) | 3× (3A, 3B, 3C) | 6 | HOTOVO |
 | `standing_side_bend` | Úklony do stran ve stoje | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 5× (D4, D11, D20, D25, D30) | 1× (1B) | 6 | HOTOVO |
 | `hip` | Most | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 4× (D1, D15, D19, D29) | 1× (2A) | 5 | HOTOVO |
 
-### B. Dynamické cviky bez MP4 — 36
+### B. Dynamické cviky bez MP4 — 35
 
 | ID | Zobrazovaný název | START | HERO | END | Guide | Step | Muscle | MP4 | 30denní program | Spešly | Použití celkem | Priorita |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---:|---|
-| `chest_fly` | Rozpažování s činkami vleže | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 5× (D3, D11, D17, D24, D30) | 1× (3A) | 6 | VYSOKÁ |
 | `chest_press` | Tlaky s činkami vleže | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 4× (D4, D10, D18, D24) | 2× (3A, 3C) | 6 | VYSOKÁ |
 | `frog` | Frog Pumps | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 4× (D5, D12, D22, D26) | 2× (2A, 2C) | 6 | VYSOKÁ |
 | `heeltaps` | Dotyky pat | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 4× (D6, D16, D23, D30) | 2× (1A, 1C) | 6 | VYSOKÁ |
@@ -132,31 +132,30 @@ Klasifikace:
 
 ## Stav animací a doporučené pořadí
 
-- Hotové animace: **12**
-- ACTIVE cviky bez MP4 celkem: **51**
-- Skutečně chybějící potřebné animace: **39** (dynamické cviky B + dynamická mobilita D1)
+- Hotové animace: **13**
+- ACTIVE cviky bez MP4 celkem: **50**
+- Skutečně chybějící potřebné animace: **38** (dynamické cviky B + dynamická mobilita D1)
 - Bez potřeby MP4: **12** (statické cviky C + statická protažení D2)
 
 Priorita vychází z charakteru pohybu a počtu zařazení: vysoká = 5+ použití, střední = 2–4, nízká = 0–1. U shodné priority je pořadí podle četnosti.
 
 ### VYSOKÁ
 
-1. `chest_fly` — Rozpažování s činkami vleže (30 dní 5×, Spešly 1×, celkem 6×)
-2. `chest_press` — Tlaky s činkami vleže (30 dní 4×, Spešly 2×, celkem 6×)
-3. `frog` — Frog Pumps (30 dní 4×, Spešly 2×, celkem 6×)
-4. `heeltaps` — Dotyky pat (30 dní 4×, Spešly 2×, celkem 6×)
-5. `rainbow` — Zanožování do oblouku (30 dní 4×, Spešly 2×, celkem 6×)
-6. `russian` — Rotace trupu v sedu (30 dní 4×, Spešly 2×, celkem 6×)
-7. `standing_oblique` — Boční zkracovačky ve stoji (30 dní 4×, Spešly 2×, celkem 6×)
-8. `bicycle` — Bicycle Crunch (30 dní 4×, Spešly 1×, celkem 5×)
-9. `knee_pushup` — Kliky na kolenou (30 dní 3×, Spešly 2×, celkem 5×)
-10. `legraises` — Zvedání nohou (30 dní 4×, Spešly 1×, celkem 5×)
-11. `plie` — Plié dřep (30 dní 3×, Spešly 2×, celkem 5×)
-12. `raise` — Upažování s činkami (30 dní 2×, Spešly 3×, celkem 5×)
-13. `rollup` — Rolování do sedu (30 dní 4×, Spešly 1×, celkem 5×)
-14. `sidekick` — Side Kick (30 dní 4×, Spešly 1×, celkem 5×)
-15. `sideplank_reach` — Boční prkno s rotací (30 dní 3×, Spešly 2×, celkem 5×)
-16. `triceps_kickback` — Triceps Kickback (30 dní 3×, Spešly 2×, celkem 5×)
+1. `chest_press` — Tlaky s činkami vleže (30 dní 4×, Spešly 2×, celkem 6×)
+2. `frog` — Frog Pumps (30 dní 4×, Spešly 2×, celkem 6×)
+3. `heeltaps` — Dotyky pat (30 dní 4×, Spešly 2×, celkem 6×)
+4. `rainbow` — Zanožování do oblouku (30 dní 4×, Spešly 2×, celkem 6×)
+5. `russian` — Rotace trupu v sedu (30 dní 4×, Spešly 2×, celkem 6×)
+6. `standing_oblique` — Boční zkracovačky ve stoji (30 dní 4×, Spešly 2×, celkem 6×)
+7. `bicycle` — Bicycle Crunch (30 dní 4×, Spešly 1×, celkem 5×)
+8. `knee_pushup` — Kliky na kolenou (30 dní 3×, Spešly 2×, celkem 5×)
+9. `legraises` — Zvedání nohou (30 dní 4×, Spešly 1×, celkem 5×)
+10. `plie` — Plié dřep (30 dní 3×, Spešly 2×, celkem 5×)
+11. `raise` — Upažování s činkami (30 dní 2×, Spešly 3×, celkem 5×)
+12. `rollup` — Rolování do sedu (30 dní 4×, Spešly 1×, celkem 5×)
+13. `sidekick` — Side Kick (30 dní 4×, Spešly 1×, celkem 5×)
+14. `sideplank_reach` — Boční prkno s rotací (30 dní 3×, Spešly 2×, celkem 5×)
+15. `triceps_kickback` — Triceps Kickback (30 dní 3×, Spešly 2×, celkem 5×)
 
 ### STŘEDNÍ
 
@@ -187,12 +186,19 @@ Priorita vychází z charakteru pohybu a počtu zařazení: vysoká = 5+ použit
 8. `side_plank_knee_drive` — Boční prkno s přitažením kolena (30 dní 0×, Spešly 0×, celkem 0×)
 9. `spine` — Protažení páteře v sedu (30 dní 0×, Spešly 0×, celkem 0×)
 
+## Ověřené poznatky z animace `chest_fly`
+
+- Použitý workflow: **Kling 2.6 Motion Control**, výstup **720p**, režim **Matches Image**.
+- Při překrývání končetin ve START může být vhodnější použít HERO jako výchozí Character Image.
+- Pohybová reference může vést sekvenci **HERO → START → HERO**; finální runtime střih se následně připraví jako **START → HERO → START**.
+- Kritické biomechanické požadavky je nutné uvést už v prvním animačním promptu.
+
 ## Nesrovnalosti opravené v dokumentaci
 
 - Předchozí dokument uváděl 53 ACTIVE / 7 DRAFT / 1 INACTIVE; aktuální canonical lifecycle je 63 / 1 / 6.
 - Předchozí OPEN statusy Muscle Cards již neodpovídaly runtime: všech 63 ACTIVE cviků má platné mapování na fyzicky existující Muscle Card.
 - Starý OPEN úkol pro Guide/Step u `kneeling_hip_extension` je uzavřen; oba soubory existují a runtime je používá.
-- Runtime obsahuje 12 platných MP4 mapování; všechna míří na fyzicky existující soubory a žádné nepatří neaktivnímu cviku.
+- Runtime obsahuje 13 platných MP4 mapování; všechna míří na fyzicky existující soubory a žádné nepatří neaktivnímu cviku.
 - DRAFT `banded_frog_pump` a všech šest INACTIVE cviků nejsou součástí programu ani Spešlů.
 
 ## Metoda auditu
