@@ -1,136 +1,204 @@
-# EXERCISE PROGRESS — aktivní obrazové karty
+# EXERCISE PROGRESS — runtime, assety a animace
 
-Aktualizováno: 2026-10-07
-Režim: audit skutečně aktivních ID z `data.js` a aktivního mapování z `app.js`.
-Rozhodující MASTER prostředí: `00_CHATGPT_START/MASTER/02_REFERENCES/ENVIRONMENT/MOOVKA_MASTER_ENVIRONMENT_v02.png`.
+Aktualizováno: 2026-12-01
 
-## Jak číst stav
+Zdroj pravdy: aktuální `data.js`, `exercise-lifecycle.js`, runtime mapy v `app.js` a fyzicky existující soubory v repozitáři. Staré ruční statusy OPEN nebyly přebírány.
 
-- **SOURCE stav** hodnotí fyzickou existenci, schválení a prostředí SOURCE; není
-  totéž co funkční runtime cesta.
-- **Mapping/runtime problém** znamená, že SOURCE může fyzicky existovat, ale
-  `data.js` nebo `app.js` ukazuje na starý, chybně pojmenovaný nebo neexistující
-  soubor.
-- **MISSING SOURCE** se použije až po kontrole složky cviku, unversioned variant,
-  case, přípony, reuse a aktivního mappingu.
-- **END = START** a **HERO = START** jsou exact reuse, nikoli chybějící fáze;
-  samostatný duplicitní PNG se nevytváří.
-- **Guide/Step HOTOVO** popisuje existující schválenou strukturu. Při výměně
-  SOURCE se panely/kroky automaticky nemění.
-- **Muscle Card OPEN/K DOLADĚNÍ** znamená, že není doložen přesný schválený
-  PRIMARY/SECONDARY profil; nepoužívá se přibližná náhrada.
+## Souhrn lifecycle a assetů
 
-## Aktuální souhrn
+- **ACTIVE: 63**
+- **DRAFT: 1** (`banded_frog_pump`)
+- **INACTIVE: 6** (`band_pull_apart, bridge_band, calf_raise, standing_hamstring_curl_band, straight_leg_ball_squeeze, swan`)
+- ACTIVE START: **63/63**
+- ACTIVE HERO: **63/63**
+- ACTIVE END: **63/63** (56× reuse START, 7× samostatný END)
+- ACTIVE Guide: **63/63**
+- ACTIVE Step: **63/63**
+- ACTIVE Muscle Card: **63/63**
+- ACTIVE MP4: **12/63**
 
-- AKTIVNÍ CVIKY CELKEM: **53** (dynamicky z canonical lifecycle)
-- DRAFT CVIKY CELKEM: **7**
-- INACTIVE CVIKY CELKEM: **1** (`swan`)
-- 🟢 NOVÉ PROSTŘEDÍ: **53**
-- 🟡 ROZPRACOVÁNO / MAPPING K OVĚŘENÍ: **0**
-- 🟠 STARÉ PROSTŘEDÍ – K OPRAVĚ: **0**
-- 🔴 CHYBÍ / NOVÝ CVIK: **0**
-- UNIKÁTNÍ MUSCLE CARD PROFILY K DOLADĚNÍ: **37**
-- RUNTIME MUSCLE CARD: **53 aktivních cviků s platnou canonical kartou / 0 bez karty**
-- GUIDE/STEP K AKTUALIZACI: **0**
+`✓` znamená, že runtime cesta existuje a cílový soubor byl fyzicky nalezen. `✓ reuse` znamená, že END vědomě používá START. Kódy `D25P` nebo `2AP` označují závěrečné protažení dne či Spešlu. Spešly: 1 = Břicho + pas, 2 = Nohy + hýždě, 3 = Horní část těla.
 
-ACTIVE množina se nevaliduje pevným číslem. Aktuálně má **53** ID, obsahuje
-`kneeling_hip_extension`, `bear_hover` a `dumbbell_pullover`; `swan` je canonical INACTIVE.
+### DRAFT a INACTIVE
 
-Canonical DRAFT registry obsahuje těchto 7 plánovaných ID:
-`half_kneeling_oblique_crunch`, `kneeling_side_plank_leg_lift`,
-`side_plank_knee_drive`, `double_leg_stretch`,
-`seated_knee_circles`, `banded_frog_pump`, `bridge_band`.
-Nejsou součástí runtime inventury ani 30denního programu a jejich neúplné
-assety nepodléhají ACTIVE SOURCE validaci.
+| ID | Název | Lifecycle | START | HERO | END | Guide | Step | Muscle | MP4 |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| `banded_frog_pump` | Frog Pumps s gumou | DRAFT | — | — | — | — | — | ✓ | — |
+| `band_pull_apart` | Band Pull Apart | INACTIVE | — | — | — | — | — | — | — |
+| `bridge_band` | Most s gumou | INACTIVE | — | — | — | — | — | — | — |
+| `calf_raise` | Calf Raise | INACTIVE | — | — | — | — | — | — | — |
+| `standing_hamstring_curl_band` | Standing Hamstring Curl Band | INACTIVE | — | — | — | — | — | — | — |
+| `straight_leg_ball_squeeze` | Straight-Leg Ball Squeeze | INACTIVE | — | — | — | — | — | — | — |
+| `swan` | Jemný záklon vleže | INACTIVE | ✓ | ✓ | ✓ | ✓ | ✓ | — | — |
 
-## Inventura aktuálních ACTIVE cviků
+Žádný DRAFT ani INACTIVE cvik není zařazen v aktuálním 30denním programu nebo ve Spešlech.
 
-| ID | Cvik | SOURCE stav | START | HERO | END | Guide | Step | Muscle Card | Co zbývá |
-|---|---|---|---|---|---|---|---|---|---|
-| `abduction` | Roznožování v mostu | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Bridge Abduction/bridge_abduction_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Bridge Abduction/bridge_abduction_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Bridge Abduction/bridge_abduction_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Nic v rozsahu obrazových karet. |
-| `bicycle` | Bicycle Crunch | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Bicycle Crunch/bicycle_crunch_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Bicycle Crunch/bicycle_crunch_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Bicycle Crunch/bicycle_crunch_end.png` — NOVÉ PROSTŘEDÍ | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `bird` | Bird Dog | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Bird Dog/bird_dog_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Bird Dog/bird_dog_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Bird Dog/bird_dog_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `bear_hover` | Bear Hover | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Bear Hover/bear_hover_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Bear Hover/bear_hover_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Bear Hover/bear_hover_start.png` — REUSE START | HOTOVO | HOTOVO | HOTOVO — `core_primary_muscles_v01.png` | Bundle kompletní; ACTIVE. |
-| `catcow` | Cat-Cow | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Cat-Cow/cat_cow_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Cat-Cow/cat_cow_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Cat-Cow/cat_cow_end.png` — NOVÉ PROSTŘEDÍ | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `chest_fly` | Rozpažování s činkami vleže | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Chest Fly/chest_fly_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Chest Fly/chest_fly_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Chest Fly/chest_fly_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `chest_opener` | Chest Opener | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Chest Opener/chest_opener_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Chest Opener/chest_opener_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Chest Opener/chest_opener_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `chest_press` | Tlaky s činkami vleže | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Chest Press/chest_press_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Chest Press/chest_press_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Chest Press/chest_press_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `childs_pose` | Pozice dítěte | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Child's Pose/childs_pose_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Child's Pose/childs_pose_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Child's Pose/childs_pose_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `clam` | Clamshell | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Clamshell/clamshell_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Clamshell/clamshell_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Clamshell/clamshell_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Nic v rozsahu obrazových karet. |
-| `deadbug` | Dead Bug | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Dead Bug/dead_bug_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Dead Bug/dead_bug_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Dead Bug/dead_bug_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `donkey` | Zanožování v kleku | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Donkey Kick/donkey_kick_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Donkey Kick/donkey_kick_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Donkey Kick/donkey_kick_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Nic v rozsahu obrazových karet. |
-| `dumbbell_pullover` | Přítah činky za hlavu | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Dumbbell Pullover/Dumbbell Pullover start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Dumbbell Pullover/Dumbbell Pullover hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Dumbbell Pullover/Dumbbell Pullover start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `figure_four` | Protažení hýždí vleže | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Figure Four Stretch/figure_four_stretch_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Figure Four Stretch/figure_four_stretch_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Figure Four Stretch/figure_four_stretch_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Nic v rozsahu obrazových karet. |
-| `frog` | Frog Pumps | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Frog Pumps/frog_pumps_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Frog Pumps/frog_pumps_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Frog Pumps/frog_pumps_start.png` — REUSE START | HOTOVO | HOTOVO | HOTOVO — `glutes_primary_core_secondary_muscles_v01.png` | Nic v rozsahu obrazových karet. |
-| `glute_bridge_march` | Pochod v mostu | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Glute Bridge March/glute_bridge_march_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Glute Bridge March/glute_bridge_march_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Glute Bridge March/glute_bridge_march_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Nic v rozsahu obrazových karet. |
-| `hamstring_supine` | Jemné protažení zadní strany stehna | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Hamstring Stretch/hamstring_stretch_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Hamstring Stretch/hamstring_stretch_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Hamstring Stretch/hamstring_stretch_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Nic v rozsahu obrazových karet. |
-| `heeltaps` | Heel Taps | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Heel Taps/heel_taps_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Heel Taps/heel_taps_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Heel Taps/heel_taps_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Nic v rozsahu obrazových karet. |
-| `hip` | Most | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Glute Bridge/glute_bridge_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Glute Bridge/glute_bridge_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Glute Bridge/glute_bridge_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Nic v rozsahu obrazových karet. |
-| `hip_march` | Pochod vleže | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Hip March/hip_march_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Hip March/hip_march_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Hip March/hip_march_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `hollow` | Hollow Hold | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Hollow Hold/hollow_hold_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Hollow Hold/hollow_hold_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Hollow Hold/hollow_hold_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `hundred` | Kmity pažemi vleže | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/The Hundred/hundred_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/The Hundred/hundred_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/The Hundred/hundred_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `hydrant` | Fire Hydrant | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Fire Hydrant/fire_hydrant_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Fire Hydrant/fire_hydrant_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Fire Hydrant/fire_hydrant_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `inner_thigh` | Zdvihy spodní nohy | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Inner Thigh Lift/inner_thigh_lift_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Inner Thigh Lift/inner_thigh_lift_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Inner Thigh Lift/inner_thigh_lift_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `knee_pushup` | Kliky na kolenou | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Knee Push-Up/knee_push_up_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Knee Push-Up/knee_push_up_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Knee Push-Up/knee_push_up_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `kneeling_hip_extension` | Kneeling Hip Extension | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Kneeling Hip Extension/kneeling_hip_extension_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Kneeling Hip Extension/kneeling_hip_extension_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Kneeling Hip Extension/kneeling_hip_extension_start.png` — REUSE START | HOTOVO | HOTOVO | HOTOVO — `glutes_primary_muscles_v01.png` | Bundle kompletní; ACTIVE. |
-| `legraises` | Leg Raises | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Leg Raises/leg_raises_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Leg Raises/leg_raises_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Leg Raises/leg_raises_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `mermaid` | Mermaid Stretch | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Mermaid Stretch/mermaid_stretch_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Mermaid Stretch/mermaid_stretch_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Mermaid Stretch/mermaid_stretch_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `plank` | Prkno na předloktích | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Forearm Plank/forearm_plank_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Forearm Plank/forearm_plank_start.png` — REUSE START | `Pilates Assets/02_Exercise_Cards/Forearm Plank/forearm_plank_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `plie` | Plié Squat | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Plie Squat/plie_squat_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Plie Squat/plie_squat_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Plie Squat/plie_squat_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `press` | Tlaky s činkami nad hlavu | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Shoulder Press/shoulder_press_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Shoulder Press/shoulder_press_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Shoulder Press/shoulder_press_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Nic v rozsahu obrazových karet. |
-| `rainbow` | Rainbow Leg Raise | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Rainbow Leg Raise/rainbow_leg_raise_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Rainbow Leg Raise/rainbow_leg_raise_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Rainbow Leg Raise/rainbow_leg_raise_end.png` — NOVÉ PROSTŘEDÍ | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Nic v rozsahu obrazových karet. |
-| `raise` | Lateral Raise | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Lateral Raise/lateral_raise_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Lateral Raise/lateral_raise_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Lateral Raise/lateral_raise_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Nic v rozsahu obrazových karet. |
-| `rdl` | Rumunský mrtvý tah | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Romanian Deadlift/romanian_deadlift_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Romanian Deadlift/romanian_deadlift_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Romanian Deadlift/romanian_deadlift_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `revcrunch` | Reverse Crunch | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Reverse Crunch/reverse_crunch_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Reverse Crunch/reverse_crunch_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Reverse Crunch/reverse_crunch_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `rollup` | Rolování do sedu | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Roll Up/roll_up_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Roll Up/roll_up_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Roll Up/roll_up_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `row` | Bent Over Row | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Bent Over Row/bent_over_row_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Bent Over Row/bent_over_row_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Bent Over Row/bent_over_row_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `russian` | Rotace trupu v sedu | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Russian Twist/russian_twist_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Russian Twist/russian_twist_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Russian Twist/russian_twist_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Nic v rozsahu obrazových karet. |
-| `scissors` | Nůžky | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Scissors/scissors_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Scissors/scissors_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Scissors/scissors_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `sidekick` | Side Kick | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Side Kick/side_kick_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Side Kick/side_kick_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Side Kick/side_kick_end.png` — NOVÉ PROSTŘEDÍ | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `sideleg` | Unožování vleže na boku | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Side Leg Lift/side_leg_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Side Leg Lift/side_leg_lift_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Side Leg Lift/side_leg_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Nic v rozsahu obrazových karet. |
-| `sideplank` | Side Plank | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Side Plank/side_plank_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Side Plank/side_plank_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Side Plank/side_plank_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `sideplank_reach` | Boční prkno s rotací | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Side Plank Reach/side_plank_reach_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Side Plank Reach/side_plank_reach_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Side Plank Reach/side_plank_reach_end.png` — NOVÉ PROSTŘEDÍ | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `sphinx` | Sphinx Stretch | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Sphinx Stretch/sphinx_stretch_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Sphinx Stretch/sphinx_stretch_start.png` — REUSE START | `Pilates Assets/02_Exercise_Cards/Sphinx Stretch/sphinx_stretch_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `spine` | Protažení páteře v sedu | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Spine Stretch/spine_stretch_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Spine Stretch/spine_stretch_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Spine Stretch/spine_stretch_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `standing_oblique` | Boční zkracovačky ve stoji | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Standing Oblique Crunch/standing_oblique_crunch_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Standing Oblique Crunch/standing_oblique_crunch_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Standing Oblique Crunch/standing_oblique_crunch_end.png` — NOVÉ PROSTŘEDÍ | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `standing_side_bend` | Úklony do stran ve stoje | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Standing Side Bend/standing_side_bend_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Standing Side Bend/standing_side_bend_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Standing Side Bend/standing_side_bend_end.png` — NOVÉ PROSTŘEDÍ | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `supine_twist` | Rotace páteře vleže | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Supine Twist/supine_twist_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Supine Twist/supine_twist_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Supine Twist/supine_twist_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `swimming` | Swimming | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Swimming/swimming_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Swimming/swimming_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Swimming/swimming_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `tap` | Plank Shoulder Taps | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Plank Shoulder Taps/plank_shoulder_taps_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Plank Shoulder Taps/plank_shoulder_taps_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Plank Shoulder Taps/plank_shoulder_taps_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `thread` | Protažení s rotací v kleku | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Thread the Needle/thread_the_needle_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Thread the Needle/thread_the_needle_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Thread the Needle/thread_the_needle_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `toetap` | Toe Taps | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Toe Tap/toe_tap_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Toe Tap/toe_taps_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Toe Tap/toe_tap_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
-| `triceps_kickback` | Triceps Kickback | 🟢 HOTOVO – NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Triceps Kickback/triceps_kickback_start.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Triceps Kickback/triceps_kickback_hero.png` — NOVÉ PROSTŘEDÍ | `Pilates Assets/02_Exercise_Cards/Triceps Kickback/triceps_kickback_start.png` — REUSE START | HOTOVO | HOTOVO | OPEN — bezpečný stav bez Muscle Card | Čeká na novou sjednocenou Muscle Card. |
+## Audit animací 63 ACTIVE cviků
 
-## Fronta práce
+Klasifikace:
 
-### SOURCE / mapping
+- **A — hotová MP4 animace:** MP4 je runtime namapované a fyzicky existuje.
+- **B — dynamický cvik bez MP4:** pohyb je podstatou dávky; animace je vhodná.
+- **C — statický cvik:** dávka je výdrž v jedné poloze; MP4 není potřebná.
+- **D — protažení a mobilita:** rozděleno na dynamické provedení, kde animace pomůže, a statickou výdrž, kde MP4 není potřebná.
 
-Žádný aktivní cvik nečeká na nový SOURCE ani opravu assetového mappingu.
+### A. Hotová MP4 animace — 12
 
-### Muscle Card k doladění
+| ID | Zobrazovaný název | START | HERO | END | Guide | Step | Muscle | MP4 | 30denní program | Spešly | Použití celkem | Priorita |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---:|---|
+| `rdl` | Rumunský mrtvý tah | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 6× (D1, D8, D11, D18, D22, D29) | 2× (2B, 2C) | 8 | HOTOVO |
+| `row` | Přítahy činek v předklonu | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 5× (D3, D10, D17, D24, D29) | 3× (3A, 3B, 3C) | 8 | HOTOVO |
+| `donkey` | Zanožování v kleku | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 5× (D5, D12, D19, D26, D29) | 2× (2A, 2C) | 7 | HOTOVO |
+| `hydrant` | Fire Hydrant | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 6× (D1, D5, D12, D15, D22, D25) | 1× (2A) | 7 | HOTOVO |
+| `press` | Tlaky s činkami nad hlavu | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 5× (D3, D10, D17, D24, D29) | 2× (3A, 3B) | 7 | HOTOVO |
+| `sideleg` | Unožování vleže na boku | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 5× (D1, D5, D12, D22, D26) | 2× (2A, 2C) | 7 | HOTOVO |
+| `bird` | Bird Dog | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 4× (D3, D4, D10, D25) | 2× (1B, 3B) | 6 | HOTOVO |
+| `clam` | Clamshell | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 5× (D1, D4, D12, D19, D26) | 1× (2A) | 6 | HOTOVO |
+| `deadbug` | Dead Bug | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 5× (D2, D9, D16, D27, D29) | 1× (1A) | 6 | HOTOVO |
+| `dumbbell_pullover` | Pullover s činkou | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 3× (D4, D11, D25) | 3× (3A, 3B, 3C) | 6 | HOTOVO |
+| `standing_side_bend` | Úklony do stran ve stoje | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 5× (D4, D11, D20, D25, D30) | 1× (1B) | 6 | HOTOVO |
+| `hip` | Most | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 4× (D1, D15, D19, D29) | 1× (2A) | 5 | HOTOVO |
 
-`abduction`, `bicycle`, `bird`, `catcow`, `clam`, `deadbug`, `donkey`, `dumbbell_pullover`, `figure_four`, `glute_bridge_march`, `hamstring_supine`, `heeltaps`, `hip`, `hip_march`, `hollow`, `hundred`, `hydrant`, `chest_fly`, `chest_opener`, `chest_press`, `childs_pose`, `inner_thigh`, `knee_pushup`, `legraises`, `mermaid`, `plank`, `plie`, `press`, `rainbow`, `raise`, `rdl`, `revcrunch`, `rollup`, `row`, `russian`, `scissors`, `sidekick`, `sideleg`, `sideplank`, `sideplank_reach`, `sphinx`, `spine`, `standing_oblique`, `standing_side_bend`, `supine_twist`, `swimming`, `tap`, `thread`, `toetap`, `triceps_kickback`
+### B. Dynamické cviky bez MP4 — 36
 
-Tyto cviky po odstranění mrtvých legacy mapování používají podporovaný stav bez
-anatomického obrázku. Nová karta se přiřadí až po samostatném ručním schválení.
+| ID | Zobrazovaný název | START | HERO | END | Guide | Step | Muscle | MP4 | 30denní program | Spešly | Použití celkem | Priorita |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---:|---|
+| `chest_fly` | Rozpažování s činkami vleže | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 5× (D3, D11, D17, D24, D30) | 1× (3A) | 6 | VYSOKÁ |
+| `chest_press` | Tlaky s činkami vleže | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 4× (D4, D10, D18, D24) | 2× (3A, 3C) | 6 | VYSOKÁ |
+| `frog` | Frog Pumps | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 4× (D5, D12, D22, D26) | 2× (2A, 2C) | 6 | VYSOKÁ |
+| `heeltaps` | Dotyky pat | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 4× (D6, D16, D23, D30) | 2× (1A, 1C) | 6 | VYSOKÁ |
+| `rainbow` | Zanožování do oblouku | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | 4× (D5, D8, D15, D19) | 2× (2A, 2C) | 6 | VYSOKÁ |
+| `russian` | Rotace trupu v sedu | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 4× (D9, D13, D20, D23) | 2× (1A, 1B) | 6 | VYSOKÁ |
+| `standing_oblique` | Boční zkracovačky ve stoji | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | 4× (D9, D16, D23, D27) | 2× (1A, 1C) | 6 | VYSOKÁ |
+| `bicycle` | Bicycle Crunch | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | 4× (D6, D20, D23, D30) | 1× (1B) | 5 | VYSOKÁ |
+| `knee_pushup` | Kliky na kolenou | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 3× (D10, D17, D24) | 2× (3A, 3C) | 5 | VYSOKÁ |
+| `legraises` | Zvedání nohou | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 4× (D9, D13, D16, D27) | 1× (1A) | 5 | VYSOKÁ |
+| `plie` | Plié dřep | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 3× (D8, D18, D30) | 2× (2B, 2C) | 5 | VYSOKÁ |
+| `raise` | Upažování s činkami | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 2× (D3, D11) | 3× (3A, 3B, 3C) | 5 | VYSOKÁ |
+| `rollup` | Rolování do sedu | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 4× (D4, D18, D25, D27) | 1× (1B) | 5 | VYSOKÁ |
+| `sidekick` | Side Kick | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | 4× (D8, D15, D18, D29) | 1× (2B) | 5 | VYSOKÁ |
+| `sideplank_reach` | Boční prkno s rotací | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | 3× (D6, D9, D27) | 2× (1A, 1C) | 5 | VYSOKÁ |
+| `triceps_kickback` | Triceps Kickback | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 3× (D3, D10, D17) | 2× (3A, 3C) | 5 | VYSOKÁ |
+| `glute_bridge_march` | Pochod v mostu | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 3× (D8, D15, D22) | 1× (2B) | 4 | STŘEDNÍ |
+| `hamstring_walkouts` | Odkračování patami v mostu | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 2× (D22, D30) | 2× (2B, 2C) | 4 | STŘEDNÍ |
+| `hundred` | Kmity pažemi vleže | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 3× (D6, D11, D20) | 1× (1A) | 4 | STŘEDNÍ |
+| `revcrunch` | Obrácené zkracovačky | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 3× (D2, D6, D13) | 1× (1A) | 4 | STŘEDNÍ |
+| `swimming` | Swimming | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 3× (D10, D18, D25) | 1× (3B) | 4 | STŘEDNÍ |
+| `toetap` | Střídavé spouštění špičky | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 3× (D2, D4, D13) | 1× (1B) | 4 | STŘEDNÍ |
+| `abduction` | Roznožování v mostu | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 3× (D5, D12, D19) | — | 3 | STŘEDNÍ |
+| `hammer_curl` | Kladivový zdvih | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 1× (D17) | 2× (3B, 3C) | 3 | STŘEDNÍ |
+| `hip_march` | Střídavé zvedání nohou vleže | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 3× (D8, D19, D26) | — | 3 | STŘEDNÍ |
+| `inner_thigh` | Zdvihy spodní nohy | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 2× (D1, D15) | 1× (2B) | 3 | STŘEDNÍ |
+| `kneeling_hip_extension` | Zdvih pánve do vysokého kleku | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 1× (D26) | 2× (2A, 2B) | 3 | STŘEDNÍ |
+| `scissors` | Nůžky | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 2× (D11, D27) | 1× (1C) | 3 | STŘEDNÍ |
+| `tap` | Dotyky ramen v prkně | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 2× (D20, D24) | 1× (3C) | 3 | STŘEDNÍ |
+| `double_leg_stretch` | Dvojité protažení | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 1× (D23) | 1× (1B) | 2 | STŘEDNÍ |
+| `half_kneeling_oblique_crunch` | Šikmé zkracovačky v kleče | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 1× (D13) | — | 1 | NÍZKÁ |
+| `prone_bent_knee_hip_extension` | Zanožování vleže na břiše s pokrčeným kolenem | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | — | 1× (2C) | 1 | NÍZKÁ |
+| `supine_leg_open_close` | Roznožování a snožování vleže | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | — | 1× (2B) | 1 | NÍZKÁ |
+| `kneeling_side_plank_leg_lift` | Boční prkno na kolenou se zvedáním nohy | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | — | — | 0 | NÍZKÁ |
+| `seated_knee_circles` | Kroužení koleny v sedu | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | — | — | 0 | NÍZKÁ |
+| `side_plank_knee_drive` | Boční prkno s přitažením kolena | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | — | — | 0 | NÍZKÁ |
 
-### Guide + Step stav
+### C. Statické cviky, kde MP4 není potřeba — 5
 
-`kneeling_hip_extension`: vytvořit Guide Card a Step by Step ze schválených
-START/HERO bez změny runtime sekvence START → HERO → START.
+| ID | Zobrazovaný název | START | HERO | END | Guide | Step | Muscle | MP4 | 30denní program | Spešly | Použití celkem | Priorita |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---:|---|
+| `plank` | Prkno na předloktích | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 5× (D3, D6, D16, D18, D30) | 2× (1C, 3B) | 7 | NENÍ POTŘEBA |
+| `hollow` | Hollow Hold | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 3× (D2, D13, D27) | 1× (1C) | 4 | NENÍ POTŘEBA |
+| `sideplank` | Boční prkno | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 3× (D2, D16, D20) | 1× (1B) | 4 | NENÍ POTŘEBA |
+| `bear_hover` | Medvědí vzpor | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 1× (D25) | 1× (1C) | 2 | NENÍ POTŘEBA |
+| `reverse_plank` | Obrácené prkno | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | — | 1× (1C) | 1 | NENÍ POTŘEBA |
 
-## Zjištěné rozpory
+### D1. Protažení a mobilita — dynamické provedení bez MP4 — 3
 
-- `chest_opener`: SOURCE/runtime/Guide/Step jsou vyřešené; staré shared Muscle Card PNG už v repozitáři není, proto je anatomie podle nového MASTER systému OPEN a nedoložené mapování bylo odstraněno.
-- `dumbbell_pullover`: aktivní SOURCE, runtime, Guide a Step jsou hotové; Muscle Card zůstává OPEN, protože v novém MASTER systému zatím není schválený odpovídající PNG profil.
-- `rdl`: Guide a Step byly aktualizovány novými SOURCE a jejich existující v01 soubory jsou nyní výslovně uvedeny v `referenceExerciseAssets`.
-- `frog`: schválená Muscle Card `glutes_primary_core_secondary_muscles_v01.png` zůstává nasazená; ostatní nové karty čekají na samostatné schválené mapování.
-- Aktuální ACTIVE počet je dynamický; produkční validace nepoužívá pevný invariant 51 ani jeho náhradu jiným číslem.
+| ID | Zobrazovaný název | START | HERO | END | Guide | Step | Muscle | MP4 | 30denní program | Spešly | Použití celkem | Priorita |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---:|---|
+| `catcow` | Cat-Cow | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | 1× (D18P) | — | 1 | NÍZKÁ |
+| `thread` | Protažení s rotací v kleku | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 1× (D17P) | — | 1 | NÍZKÁ |
+| `spine` | Protažení páteře v sedu | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | — | — | 0 | NÍZKÁ |
+
+### D2. Protažení a mobilita — statické provedení bez potřeby MP4 — 7
+
+| ID | Zobrazovaný název | START | HERO | END | Guide | Step | Muscle | MP4 | 30denní program | Spešly | Použití celkem | Priorita |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---:|---|
+| `figure_four` | Protažení hýždí vleže | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 5× (D1P, D8P, D15P, D19P, D26P) | 3× (2AP, 2BP, 2CP) | 8 | NENÍ POTŘEBA |
+| `sphinx` | Sfinga | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 5× (D6P, D9P, D13P, D16P, D23P) | 3× (1AP, 1BP, 1CP) | 8 | NENÍ POTŘEBA |
+| `chest_opener` | Otevření hrudníku | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 3× (D3P, D10P, D24P) | 3× (3AP, 3BP, 3CP) | 6 | NENÍ POTŘEBA |
+| `hamstring_supine` | Jemné protažení zadní strany stehna | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 4× (D5P, D12P, D22P, D29P) | — | 4 | NENÍ POTŘEBA |
+| `supine_twist` | Rotace páteře vleže | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 4× (D2P, D11P, D27P, D30P) | — | 4 | NENÍ POTŘEBA |
+| `mermaid` | Boční protažení v sedu | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 2× (D4P, D20P) | — | 2 | NENÍ POTŘEBA |
+| `childs_pose` | Pozice dítěte | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 1× (D25P) | — | 1 | NENÍ POTŘEBA |
+
+## Stav animací a doporučené pořadí
+
+- Hotové animace: **12**
+- ACTIVE cviky bez MP4 celkem: **51**
+- Skutečně chybějící potřebné animace: **39** (dynamické cviky B + dynamická mobilita D1)
+- Bez potřeby MP4: **12** (statické cviky C + statická protažení D2)
+
+Priorita vychází z charakteru pohybu a počtu zařazení: vysoká = 5+ použití, střední = 2–4, nízká = 0–1. U shodné priority je pořadí podle četnosti.
+
+### VYSOKÁ
+
+1. `chest_fly` — Rozpažování s činkami vleže (30 dní 5×, Spešly 1×, celkem 6×)
+2. `chest_press` — Tlaky s činkami vleže (30 dní 4×, Spešly 2×, celkem 6×)
+3. `frog` — Frog Pumps (30 dní 4×, Spešly 2×, celkem 6×)
+4. `heeltaps` — Dotyky pat (30 dní 4×, Spešly 2×, celkem 6×)
+5. `rainbow` — Zanožování do oblouku (30 dní 4×, Spešly 2×, celkem 6×)
+6. `russian` — Rotace trupu v sedu (30 dní 4×, Spešly 2×, celkem 6×)
+7. `standing_oblique` — Boční zkracovačky ve stoji (30 dní 4×, Spešly 2×, celkem 6×)
+8. `bicycle` — Bicycle Crunch (30 dní 4×, Spešly 1×, celkem 5×)
+9. `knee_pushup` — Kliky na kolenou (30 dní 3×, Spešly 2×, celkem 5×)
+10. `legraises` — Zvedání nohou (30 dní 4×, Spešly 1×, celkem 5×)
+11. `plie` — Plié dřep (30 dní 3×, Spešly 2×, celkem 5×)
+12. `raise` — Upažování s činkami (30 dní 2×, Spešly 3×, celkem 5×)
+13. `rollup` — Rolování do sedu (30 dní 4×, Spešly 1×, celkem 5×)
+14. `sidekick` — Side Kick (30 dní 4×, Spešly 1×, celkem 5×)
+15. `sideplank_reach` — Boční prkno s rotací (30 dní 3×, Spešly 2×, celkem 5×)
+16. `triceps_kickback` — Triceps Kickback (30 dní 3×, Spešly 2×, celkem 5×)
+
+### STŘEDNÍ
+
+1. `glute_bridge_march` — Pochod v mostu (30 dní 3×, Spešly 1×, celkem 4×)
+2. `hamstring_walkouts` — Odkračování patami v mostu (30 dní 2×, Spešly 2×, celkem 4×)
+3. `hundred` — Kmity pažemi vleže (30 dní 3×, Spešly 1×, celkem 4×)
+4. `revcrunch` — Obrácené zkracovačky (30 dní 3×, Spešly 1×, celkem 4×)
+5. `swimming` — Swimming (30 dní 3×, Spešly 1×, celkem 4×)
+6. `toetap` — Střídavé spouštění špičky (30 dní 3×, Spešly 1×, celkem 4×)
+7. `abduction` — Roznožování v mostu (30 dní 3×, Spešly 0×, celkem 3×)
+8. `hammer_curl` — Kladivový zdvih (30 dní 1×, Spešly 2×, celkem 3×)
+9. `hip_march` — Střídavé zvedání nohou vleže (30 dní 3×, Spešly 0×, celkem 3×)
+10. `inner_thigh` — Zdvihy spodní nohy (30 dní 2×, Spešly 1×, celkem 3×)
+11. `kneeling_hip_extension` — Zdvih pánve do vysokého kleku (30 dní 1×, Spešly 2×, celkem 3×)
+12. `scissors` — Nůžky (30 dní 2×, Spešly 1×, celkem 3×)
+13. `tap` — Dotyky ramen v prkně (30 dní 2×, Spešly 1×, celkem 3×)
+14. `double_leg_stretch` — Dvojité protažení (30 dní 1×, Spešly 1×, celkem 2×)
+
+### NÍZKÁ
+
+1. `catcow` — Cat-Cow (30 dní 1×, Spešly 0×, celkem 1×)
+2. `half_kneeling_oblique_crunch` — Šikmé zkracovačky v kleče (30 dní 1×, Spešly 0×, celkem 1×)
+3. `prone_bent_knee_hip_extension` — Zanožování vleže na břiše s pokrčeným kolenem (30 dní 0×, Spešly 1×, celkem 1×)
+4. `supine_leg_open_close` — Roznožování a snožování vleže (30 dní 0×, Spešly 1×, celkem 1×)
+5. `thread` — Protažení s rotací v kleku (30 dní 1×, Spešly 0×, celkem 1×)
+6. `kneeling_side_plank_leg_lift` — Boční prkno na kolenou se zvedáním nohy (30 dní 0×, Spešly 0×, celkem 0×)
+7. `seated_knee_circles` — Kroužení koleny v sedu (30 dní 0×, Spešly 0×, celkem 0×)
+8. `side_plank_knee_drive` — Boční prkno s přitažením kolena (30 dní 0×, Spešly 0×, celkem 0×)
+9. `spine` — Protažení páteře v sedu (30 dní 0×, Spešly 0×, celkem 0×)
+
+## Nesrovnalosti opravené v dokumentaci
+
+- Předchozí dokument uváděl 53 ACTIVE / 7 DRAFT / 1 INACTIVE; aktuální canonical lifecycle je 63 / 1 / 6.
+- Předchozí OPEN statusy Muscle Cards již neodpovídaly runtime: všech 63 ACTIVE cviků má platné mapování na fyzicky existující Muscle Card.
+- Starý OPEN úkol pro Guide/Step u `kneeling_hip_extension` je uzavřen; oba soubory existují a runtime je používá.
+- Runtime obsahuje 12 platných MP4 mapování; všechna míří na fyzicky existující soubory a žádné nepatří neaktivnímu cviku.
+- DRAFT `banded_frog_pump` a všech šest INACTIVE cviků nejsou součástí programu ani Spešlů.
 
 ## Metoda auditu
 
-- ACTIVE ID: dynamická množina katalogu z `data.js` po odečtení explicitních
-  `draft` a `inactive` v `exercise-lifecycle.js`; program smí používat pouze ACTIVE.
-- Aktivní soubory: `referenceExerciseAssets` v aktuálním `app.js`, s kontrolou fyzické existence, PNG rozměrů/režimu a SHA-256.
-- NEW/OLD: aktuální MASTER byl zaveden 2026-08-30; stav byl ověřen proti následným source balíkům, Git historii souborů a schválením ve stavových dokumentech. Cviky bez doložené pozdější výměny zůstávají konzervativně ve skupině STARÉ PROSTŘEDÍ.
-- Cílený lokální runtime audit ověřuje aktivní URL, knihovnu, detail a přepínání fází pro `swimming`, `thread` a `sideplank_reach`.
+- ACTIVE = ID v `data.js` po odečtení explicitních DRAFT a INACTIVE z `exercise-lifecycle.js`.
+- SOURCE/Guide/Step = runtime cesty z `referenceExerciseAssets` v `app.js` + fyzická existence po URL decode a odstranění cache query.
+- Muscle Card = `exerciseMuscleCardAssignments` → `sharedMuscleCards` + fyzická existence PNG.
+- MP4 = `workoutExerciseVideoSources` + fyzická existence videa.
+- Použití = každý slot v 30denním programu a všech 9 Spešl sestavách; závěrečné protažení je započteno pro každou sestavu, ve které se spouští.
