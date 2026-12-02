@@ -1,8 +1,8 @@
 # MOOVKA — EXERCISE IMAGE CREATION + QA WORKFLOW
 
 Status: **ACTIVE WORKFLOW AUTHORITY**
-Verze: 3.2
-Aktualizováno: 2026-10-06
+Verze: 3.3
+Aktualizováno: 2026-12-02
 
 Toto je jediná hlavní autorita pro tvorbu, opravy, QA, schvalování a nasazování
 exercise image assetů Moovka. Vizuální konstanty určuje `MASTER_REFERENCE.md`,
@@ -288,6 +288,25 @@ nenahrazuje věcný PASS všech kritických bodů.
 - Pokud workflow nebo zadání poskytuje SHA-256, ověř hash před i po přesunu či
   přejmenování.
 - Neodpovídající hash je blocker; nevytvářej přibližnou náhradu.
+
+### Animační alternativa pro anatomicky složité pohyby
+
+Pokud standardní Motion Control, Keyframes nebo přímá video editace opakovaně
+selhávají v anatomii či pořadí fází, použij jako preferovanou alternativu
+**Kling 4.0 — Omni Reference + vícesnímkový storyboard**:
+
+1. připrav očíslovanou obrazovou sekvenci jednotlivých fází pohybu;
+2. použij storyboard společně s canonical START obrázkem;
+3. nepřidávej chybné předchozí video jako referenci;
+4. v promptu výslovně požaduj pořadí snímků a jeden souvislý záběr bez koláže,
+   čísel a textu;
+5. generuj pouze jeden směr pohybu;
+6. zpáteční pohyb vytvoř následným obrácením schváleného videa;
+7. před nasazením ověř měřítko proti příslušnému CAMERA MASTERU.
+
+Tento postup byl ověřen u `rainbow`, kde Motion Control, Keyframes, přímá Omni
+editace chybného videa i ruční spojování snímků selhaly. Úspěšná byla až metoda
+vícesnímkového storyboardu.
 
 ## 12. Guide Card a Step by Step
 
