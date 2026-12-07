@@ -2663,6 +2663,7 @@ const workoutExerciseVideoSources=Object.freeze({
   bird:'Pilates%20Assets/02_Exercise_Cards/Bird%20Dog/bird_dog_loop_match_cut_v4.mp4',
   row:'Pilates%20Assets/02_Exercise_Cards/Bent%20Over%20Row/row_loop_smoother_seam_test_h264.mp4',
   rdl:'Pilates%20Assets/02_Exercise_Cards/Romanian%20Deadlift/moovka_rdl_loop_hardcut.mp4',
+  rainbow:'Pilates%20Assets/02_Exercise_Cards/Rainbow%20Leg%20Raise/Moovka_Rainbow_START_HERO_END_START_preview.mp4',
   press:'Pilates%20Assets/02_Exercise_Cards/Shoulder%20Press/Moovka_Shoulder_Press_smycka_oprava.mp4',
   hydrant:'Pilates%20Assets/02_Exercise_Cards/Fire%20Hydrant/Moovka_Fire_Hydrant_loop_candidate.mp4',
   hip:'Pilates%20Assets/02_Exercise_Cards/Glute%20Bridge/Moovka_Glute_Bridge_loop_candidate.mp4',
