@@ -1,32 +1,41 @@
 # 00_CODEX_STATE
 
-## Aktuální stav — ACTIVE/DRAFT katalog 2026-10-07
+## Aktuální stav — handoff 2026-12-10
 
-- Runtime katalog používá canonical `exercise-lifecycle.js`: ACTIVE je dynamická
-  množina všech exercise metadata kromě explicitních DRAFT/INACTIVE. Pevný
-  expected count se nepoužívá; DRAFT nesmí být v programu a ACTIVE zůstává
-  fail-fast validovaný.
-- Aktuálně: 53 ACTIVE, 7 DRAFT, 1 INACTIVE (`swan`). Program má 51 unikátních
-  ACTIVE ID; `spine` zůstává aktivní v katalogu mimo 30denní plán.
-- `kneeling_hip_extension` je ACTIVE: START/HERO jsou canonical 1536×1024 RGB,
-  END = START, runtime/detail/Guide/Step mapping je hotový, canonical Muscle Card
-  je `glutes_primary_muscles_v01.png` a camera class je `QUADRUPED`.
-- `bear_hover` byl po dokončení celého bundle povýšen DRAFT → ACTIVE: START/HERO
-  jsou canonical 1536×1024 RGB, END = START, Guide/Step i detail jsou hotové,
-  Muscle Card je `core_primary_muscles_v01.png` a camera class je `QUADRUPED`.
-- DRAFT: `half_kneeling_oblique_crunch`, `kneeling_side_plank_leg_lift`,
-  `side_plank_knee_drive`, `double_leg_stretch`,
-  `seated_knee_circles`, `banded_frog_pump`, `bridge_band`.
-  Tyto plánované ID nejsou runtime cviky a nepodléhají ACTIVE asset validaci.
-- Muscle Card knihovna: 9 tracked PNG; 1 schválené a nasazené, 8 bez runtime přiřazení nebo bez doloženého finálního approval, 0 nejasných. Necommitnuté pracovní kandidáty se do schváleného součtu nezapočítávají.
-- Runtime Muscle Cards: 1 aktivní cvik s kartou, 50 aktivních cviků v bezpečném OPEN stavu bez karty.
-- Osm mrtvých legacy definic a všechna jejich přiřazení byla odstraněna; runtime nemá žádnou cestu na neexistující Muscle Card PNG.
-- OPEN cviky: `abduction`, `bicycle`, `bird`, `catcow`, `clam`, `deadbug`, `donkey`, `dumbbell_pullover`, `figure_four`, `glute_bridge_march`, `hamstring_supine`, `heeltaps`, `hip`, `hip_march`, `hollow`, `hundred`, `hydrant`, `chest_fly`, `chest_opener`, `chest_press`, `childs_pose`, `inner_thigh`, `knee_pushup`, `legraises`, `mermaid`, `plank`, `plie`, `press`, `rainbow`, `raise`, `rdl`, `revcrunch`, `rollup`, `row`, `russian`, `scissors`, `sidekick`, `sideleg`, `sideplank`, `sideplank_reach`, `sphinx`, `spine`, `standing_oblique`, `standing_side_bend`, `supine_twist`, `swimming`, `tap`, `thread`, `toetap`, `triceps_kickback`.
-- Kanonická detailní tabulka: `00_CHATGPT_START/MASTER/01_DOCUMENTS/EXERCISE_PROGRESS.md`.
-- Image workflow authority: `00_CHATGPT_START/MASTER/01_DOCUMENTS/IMAGE_WORKFLOW.md`.
-- MASTER Muscle Card evidence: `00_CHATGPT_START/MASTER/01_DOCUMENTS/MASTER_ANATOMY.md`.
-- Program, dávky, pořadí, detailový layout, renderer, CSS a workout logika zůstaly beze změny.
-- Aktuální runtime verze/cache: `v59.198-dev`; `style.css?v=59187anatomyfit`; `data.js?v=59211czechpullover`; `app.js?v=59214musclelibrarycleanup`.
+- Branch `main`; ověřený HEAD: `0b6319bea7f4d80dfa14fc0b12cbc8255ec816c2`.
+- Aplikace: `APP_VERSION='v59.207-dev'`. Lokální `index.html` používá
+  `data.js?v=local-dev` a `app.js?v=local-dev`; Pages build přidává deploymentové
+  tokeny centrálně.
+- Runtime lifecycle: **63 ACTIVE / 1 DRAFT / 6 INACTIVE**. ACTIVE je dynamická
+  množina všech metadata ID kromě explicitních DRAFT/INACTIVE; žádný pevný count
+  není invariant. DRAFT je `banded_frog_pump`. INACTIVE jsou `band_pull_apart`,
+  `bridge_band`, `calf_raise`, `standing_hamstring_curl_band`,
+  `straight_leg_ball_squeeze` a `swan`.
+- ACTIVE kompletnost: START/HERO/END/Guide/Step/Muscle Card **63/63**.
+- Runtime MP4 mapování: **15** fyzicky existujících videí. Ve cvikových složkách
+  jsou navíc pracovní a referenční MP4; jejich existence neznamená approval ani
+  runtime použití. Přesná canonical inventura je v
+  `00_CHATGPT_START/MASTER/01_DOCUMENTS/EXERCISE_PROGRESS.md`.
+- Produkční program: 30 dnů, 26 tréninkových + 4 rest, obtížnosti
+  Lehká/Střední/Náročná a 2/3/3 kol. Spešly: 3 kategorie × A/B/C, každá 8 cviků.
+- Schválený směr je zachovat 30denní program s pouze cílenými úpravami a později
+  přidat samostatný 56denní program (48 tréninkových + 8 rest, Střední/Náročná,
+  3/3 kol). Konkrétní 56denní skladba ani UI nejsou schválené.
+- Auditní návrh V5 je **zamítnutý analytický podklad**, nikoli implementační
+  specifikace. Provenance: `05_Archive/Training_Program_Audit_V1_V5_2026-12-10.md`.
+- Plánované cviky `tabletop_crunch`, `double_crunch` a `single_leg_stretch`
+  mají připravené canonical složky, ale nejsou v `data.js` ani lifecycle.
+- Pracovní strom před touto dokumentační změnou obsahoval pouze uživatelský
+  untracked `Pilates Assets/02_Exercise_Cards/Tabletop Crunch/tabletop_crunch_hero.png`.
+  Není schválený, mapovaný ani tímto úkolem upravený.
+- Poslední dokončené technické změny: založení tří canonical složek pro nové
+  plánované cviky; předtím pracovní MP4/boardy pro Heel Taps; runtime nadále
+  používá 15 schválených MP4 mapování a fallback na HERO.
+- Lifecycle regression testy dne 2026-12-10: **7/7 PASS**. JS syntax
+  `app.js`, `data.js`, `exercise-lifecycle.js`: **PASS**.
+- Canonical handoff: `00_CHATGPT_START/MASTER/01_DOCUMENTS/CHATGPT_PROJECT_GUIDE.md`.
+- Image autority: `MASTER_REFERENCE.md`, `IMAGE_WORKFLOW.md`,
+  `MASTER_IMAGE_CHECKLIST.md`. Historický log níže není aktivní autorita.
 
 ## Historický log (může popisovat překonané stavy)
 

@@ -1,7 +1,7 @@
 # MOOVKA — READ FIRST
 
 Status: **ACTIVE ENTRY POINT**
-Aktualizováno: 2026-10-06
+Aktualizováno: 2026-12-10
 
 Tento soubor je první zastávka pro nový ChatGPT/Codex kontext. Nezačínej tvorbu,
 opravu ani nasazení exercise assetů pouze z historie chatu.
@@ -23,22 +23,24 @@ určují daný typ obrázku.
 ## Povinné pořadí čtení
 
 1. `MASTER/README.md` — mapa autorit a aktivních referencí.
-2. `MASTER/01_DOCUMENTS/MASTER_REFERENCE.md` — zamčená modelka, tvář, outfit,
+2. `MASTER/01_DOCUMENTS/CHATGPT_PROJECT_GUIDE.md` — aktuální handoff, schválená
+   koncepce dvou programů, zamítnuté návrhy a nejbližší práce.
+3. `MASTER/01_DOCUMENTS/MASTER_REFERENCE.md` — zamčená modelka, tvář, outfit,
    prostředí, podložka a camera classes.
-3. `MASTER/01_DOCUMENTS/IMAGE_WORKFLOW.md` — jediná hlavní autorita pro tvorbu,
+4. `MASTER/01_DOCUMENTS/IMAGE_WORKFLOW.md` — jediná hlavní autorita pro tvorbu,
    opravy, QA, schvalování a nasazování exercise image assetů.
-4. `MASTER/01_DOCUMENTS/MASTER_IMAGE_CHECKLIST.md` — povinný kontrolní seznam
+5. `MASTER/01_DOCUMENTS/MASTER_IMAGE_CHECKLIST.md` — povinný kontrolní seznam
    před a po každém novém nebo upraveném obrázku.
-5. `MASTER/01_DOCUMENTS/EXERCISE_PROGRESS.md` — canonical detailní inventura
+6. `MASTER/01_DOCUMENTS/EXERCISE_PROGRESS.md` — canonical detailní inventura
    aktuální dynamické ACTIVE množiny exercise IDs a jejich assetů.
-6. Při práci s Muscle Cards navíc:
+7. Při práci s Muscle Cards navíc:
    - `MASTER/01_DOCUMENTS/MASTER_ANATOMY.md`
    - `MASTER/01_DOCUMENTS/MUSCLE_CARD_PROFILE_AUDIT.md`
    - `MASTER/02_REFERENCES/ANATOMY/MOOVKA_MASTER_BODY_v02.png`
    - `MASTER/02_REFERENCES/ANATOMY/MASTER_BODY_MAP_v02.png`
-7. Při runtime integraci také `../00_CODEX/00_CODEX_STATE.md`; jeho sekce
+8. Při runtime integraci také `../00_CODEX/00_CODEX_STATE.md`; jeho sekce
    **Historický log** není autoritou proti aktuálnímu MASTERU a inventuře.
-8. Při globálním vizuálním QA použij galerie v
+9. Při globálním vizuálním QA použij galerie v
    `../Pilates Assets/03_Exports/Visual_QA/`.
 
 ## Než vznikne nový obrázek
@@ -65,6 +67,11 @@ starších stavech a chatech nejsou autoritou; rozhoduje aktuální runtime a
 - Program smí používat pouze ACTIVE ID. `swan` je INACTIVE a do runtime
   katalogu ani aktivního součtu nepatří.
 - `dumbbell_pullover` je aktivní.
+- Auditní program V5 je zamítnutý archivní podklad, nikoli implementační
+  specifikace. Schválený směr je cíleně vylepšovat současný 30denní program a
+  samostatně navrhnout nový 56denní program; viz `CHATGPT_PROJECT_GUIDE.md`.
+- `tabletop_crunch`, `double_crunch` a `single_leg_stretch` jsou plánované
+  koncepty se založenými složkami, nikoli runtime lifecycle položky.
 - Aktivní SOURCE používají unversioned názvy; `_v01`, `_v02` apod. nejsou
   výchozí naming pro nové SOURCE.
 - SOURCE vzniká a schvaluje se před Guide Card a Step by Step.

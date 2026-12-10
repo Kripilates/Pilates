@@ -1,6 +1,6 @@
 # EXERCISE PROGRESS — runtime, assety a animace
 
-Aktualizováno: 2026-12-02
+Aktualizováno: 2026-12-10
 
 Zdroj pravdy: aktuální `data.js`, `exercise-lifecycle.js`, runtime mapy v `app.js` a fyzicky existující soubory v repozitáři. Staré ruční statusy OPEN nebyly přebírány.
 
@@ -32,6 +32,13 @@ Zdroj pravdy: aktuální `data.js`, `exercise-lifecycle.js`, runtime mapy v `app
 | `swan` | Jemný záklon vleže | INACTIVE | ✓ | ✓ | ✓ | ✓ | ✓ | — | — |
 
 Žádný DRAFT ani INACTIVE cvik není zařazen v aktuálním 30denním programu nebo ve Spešlech.
+
+### Plánované koncepty mimo lifecycle
+
+`tabletop_crunch`, `double_crunch` a `single_leg_stretch` mají připravené
+canonical složky, ale nejsou v `data.js`, `exercise-lifecycle.js`, programu ani
+Spešlech. Nezapočítávají se do ACTIVE/DRAFT/INACTIVE. Lokální untracked
+`tabletop_crunch_hero.png` je neschválený pracovní vizuál a není runtime asset.
 
 ## Audit animací 63 ACTIVE cviků
 
@@ -136,6 +143,23 @@ Klasifikace:
 - ACTIVE cviky bez MP4 celkem: **48**
 - Skutečně chybějící potřebné animace: **36** (dynamické cviky B + dynamická mobilita D1)
 - Bez potřeby MP4: **12** (statické cviky C + statická protažení D2)
+
+### Fyzické MP4 versus runtime
+
+V `Pilates Assets/02_Exercise_Cards/` bylo 2026-12-10 fyzicky nalezeno **85
+MP4** v 17 cvikových složkách. Pouze 15 z nich je hotových ve smyslu runtime
+mapování. Zbývajících **70 MP4 je nenapojených**; jde o pracovní generace,
+reference, střihy nebo kandidáty a bez individuálního approval se nesmějí
+označit za hotové ani automaticky smazat.
+
+Nenapojené MP4 podle složky: Chest Fly 9, Chest Press 3, Clamshell 3, Dead Bug
+10, Donkey Kick 9, Fire Hydrant 5, Frog Pumps 5, Glute Bridge 1, Heel Taps 6,
+Side Leg Lift 4 a Standing Side Bend 15. Ostatní cvikové složky s MP4 obsahují
+jen aktuálně namapovaný finální soubor.
+
+Aktuálně rozpracované animační směry jsou doložené zejména ve složkách Heel
+Taps a Frog Pumps. Samotné datum nebo název `final`, `preview` či `candidate`
+není approval; rozhoduje explicitní schválení a runtime mapping.
 
 Priorita vychází z charakteru pohybu a počtu zařazení: vysoká = 5+ použití, střední = 2–4, nízká = 0–1. U shodné priority je pořadí podle četnosti.
 

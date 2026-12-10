@@ -1,7 +1,7 @@
 # MOOVKA MASTER
 
 Status: **ACTIVE**
-Aktualizováno: 2026-09-17
+Aktualizováno: 2026-12-10
 
 Tato složka je jediný canonical kořen aktivní MASTER dokumentace a referencí.
 Historické podklady mohou být užitečné jako provenance, ale nejsou autoritou.
@@ -63,5 +63,10 @@ rozcházejí, neopakuj zastaralý souhrn a nejdřív sjednoť dokumentaci.
 - Canonical detailní inventura: `01_DOCUMENTS/EXERCISE_PROGRESS.md`.
 - QA contact sheets: `Pilates Assets/03_Exports/Visual_QA/`; nejsou runtime assety.
 - Archiv konsolidace: `05_Archive/Master_Reference_Consolidation_2026-09-12/`.
+- Archiv tréninkového auditu V1–V5:
+  `05_Archive/Training_Program_Audit_V1_V5_2026-12-10.md`. V5 je zamítnutý
+  analytický podklad a není implementační autorita.
+- Schválený strategický směr a minimální balík pro nové vlákno jsou v
+  `01_DOCUMENTS/CHATGPT_PROJECT_GUIDE.md`.
 
 V aktivním workflow nikdy nepoužívej archiv jako zdroj pravdy.
