@@ -230,15 +230,20 @@ Každá vytvořená kombinace musí být zapsána před nasazením.
 
 | FILE | PRIMARY | SECONDARY | CVIKY | STATUS |
 |---|---|---|---|---|
+| back_arms_primary_muscles_v01.png | Neověřeno | Neověřeno | runtime broad category | FYZICKY PŘÍTOMNÉ — ANATOMY APPROVAL OPEN |
 | back_primary_muscles_v01.png | Záda | — | — | NOVÁ JEDNOTNÁ SÉRIE — MAPOVÁNÍ OPEN |
+| chest_back_primary_muscles_v01.png | Hrudník + záda | — | runtime broad category | FYZICKY PŘÍTOMNÉ — ANATOMY APPROVAL OPEN |
 | chest_shoulders_arms_primary_muscles_v01.png | Neověřeno | Neověřeno | — | FYZICKY PŘÍTOMNÉ — APPROVAL/MAPPING OPEN |
 | core_back_primary_muscles_v01.png | Neověřeno | Neověřeno | — | FYZICKY PŘÍTOMNÉ — APPROVAL/MAPPING OPEN |
 | core_obliques_primary_muscles_v01.png | Core + šikmé břišní svaly | — | — | NOVÁ JEDNOTNÁ SÉRIE — MAPOVÁNÍ OPEN |
 | core_primary_muscles_v01.png | Core | — | — | NOVÁ JEDNOTNÁ SÉRIE — MAPOVÁNÍ OPEN |
 | core_primary_shoulders_secondary_muscles_v01.png | Core | Ramena | — | NOVÁ JEDNOTNÁ SÉRIE — MAPOVÁNÍ OPEN |
-| glutes_primary_core_secondary_muscles_v01.png | Hýždě | Core | `frog` | SCHVÁLENO / NASAZENO |
+| glutes_primary_core_secondary_muscles_v01.png | Hýždě | Core | přesný profil pro `frog`, aktuálně chybně nepřiřazen | SCHVÁLENO — RUNTIME MAPPING K OPRAVĚ |
 | glutes_primary_muscles_v01.png | Hýždě | — | — | NOVÁ JEDNOTNÁ SÉRIE — MAPOVÁNÍ OPEN |
+| glutes_thighs_primary_muscles_v01.png | Neověřeno | Neověřeno | runtime broad category | FYZICKY PŘÍTOMNÉ — ANATOMY APPROVAL OPEN |
+| shoulders_arms_primary_muscles_v01.png | Neověřeno | Neověřeno | runtime broad category | FYZICKY PŘÍTOMNÉ — ANATOMY APPROVAL OPEN |
 | thighs_primary_muscles_v01.png | Stehna | — | — | NOVÁ JEDNOTNÁ SÉRIE — MAPOVÁNÍ OPEN |
+| ChatGPT Image 17. 9. 2026 10_00_16.png | Neověřeno | Neověřeno | — | NESCHVÁLENO / NEMAPOVAT / PŘEJMENOVÁNÍ OPEN |
 ### ZAMÍTNUTO / ODSTRANĚNO
 
 Tyto tři starší varianty nepatří do definitivně schválené jednotné vizuální série,
@@ -248,15 +253,21 @@ nejsou mapované v runtime a byly fyzicky odstraněny, aby nemohly být znovu po
 - `chest_primary_shoulders_triceps_secondary_muscles_v01(2).png`
 - `plie_lower_body_primary_core_secondary_muscles_v01.png`
 
-### Aktuální runtime použití
+### Aktuální runtime použití (ověřeno 2026-12-11)
 
-- Fyzicky existujících verzovaných Muscle Card PNG v repozitáři: **9**.
-- Schválených a aktivně mapovaných PNG: **1**.
-- Tracked PNG bez runtime přiřazení nebo bez doloženého finálního approval: **8**.
-- Nejasných Muscle Card PNG: **0**.
-- Aktivních cviků s Muscle Card: **1**.
-- Aktivních cviků bez Muscle Card: **50**.
-- OPEN cviky: `abduction`, `bicycle`, `bird`, `catcow`, `clam`, `deadbug`, `donkey`, `dumbbell_pullover`, `figure_four`, `glute_bridge_march`, `hamstring_supine`, `heeltaps`, `hip`, `hip_march`, `hollow`, `hundred`, `hydrant`, `chest_fly`, `chest_opener`, `chest_press`, `childs_pose`, `inner_thigh`, `knee_pushup`, `legraises`, `mermaid`, `plank`, `plie`, `press`, `rainbow`, `raise`, `rdl`, `revcrunch`, `rollup`, `row`, `russian`, `scissors`, `sidekick`, `sideleg`, `sideplank`, `sideplank_reach`, `sphinx`, `spine`, `standing_oblique`, `standing_side_bend`, `supine_twist`, `swimming`, `tap`, `thread`, `toetap`, `triceps_kickback`.
+- Fyzicky existujících verzovaných Muscle Card PNG v repozitáři: **14**.
+- Runtime používá: **13 unikátních PNG**.
+- Aktivních cviků s fyzicky platnou runtime cestou: **63/63**.
+- Broken runtime reference: **0**.
+- Nepoužitý a bez doloženého approval: **1 PNG**
+  (`ChatGPT Image 17. 9. 2026 10_00_16.png`).
+- Anatomicky přesná shoda proti 51 autoritativním profilům: **2/51**;
+  `frog` má přesnou schválenou kartu dostupnou, ale runtime používá jinou.
+- Novějších ACTIVE cviků bez autoritativního PRIMARY/SECONDARY profilu: **12**.
+
+Kompletní rozpis, 34 chybějících unikátních kombinací a samostatný plánovaný
+profil `tabletop_crunch` jsou v `MUSCLE_CARD_PROFILE_AUDIT.md`. Technická
+dostupnost PNG se nesmí vydávat za anatomické schválení.
 
 
 Muscle Card PNG jsou uloženy v `Pilates Assets/02_Exercise_Cards/_Muscle_Cards/`.

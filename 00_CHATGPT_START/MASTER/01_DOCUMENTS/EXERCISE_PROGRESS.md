@@ -1,6 +1,6 @@
 # EXERCISE PROGRESS — runtime, assety a animace
 
-Aktualizováno: 2026-12-10
+Aktualizováno: 2026-12-11
 
 Zdroj pravdy: aktuální `data.js`, `exercise-lifecycle.js`, runtime mapy v `app.js` a fyzicky existující soubory v repozitáři. Staré ruční statusy OPEN nebyly přebírány.
 
@@ -14,7 +14,11 @@ Zdroj pravdy: aktuální `data.js`, `exercise-lifecycle.js`, runtime mapy v `app
 - ACTIVE END: **63/63** (56× reuse START, 7× samostatný END)
 - ACTIVE Guide: **63/63**
 - ACTIVE Step: **63/63**
-- ACTIVE Muscle Card: **63/63**
+- ACTIVE Muscle Card — platná runtime cesta: **63/63**
+- ACTIVE Muscle Card — přesná anatomická shoda proti autoritativním profilům:
+  **2/51 ověřeno**, **48/51 nesoulad nebo příliš široká karta**, **1/51 má
+  přesnou kartu dostupnou, ale chybně přiřazenou**; dalších **12 ACTIVE** cviků
+  zatím nemá v `MUSCLE_CARD_PROFILE_AUDIT.md` schválený profil
 - ACTIVE MP4: **15/63**
 
 `✓` znamená, že runtime cesta existuje a cílový soubor byl fyzicky nalezen. `✓ reuse` znamená, že END vědomě používá START. Kódy `D25P` nebo `2AP` označují závěrečné protažení dne či Spešlu. Spešly: 1 = Břicho + pas, 2 = Nohy + hýždě, 3 = Horní část těla.
@@ -37,8 +41,21 @@ Zdroj pravdy: aktuální `data.js`, `exercise-lifecycle.js`, runtime mapy v `app
 
 `tabletop_crunch`, `double_crunch` a `single_leg_stretch` mají připravené
 canonical složky, ale nejsou v `data.js`, `exercise-lifecycle.js`, programu ani
-Spešlech. Nezapočítávají se do ACTIVE/DRAFT/INACTIVE. Lokální untracked
-`tabletop_crunch_hero.png` je neschválený pracovní vizuál a není runtime asset.
+Spešlech. Nezapočítávají se do ACTIVE/DRAFT/INACTIVE.
+
+`tabletop_crunch` má od 2026-12-11 schválené SOURCE
+`tabletop_crunch_start.png` a `tabletop_crunch_hero.png` (oba 1536×1024 RGB),
+hotový Guide 780×1688 RGB a Step 780×2280 RGB. END je plánovaný jako reuse
+START. Optimalizovaný HERO WebP je připraven jako
+`_Library_Thumbnails/tabletop_crunch.webp` i v content cache podle stejného
+standardu jako aktivní knihovní náhledy (640 px, RGB, quality 90, method 6).
+Runtime jej začne používat až při pozdější aktivaci. MP4 ani runtime mapping
+zatím nejsou doplněny a cvik zůstává mimo lifecycle.
+
+Přesná Muscle Card pro `tabletop_crunch` chybí. Požadovaný profil je A01
+PRIMARY / A02 SECONDARY a návrh souboru je
+`core_primary_obliques_secondary_muscles_v01.png`. Přesné zadání je uvedeno v
+`MUSCLE_CARD_PROFILE_AUDIT.md`.
 
 ## Audit animací 63 ACTIVE cviků
 
@@ -226,7 +243,10 @@ Priorita vychází z charakteru pohybu a počtu zařazení: vysoká = 5+ použit
 ## Nesrovnalosti opravené v dokumentaci
 
 - Předchozí dokument uváděl 53 ACTIVE / 7 DRAFT / 1 INACTIVE; aktuální canonical lifecycle je 63 / 1 / 6.
-- Předchozí OPEN statusy Muscle Cards již neodpovídaly runtime: všech 63 ACTIVE cviků má platné mapování na fyzicky existující Muscle Card.
+- Všech 63 ACTIVE cviků má platné runtime mapování na fyzicky existující Muscle
+  Card. To ale neznamená anatomické schválení: aktuální široké runtime kategorie
+  neodpovídají u většiny původních 51 cviků přesným PRIMARY/SECONDARY profilům.
+  Podrobný conformance audit je v `MUSCLE_CARD_PROFILE_AUDIT.md`.
 - Starý OPEN úkol pro Guide/Step u `kneeling_hip_extension` je uzavřen; oba soubory existují a runtime je používá.
 - Runtime obsahuje 15 platných MP4 mapování; všechna míří na fyzicky existující soubory a žádné nepatří neaktivnímu cviku.
 - DRAFT `banded_frog_pump` a všech šest INACTIVE cviků nejsou součástí programu ani Spešlů.
