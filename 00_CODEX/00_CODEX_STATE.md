@@ -12,7 +12,7 @@
   `bridge_band`, `calf_raise`, `standing_hamstring_curl_band`,
   `straight_leg_ball_squeeze` a `swan`.
 - ACTIVE kompletnost: START/HERO/END/Guide/Step/Muscle Card **63/63**.
-- Runtime MP4 mapování: **16** fyzicky existujících videí. Ve cvikových složkách
+- Runtime MP4 mapování: **17** fyzicky existujících videí. Ve cvikových složkách
   jsou navíc pracovní a referenční MP4; jejich existence neznamená approval ani
   runtime použití. Přesná canonical inventura je v
   `00_CHATGPT_START/MASTER/01_DOCUMENTS/EXERCISE_PROGRESS.md`.
@@ -25,12 +25,21 @@
   specifikace. Provenance: `05_Archive/Training_Program_Audit_V1_V5_2026-12-10.md`.
 - Plánované cviky `tabletop_crunch`, `double_crunch` a `single_leg_stretch`
   mají připravené canonical složky, ale nejsou v `data.js` ani lifecycle.
-- Pracovní strom před touto dokumentační změnou obsahoval pouze uživatelský
-  untracked `Pilates Assets/02_Exercise_Cards/Tabletop Crunch/tabletop_crunch_hero.png`.
-  Není schválený, mapovaný ani tímto úkolem upravený.
-- Poslední dokončené technické změny: schválená animace Frog Pumps byla
-  napojená pod canonical ID `frog`; runtime používá 16 schválených MP4 mapování
-  a společný fallback na HERO. Další prioritní animace je Heel Taps.
+  `tabletop_crunch` už má schválené START/HERO, Guide, Step a knihovní náhled;
+  jeho dokončení a aktivace jsou nejbližší implementační krok.
+- Schválený roadmap cíl je **66 ACTIVE**. Po dokončení tří nových cviků se
+  `banded_frog_pump` přesune z DRAFT do INACTIVE; cílový stav bude
+  **66 ACTIVE / 0 DRAFT / 7 INACTIVE**.
+- Pořadí práce: Tabletop Crunch → Double Crunch → Single Leg Stretch → přesun
+  Banded Frog Pump do INACTIVE → pouze společně schválené změny 30denního
+  programu → nový 56denní program → UI a oddělený progres pro dva programy →
+  kontrola Spešlů → další animace podle využití v nových sestavách.
+- Runtime používá 17 schválených MP4 mapování a společný fallback na HERO.
+  Pro Kling jsou připravené Elementy Moovka Model a Moovka Studio; složité
+  pohyby kombinují oba Elementy, START a pohybovou referenci, jednoduché pohyby
+  mají preferovat úspornější Keyframes.
+- ChatGPT řeší koncepci, obrázky, animace a QA. Codex slouží především pro
+  implementaci a cílené kontroly s důrazem na úsporu kreditů.
 - Lifecycle regression testy dne 2026-12-10: **7/7 PASS**. JS syntax
   `app.js`, `data.js`, `exercise-lifecycle.js`: **PASS**.
 - Canonical handoff: `00_CHATGPT_START/MASTER/01_DOCUMENTS/CHATGPT_PROJECT_GUIDE.md`.

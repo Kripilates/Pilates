@@ -1,7 +1,7 @@
 # MOOVKA — PROJECT GUIDE A HANDOFF PRO NOVÉ VLÁKNO
 
 Status: **ACTIVE PROJECT CONTEXT**
-Aktualizováno: **2026-12-10**
+Aktualizováno: **2026-12-15**
 
 Tento dokument je kompaktní předání projektu do nového ChatGPT vlákna. Není
 paralelní autoritou pro specializované oblasti. Vizuální konstanty určuje
@@ -40,14 +40,14 @@ lifecycle testům dne 2026-12-10.
   `standing_hamstring_curl_band`, `straight_leg_ball_squeeze`, `swan`.
 - ACTIVE assety: START 63/63, HERO 63/63, END 63/63, Guide 63/63, Step 63/63,
   Muscle Card 63/63.
-- Runtime MP4: **16/63**. Přesná tabulka a priority jsou v
+- Runtime MP4: **17/63**. Přesná tabulka a priority jsou v
   `EXERCISE_PROGRESS.md`.
 - Fyzicky je ve složkách cviků více pracovních MP4 než runtime mapování. Samotná
   existence MP4 neznamená schválenou animaci; za hotovou se považuje pouze
   fyzicky existující soubor uvedený v `workoutExerciseVideoSources` v `app.js`.
-- Jeden lokální necommitnutý soubor je mimo schválený runtime:
-  `Pilates Assets/02_Exercise_Cards/Tabletop Crunch/tabletop_crunch_hero.png`.
-  Je to neschválený pracovní vizuál; nemaže se, nepřepisuje se a neaktivuje se.
+- `tabletop_crunch` má připravené a schválené START/HERO, Guide, Step,
+  knihovní náhled a kandidátní Muscle Card. Dosud není v `data.js`, lifecycle
+  ani runtime a jeho aktivace je první následující implementační krok.
 
 Lifecycle je dynamický. Žádný pevný expected count není technický invariant.
 ACTIVE ID musí projít strict kontrolou asset mapy, SOURCE a camera/pose class;
@@ -149,8 +149,9 @@ auditní provenance a rozhodnutí jsou uložené v
 
 ## 7. Tři schválené plánované cviky
 
-Tyto tři cviky jsou schválené jako směr další práce, ale **nejsou v `data.js`,
-nejsou v lifecycle a nejsou ACTIVE/DRAFT runtime položky**.
+Tyto tři cviky jsou schválené jako směr další práce, ale **dosud nejsou
+ACTIVE runtime položky**. Cílem po jejich postupném dokončení je
+**66 ACTIVE cviků**.
 
 ### `tabletop_crunch` — Tabletop Crunch
 
@@ -160,7 +161,8 @@ nejsou v lifecycle a nejsou ACTIVE/DRAFT runtime položky**.
 - HERO: kontrolovaná flexe trupu se zvednutými lopatkami;
 - nohy zůstávají nehybné;
 - varianta s pažemi vpřed byla zamítnuta jako příliš podobná Hundred;
-- dosavadní lokální HERO není schválený.
+- schválené START/HERO, Guide, Step a knihovní náhled jsou připravené;
+- zbývá dokončit canonical Muscle Card mapping, metadata, runtime a lifecycle.
 
 ### `double_crunch` — Double Crunch
 
@@ -239,6 +241,10 @@ pravidla jsou v `MASTER_REFERENCE.md`, `IMAGE_WORKFLOW.md` a
 - Video se považuje za nasazené pouze po mapování v
   `workoutExerciseVideoSources`; přehrávač zajišťuje autoplay/muted/loop/
   playsinline, HERO fallback a uvolnění při změně cviku.
+- Pro Kling jsou připravené Elementy **Moovka Model** a **Moovka Studio**.
+  U složitějších pohybů se kombinují oba Elementy, canonical START a pohybová
+  reference. U jednoduchých pohybů se kvůli úspoře kreditů preferují
+  **Keyframes**, pokud bezpečně zachovají identitu, prostředí a techniku cviku.
 - WebP/Pages optimalizaci provádí build pipeline. SOURCE PNG se nenahrazuje
   ručně optimalizovanou kopií.
 
@@ -246,35 +252,39 @@ pravidla jsou v `MASTER_REFERENCE.md`, `IMAGE_WORKFLOW.md` a
 
 ### Uživatelka + ChatGPT
 
-- návrh cviku a techniky;
+- koncepce cviků, programů a designu aplikace;
 - tvorba a schválení START/HERO/případného END;
-- vizuální a anatomické QA;
 - tvorba a schvalování animací;
-- rozhodnutí o skladbě programů a designu aplikace.
+- vizuální, anatomické a obsahové QA.
 
 ### Codex
 
 - příprava složek a uložení schválených podkladů;
 - Guide/Step ze schválených SOURCE podle šablon;
 - kontrola rozměrů, formátů, cest, WebP/build integrace a runtime;
-- cílené mappingy, testy a dokumentace.
+- implementace schválených změn, cílené mappingy, testy a dokumentace;
+- pracovat úsporně a neprovádět plošné audity bez výslovného zadání.
 
 Guide a Step se znovu negenerují jako samostatný AI vizuál. Codex je skládá ze
 schválených podkladů. Commit ani push se neprovádí bez výslovného pokynu.
 
 ## 12. Nejbližší plán práce
 
-1. Schválit finální START/HERO pro tři plánované cviky.
-2. Vytvořit jejich Guide/Step.
-3. Vytvořit a schválit jejich animace.
-4. Připravit pouze cílené změny současného 30denního programu; u každé uvést
-   starý cvik, nový cvik a důvod.
-5. Jednotlivé změny společně schválit.
-6. Navrhnout samostatný 56denní program.
-7. Auditovat účinnost, pestrost, dávkování, délku a přechody obou programů.
-8. Navrhnout volbu programu a oddělený progres.
-9. Implementovat teprve po schválení.
-10. Spešly přehodnotit samostatně až poté.
+1. Dokončit aktivaci `tabletop_crunch`.
+2. Dokončit `double_crunch`.
+3. Dokončit `single_leg_stretch`.
+4. Přesunout `banded_frog_pump` z DRAFT do INACTIVE.
+5. Zachovat původní 30denní program a provést v něm pouze jednotlivě a společně
+   schválené výměny cviků.
+6. Sestavit nový samostatný 56denní program.
+7. Přizpůsobit aplikaci dvěma samostatným programům včetně odděleného progresu.
+8. Zkontrolovat Spešly a upravit je pouze podle samostatně schválených změn.
+9. Pokračovat ve zbývajících animacích podle skutečného využití cviků v nových
+   sestavách.
+
+Cílový lifecycle po dokončení prvních čtyř kroků je **66 ACTIVE / 0 DRAFT /
+7 INACTIVE**. Schválených runtime animací je nyní **17**; další pořadí se po
+schválení nových sestav přepočítá podle jejich skutečného využití.
 
 ## 13. Minimální balík pro nové ChatGPT vlákno
 
