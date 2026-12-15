@@ -40,7 +40,7 @@ lifecycle testům dne 2026-12-10.
   `standing_hamstring_curl_band`, `straight_leg_ball_squeeze`, `swan`.
 - ACTIVE assety: START 63/63, HERO 63/63, END 63/63, Guide 63/63, Step 63/63,
   Muscle Card 63/63.
-- Runtime MP4: **15/63**. Přesná tabulka a priority jsou v
+- Runtime MP4: **16/63**. Přesná tabulka a priority jsou v
   `EXERCISE_PROGRESS.md`.
 - Fyzicky je ve složkách cviků více pracovních MP4 než runtime mapování. Samotná
   existence MP4 neznamená schválenou animaci; za hotovou se považuje pouze

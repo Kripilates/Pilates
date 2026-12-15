@@ -1,6 +1,6 @@
 # 00_CODEX_STATE
 
-## Aktuální stav — handoff 2026-12-10
+## Aktuální stav — handoff 2026-12-15
 
 - Branch `main`; ověřený HEAD: `0b6319bea7f4d80dfa14fc0b12cbc8255ec816c2`.
 - Aplikace: `APP_VERSION='v59.207-dev'`. Lokální `index.html` používá
@@ -12,7 +12,7 @@
   `bridge_band`, `calf_raise`, `standing_hamstring_curl_band`,
   `straight_leg_ball_squeeze` a `swan`.
 - ACTIVE kompletnost: START/HERO/END/Guide/Step/Muscle Card **63/63**.
-- Runtime MP4 mapování: **15** fyzicky existujících videí. Ve cvikových složkách
+- Runtime MP4 mapování: **16** fyzicky existujících videí. Ve cvikových složkách
   jsou navíc pracovní a referenční MP4; jejich existence neznamená approval ani
   runtime použití. Přesná canonical inventura je v
   `00_CHATGPT_START/MASTER/01_DOCUMENTS/EXERCISE_PROGRESS.md`.
@@ -28,9 +28,9 @@
 - Pracovní strom před touto dokumentační změnou obsahoval pouze uživatelský
   untracked `Pilates Assets/02_Exercise_Cards/Tabletop Crunch/tabletop_crunch_hero.png`.
   Není schválený, mapovaný ani tímto úkolem upravený.
-- Poslední dokončené technické změny: založení tří canonical složek pro nové
-  plánované cviky; předtím pracovní MP4/boardy pro Heel Taps; runtime nadále
-  používá 15 schválených MP4 mapování a fallback na HERO.
+- Poslední dokončené technické změny: schválená animace Frog Pumps byla
+  napojená pod canonical ID `frog`; runtime používá 16 schválených MP4 mapování
+  a společný fallback na HERO. Další prioritní animace je Heel Taps.
 - Lifecycle regression testy dne 2026-12-10: **7/7 PASS**. JS syntax
   `app.js`, `data.js`, `exercise-lifecycle.js`: **PASS**.
 - Canonical handoff: `00_CHATGPT_START/MASTER/01_DOCUMENTS/CHATGPT_PROJECT_GUIDE.md`.
