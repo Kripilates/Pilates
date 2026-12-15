@@ -958,6 +958,7 @@ const sharedMuscleCards=Object.freeze({
   core:Object.freeze({src:'Pilates%20Assets/02_Exercise_Cards/_Muscle_Cards/core_primary_muscles_v01.png?v=59216musclemappingfinal',alt:'Břicho',label:'Břicho'}),
   coreBack:Object.freeze({src:'Pilates%20Assets/02_Exercise_Cards/_Muscle_Cards/core_back_primary_muscles_v01.png?v=59216musclemappingfinal',alt:'Břicho a záda',label:'Břicho • záda'}),
   coreObliques:Object.freeze({src:'Pilates%20Assets/02_Exercise_Cards/_Muscle_Cards/core_obliques_primary_muscles_v01.png?v=59216musclemappingfinal',alt:'Břicho a šikmé břišní svaly',label:'Břicho • šikmé'}),
+  tabletopCore:Object.freeze({src:'Pilates%20Assets/02_Exercise_Cards/_Muscle_Cards/core_primary_obliques_secondary_muscles_v01.png',alt:'Přímé a šikmé břišní svaly',label:'Břicho • šikmé'}),
   coreShoulders:Object.freeze({src:'Pilates%20Assets/02_Exercise_Cards/_Muscle_Cards/core_primary_shoulders_secondary_muscles_v01.png?v=59216musclemappingfinal',alt:'Břicho a ramena',label:'Břicho • ramena'}),
   glutes:Object.freeze({src:'Pilates%20Assets/02_Exercise_Cards/_Muscle_Cards/glutes_primary_muscles_v01.png?v=59216musclemappingfinal',alt:'Zadek',label:'Zadek'}),
   glutesCore:Object.freeze({src:'Pilates%20Assets/02_Exercise_Cards/_Muscle_Cards/glutes_primary_core_secondary_muscles_v01.png?v=59216musclemappingfinal',alt:'Zadek a břicho',label:'Zadek • břicho'}),
@@ -2338,6 +2339,31 @@ const referenceExerciseAssets={
       mistakes:['Propnutí loktů.','Příliš hluboké spuštění paží.','Zalomení zápěstí.','Švih nebo zvedání ramen k uším.']
     }
   },
+  tabletop_crunch:{
+    start:'Pilates%20Assets/02_Exercise_Cards/Tabletop%20Crunch/tabletop_crunch_start.png',
+    hero:'Pilates%20Assets/02_Exercise_Cards/Tabletop%20Crunch/tabletop_crunch_hero.png',
+    end:'Pilates%20Assets/02_Exercise_Cards/Tabletop%20Crunch/tabletop_crunch_start.png',
+    guideCard:'Pilates%20Assets/02_Exercise_Cards/Tabletop%20Crunch/tabletop_crunch_guide_card_v01.png',
+    stepByStep:'Pilates%20Assets/02_Exercise_Cards/Tabletop%20Crunch/tabletop_crunch_step_by_step_v01.png',
+    subtitle:'Přímé břišní svaly • stabilita středu těla',
+    miniSteps:[
+      {n:1,title:'START',caption:'Nohy v tabletop',photo:'start'},
+      {n:2,title:'ZKRÁCENÍ',caption:'Lopatky nad podložkou',photo:'hero'},
+      {n:3,title:'NÁVRAT',caption:'Kontrolovaně dolů',photo:'start'}
+    ],
+    steps:[
+      {title:'VÝCHOZÍ POLOHA',text:'Lehni si na záda, zvedni nohy do tabletop a ruce lehce polož za hlavu. Lokty nech otevřené.',photo:'start'},
+      {title:'KONTROLOVANÉ ZKRÁCENÍ',text:'S výdechem zvedni hlavu, ramena a lopatky. Nohy i pánev drž bez pohybu.',photo:'hero'},
+      {title:'POMALÝ NÁVRAT',text:'S nádechem spusť trup zpět bez švihu a tahání za hlavu. Vrať se do START.',photo:'start'}
+    ],
+    info:{difficulty:'Střední',focus:'Přímé břišní svaly',knees:'Nohy v tabletop'},
+    breath:{inhale:'Při návratu',exhale:'Při zvednutí trupu',tempo:'Pomalu a kontrolovaně'},
+    recommendations:{
+      feel:'Práci přímého břišního svalu při stabilních nohách a pánvi.',
+      watch:['Nohy i pánev drž stabilní.','Lokty nech otevřené.','Pohyb veď břichem bez švihu.'],
+      mistakes:['Tahání hlavy rukama.','Zavírání loktů.','Rozhoupání trupu.','Pohyb nohou nebo pánve.']
+    }
+  },
   double_leg_stretch:{
     start:'Pilates%20Assets/02_Exercise_Cards/Double%20Leg%20Stretch/double_leg_stretch_start.png',
     hero:'Pilates%20Assets/02_Exercise_Cards/Double%20Leg%20Stretch/double_leg_stretch_hero.png',
@@ -2586,6 +2612,7 @@ const exerciseMuscleCardAssignments=Object.freeze({
   supine_twist:'coreObliques',
   swimming:'backArms',
   supine_leg_open_close:'thighs',
+  tabletop_crunch:'tabletopCore',
   tap:'glutesThighs',
   thread:'back',
   toetap:'core',
@@ -4206,7 +4233,7 @@ function info(k,opts={}){
   scrollTop();
 }
 const exerciseLibraryCategories={
-  core:{title:'Břicho + pas',support:'Stabilita středu těla, břicho a pas.',icon:'core',ids:['sideplank','kneeling_side_plank_leg_lift','side_plank_knee_drive','seated_knee_circles','deadbug','toetap','revcrunch','hollow','rollup','standing_side_bend','tap','glute_bridge_march','hip_march','standing_oblique','sideplank_reach','heeltaps','bicycle','hundred','scissors','russian','legraises','bird','bear_hover']},
+  core:{title:'Břicho + pas',support:'Stabilita středu těla, břicho a pas.',icon:'core',ids:['tabletop_crunch','sideplank','kneeling_side_plank_leg_lift','side_plank_knee_drive','seated_knee_circles','deadbug','toetap','revcrunch','hollow','rollup','standing_side_bend','tap','glute_bridge_march','hip_march','standing_oblique','sideplank_reach','heeltaps','bicycle','hundred','scissors','russian','legraises','bird','bear_hover']},
   glutes:{title:'Hýždě',support:'Síla, stabilita a kontrola hýždí.',icon:'glutes',ids:['rdl','hydrant','clam','sideleg','sidekick','hip','plie','donkey','kneeling_hip_extension','prone_bent_knee_hip_extension','rainbow','abduction','hamstring_walkouts','frog','glute_bridge_march','bird','swimming']},
   legs:{title:'Nohy',support:'Stehna, kyčle a pevná opora.',icon:'legs',ids:['rdl','inner_thigh','supine_leg_open_close','sideleg','plie','hip_march','scissors','hip','abduction','hamstring_walkouts']},
   upper:{title:'Horní část + prsa',support:'Paže, ramena, hrudník a opora trupu.',icon:'upper',ids:['row','press','raise','hammer_curl','triceps_kickback','chest_press','chest_fly','knee_pushup','dumbbell_pullover','plank','tap','sideplank','sideplank_reach']},

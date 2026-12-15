@@ -256,17 +256,17 @@ nejsou mapované v runtime a byly fyzicky odstraněny, aby nemohly být znovu po
 ### Aktuální runtime použití (ověřeno 2026-12-11)
 
 - Fyzicky existujících verzovaných Muscle Card PNG v repozitáři: **14**.
-- Runtime používá: **13 unikátních PNG**.
-- Aktivních cviků s fyzicky platnou runtime cestou: **63/63**.
+- Runtime používá: **14 unikátních PNG**.
+- Aktivních cviků s fyzicky platnou runtime cestou: **64/64**.
 - Broken runtime reference: **0**.
 - Nepoužitý a bez doloženého approval: **1 PNG**
   (`ChatGPT Image 17. 9. 2026 10_00_16.png`).
-- Anatomicky přesná shoda proti 51 autoritativním profilům: **2/51**;
+- Anatomicky přesná shoda proti 52 autoritativním profilům: **3/52**;
   `frog` má přesnou schválenou kartu dostupnou, ale runtime používá jinou.
 - Novějších ACTIVE cviků bez autoritativního PRIMARY/SECONDARY profilu: **12**.
 
-Kompletní rozpis, 34 chybějících unikátních kombinací a samostatný plánovaný
-profil `tabletop_crunch` jsou v `MUSCLE_CARD_PROFILE_AUDIT.md`. Technická
+Kompletní rozpis, 33 chybějících unikátních kombinací a schválený profil
+`tabletop_crunch` jsou v `MUSCLE_CARD_PROFILE_AUDIT.md`. Technická
 dostupnost PNG se nesmí vydávat za anatomické schválení.
 
 

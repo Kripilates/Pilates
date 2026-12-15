@@ -6,12 +6,12 @@
 - Aplikace: `APP_VERSION='v59.207-dev'`. Lokální `index.html` používá
   `data.js?v=local-dev` a `app.js?v=local-dev`; Pages build přidává deploymentové
   tokeny centrálně.
-- Runtime lifecycle: **63 ACTIVE / 1 DRAFT / 6 INACTIVE**. ACTIVE je dynamická
+- Runtime lifecycle: **64 ACTIVE / 1 DRAFT / 6 INACTIVE**. ACTIVE je dynamická
   množina všech metadata ID kromě explicitních DRAFT/INACTIVE; žádný pevný count
   není invariant. DRAFT je `banded_frog_pump`. INACTIVE jsou `band_pull_apart`,
   `bridge_band`, `calf_raise`, `standing_hamstring_curl_band`,
   `straight_leg_ball_squeeze` a `swan`.
-- ACTIVE kompletnost: START/HERO/END/Guide/Step/Muscle Card **63/63**.
+- ACTIVE kompletnost: START/HERO/END/Guide/Step/Muscle Card **64/64**.
 - Runtime MP4 mapování: **17** fyzicky existujících videí. Ve cvikových složkách
   jsou navíc pracovní a referenční MP4; jejich existence neznamená approval ani
   runtime použití. Přesná canonical inventura je v
@@ -23,15 +23,15 @@
   3/3 kol). Konkrétní 56denní skladba ani UI nejsou schválené.
 - Auditní návrh V5 je **zamítnutý analytický podklad**, nikoli implementační
   specifikace. Provenance: `05_Archive/Training_Program_Audit_V1_V5_2026-12-10.md`.
-- Plánované cviky `tabletop_crunch`, `double_crunch` a `single_leg_stretch`
-  mají připravené canonical složky, ale nejsou v `data.js` ani lifecycle.
-  `tabletop_crunch` už má schválené START/HERO, Guide, Step a knihovní náhled;
-  jeho dokončení a aktivace jsou nejbližší implementační krok.
+- Plánované cviky `double_crunch` a `single_leg_stretch` mají připravené
+  canonical složky, ale nejsou v `data.js` ani lifecycle. `tabletop_crunch` je
+  ACTIVE a má START/HERO/END reuse START, Guide, Step, knihovní náhled a
+  schválenou Muscle Card A01 PRIMARY / A02 SECONDARY.
 - Schválený roadmap cíl je **66 ACTIVE**. Po dokončení tří nových cviků se
   `banded_frog_pump` přesune z DRAFT do INACTIVE; cílový stav bude
   **66 ACTIVE / 0 DRAFT / 7 INACTIVE**.
-- Pořadí práce: Tabletop Crunch → Double Crunch → Single Leg Stretch → přesun
-  Banded Frog Pump do INACTIVE → pouze společně schválené změny 30denního
+- Pořadí práce: Double Crunch → Single Leg Stretch → přesun Banded Frog Pump
+  do INACTIVE → pouze společně schválené změny 30denního
   programu → nový 56denní program → UI a oddělený progres pro dva programy →
   kontrola Spešlů → další animace podle využití v nových sestavách.
 - Runtime používá 17 schválených MP4 mapování a společný fallback na HERO.

@@ -114,11 +114,11 @@ odděluje dvě různé kontroly:
 
 ### Technická inventura
 
-- ACTIVE cviky: **63**
-- ACTIVE přiřazení v `exerciseMuscleCardAssignments`: **63/63**
+- ACTIVE cviky: **64**
+- ACTIVE přiřazení v `exerciseMuscleCardAssignments`: **64/64**
 - neexistující runtime cesty: **0**
 - fyzické PNG v `_Muscle_Cards`: **14**
-- PNG použitá runtime: **13**
+- PNG použitá runtime: **14**
 - fyzicky přítomné, ale nepoužité a bez canonical názvu/approval:
   `ChatGPT Image 17. 9. 2026 10_00_16.png`
 - binárně identické duplicity: **0**
@@ -127,13 +127,14 @@ Nepoužité `ChatGPT Image 17. 9. 2026 10_00_16.png` neodpovídá zamčenému
 pojmenování ani evidenci schválených karet. Audit jej proto klasifikuje jako
 **NESCHVÁLENO / NEMAPOVAT**, nikoli jako kartu připravenou k nasazení.
 
-### Anatomická shoda proti 51 autoritativním profilům
+### Anatomická shoda proti 52 autoritativním profilům
 
-- Přesná aktuální shoda: **2/51** — `rollup` (A01 / —) a `plank` (A01 / A05).
-- Přesná schválená karta existuje, ale runtime používá jinou: **1/51** —
+- Přesná aktuální shoda: **3/52** — `rollup` (A01 / —), `plank` (A01 / A05)
+  a `tabletop_crunch` (A01 / A02).
+- Přesná schválená karta existuje, ale runtime používá jinou: **1/52** —
   `frog` má používat `glutes_primary_core_secondary_muscles_v01.png`, nikoli
   `glutes_thighs_primary_muscles_v01.png`.
-- Neúplné, příliš široké nebo významově odlišné přiřazení: **48/51**.
+- Neúplné, příliš široké nebo významově odlišné přiřazení: **48/52**.
 - ACTIVE cviky bez autoritativního profilu v této tabulce: **12** —
   `bear_hover`, `double_leg_stretch`, `half_kneeling_oblique_crunch`,
   `hammer_curl`, `hamstring_walkouts`, `kneeling_hip_extension`,
@@ -182,16 +183,15 @@ Pro `sidekick` je potřeba nová, vizuálně sjednocená a anatomicky opravená 
 A12 PRIMARY / A11+A03+A02 SECONDARY. Dříve odstraněná stejnojmenná varianta se
 nesmí obnovit, protože byla zamítnuta kvůli nevhodnému přesahu do třísla.
 
-### Unikátní profily, které chybí pro původních 51 cviků
+### Unikátní profily, které chybí
 
 Existuje 37 unikátních autoritativních profilů. Přesné PNG už pokrývá A01/—,
-A01/A05 a A11/A01. Zbývá **34 unikátních kombinací**:
+A01/A02, A01/A05 a A11/A01. Zbývá **33 unikátních kombinací**:
 
 | PRIMARY | SECONDARY | Cviky |
 |---|---|---|
 | A01+A02 | A03 | `bicycle` |
 | A01+A02 | A05 | `tap` |
-| A01 | A02 | `revcrunch` |
 | A01 | A02+A03 | `hundred` |
 | A01 | A03 | `deadbug`, `hip_march`, `hollow`, `legraises`, `scissors`, `toetap` |
 | A01 | A04 | `sphinx` |
@@ -227,23 +227,23 @@ A01/A05 a A11/A01. Zbývá **34 unikátních kombinací**:
 Tento seznam nezahrnuje 12 novějších ACTIVE cviků, dokud pro ně nebude
 schválen autoritativní profil.
 
-### Tabletop Crunch — plánovaný profil a zadání karty
+### Tabletop Crunch — schválený profil a karta
 
-`tabletop_crunch` zatím není v lifecycle ani runtime a tímto auditem se
-neaktivuje.
+`tabletop_crunch` je ACTIVE a runtime používá schválenou kartu
+`core_primary_obliques_secondary_muscles_v01.png`.
 
 - PRIMARY: **A01 Core / přímý břišní sval**
 - SECONDARY: **A02 šikmé břišní svaly**
 - hluboká stabilizace středu je funkčně součástí A01; nevytváří se nová A-kóta
-- přesná existující schválená karta: **NE**
+- přesná existující schválená karta: **ANO**
 - `core_primary_muscles_v01.png` postrádá A02 SECONDARY
 - `core_obliques_primary_muscles_v01.png` zobrazuje A01+A02 bez rozlišení
   PRIMARY/SECONDARY a není přesnou náhradou
 
-Požadovaný nový soubor:
+Schválený soubor:
 `core_primary_obliques_secondary_muscles_v01.png`
 
-Zadání pro vytvoření v ChatGPT:
+Zamčené parametry karty:
 
 1. Editovat výhradně zamčený `MOOVKA_MASTER_BODY_v02`; postavu negenerovat
    znovu.

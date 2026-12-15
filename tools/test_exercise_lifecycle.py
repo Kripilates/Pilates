@@ -65,6 +65,8 @@ class ExerciseLifecycleTests(unittest.TestCase):
         self.assertNotIn("supine_leg_open_close", catalog.draft_ids)
         self.assertIn("prone_bent_knee_hip_extension", catalog.active_ids)
         self.assertNotIn("prone_bent_knee_hip_extension", catalog.draft_ids)
+        self.assertIn("tabletop_crunch", catalog.active_ids)
+        self.assertNotIn("tabletop_crunch", catalog.draft_ids)
 
     def test_active_count_is_dynamic(self) -> None:
         baseline = resolve_exercise_catalog(self.data, self.lifecycle)

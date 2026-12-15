@@ -34,20 +34,19 @@ lifecycle testům dne 2026-12-10.
 - `APP_VERSION`: `v59.207-dev`.
 - Lokální HTML používá `data.js?v=local-dev` a `app.js?v=local-dev`; Pages build
   vytváří deploymentové cache tokeny centrálně.
-- Lifecycle: **63 ACTIVE / 1 DRAFT / 6 INACTIVE**.
+- Lifecycle: **64 ACTIVE / 1 DRAFT / 6 INACTIVE**.
 - DRAFT: `banded_frog_pump`.
 - INACTIVE: `band_pull_apart`, `bridge_band`, `calf_raise`,
   `standing_hamstring_curl_band`, `straight_leg_ball_squeeze`, `swan`.
-- ACTIVE assety: START 63/63, HERO 63/63, END 63/63, Guide 63/63, Step 63/63,
-  Muscle Card 63/63.
-- Runtime MP4: **17/63**. Přesná tabulka a priority jsou v
+- ACTIVE assety: START 64/64, HERO 64/64, END 64/64, Guide 64/64, Step 64/64,
+  Muscle Card 64/64.
+- Runtime MP4: **17/64**. Přesná tabulka a priority jsou v
   `EXERCISE_PROGRESS.md`.
 - Fyzicky je ve složkách cviků více pracovních MP4 než runtime mapování. Samotná
   existence MP4 neznamená schválenou animaci; za hotovou se považuje pouze
   fyzicky existující soubor uvedený v `workoutExerciseVideoSources` v `app.js`.
-- `tabletop_crunch` má připravené a schválené START/HERO, Guide, Step,
-  knihovní náhled a kandidátní Muscle Card. Dosud není v `data.js`, lifecycle
-  ani runtime a jeho aktivace je první následující implementační krok.
+- `tabletop_crunch` je ACTIVE a má schválené START/HERO, END reuse START,
+  Guide, Step, knihovní náhled a Muscle Card A01 PRIMARY / A02 SECONDARY.
 
 Lifecycle je dynamický. Žádný pevný expected count není technický invariant.
 ACTIVE ID musí projít strict kontrolou asset mapy, SOURCE a camera/pose class;
@@ -147,11 +146,11 @@ oblíbené cviky a pestrost a vyžadoval nepřiměřené technické změny. Dost
 auditní provenance a rozhodnutí jsou uložené v
 `05_Archive/Training_Program_Audit_V1_V5_2026-12-10.md`.
 
-## 7. Tři schválené plánované cviky
+## 7. Tři schválené nové cviky
 
-Tyto tři cviky jsou schválené jako směr další práce, ale **dosud nejsou
-ACTIVE runtime položky**. Cílem po jejich postupném dokončení je
-**66 ACTIVE cviků**.
+Tyto tři cviky jsou schválené jako směr další práce. `tabletop_crunch` je již
+ACTIVE; `double_crunch` a `single_leg_stretch` se teprve dokončí. Cílem po
+jejich aktivaci je **66 ACTIVE cviků**.
 
 ### `tabletop_crunch` — Tabletop Crunch
 
@@ -161,8 +160,10 @@ ACTIVE runtime položky**. Cílem po jejich postupném dokončení je
 - HERO: kontrolovaná flexe trupu se zvednutými lopatkami;
 - nohy zůstávají nehybné;
 - varianta s pažemi vpřed byla zamítnuta jako příliš podobná Hundred;
-- schválené START/HERO, Guide, Step a knihovní náhled jsou připravené;
-- zbývá dokončit canonical Muscle Card mapping, metadata, runtime a lifecycle.
+- schválené START/HERO, Guide, Step a knihovní náhled jsou nasazené;
+- END používá START;
+- Muscle Card A01 PRIMARY / A02 SECONDARY, metadata, runtime a lifecycle jsou
+  dokončené; cvik zatím není v programu ani ve Spešlech.
 
 ### `double_crunch` — Double Crunch
 
@@ -270,19 +271,18 @@ schválených podkladů. Commit ani push se neprovádí bez výslovného pokynu.
 
 ## 12. Nejbližší plán práce
 
-1. Dokončit aktivaci `tabletop_crunch`.
-2. Dokončit `double_crunch`.
-3. Dokončit `single_leg_stretch`.
-4. Přesunout `banded_frog_pump` z DRAFT do INACTIVE.
-5. Zachovat původní 30denní program a provést v něm pouze jednotlivě a společně
+1. Dokončit `double_crunch`.
+2. Dokončit `single_leg_stretch`.
+3. Přesunout `banded_frog_pump` z DRAFT do INACTIVE.
+4. Zachovat původní 30denní program a provést v něm pouze jednotlivě a společně
    schválené výměny cviků.
-6. Sestavit nový samostatný 56denní program.
-7. Přizpůsobit aplikaci dvěma samostatným programům včetně odděleného progresu.
-8. Zkontrolovat Spešly a upravit je pouze podle samostatně schválených změn.
-9. Pokračovat ve zbývajících animacích podle skutečného využití cviků v nových
+5. Sestavit nový samostatný 56denní program.
+6. Přizpůsobit aplikaci dvěma samostatným programům včetně odděleného progresu.
+7. Zkontrolovat Spešly a upravit je pouze podle samostatně schválených změn.
+8. Pokračovat ve zbývajících animacích podle skutečného využití cviků v nových
    sestavách.
 
-Cílový lifecycle po dokončení prvních čtyř kroků je **66 ACTIVE / 0 DRAFT /
+Cílový lifecycle po dokončení prvních tří kroků je **66 ACTIVE / 0 DRAFT /
 7 INACTIVE**. Schválených runtime animací je nyní **17**; další pořadí se po
 schválení nových sestav přepočítá podle jejich skutečného využití.
 
