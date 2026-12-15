@@ -19,7 +19,7 @@ Zdroj pravdy: aktuální `data.js`, `exercise-lifecycle.js`, runtime mapy v `app
   **2/51 ověřeno**, **48/51 nesoulad nebo příliš široká karta**, **1/51 má
   přesnou kartu dostupnou, ale chybně přiřazenou**; dalších **12 ACTIVE** cviků
   zatím nemá v `MUSCLE_CARD_PROFILE_AUDIT.md` schválený profil
-- ACTIVE MP4: **16/63**
+- ACTIVE MP4: **17/63**
 
 `✓` znamená, že runtime cesta existuje a cílový soubor byl fyzicky nalezen. `✓ reuse` znamená, že END vědomě používá START. Kódy `D25P` nebo `2AP` označují závěrečné protažení dne či Spešlu. Spešly: 1 = Břicho + pas, 2 = Nohy + hýždě, 3 = Horní část těla.
 
@@ -66,7 +66,7 @@ Klasifikace:
 - **C — statický cvik:** dávka je výdrž v jedné poloze; MP4 není potřebná.
 - **D — protažení a mobilita:** rozděleno na dynamické provedení, kde animace pomůže, a statickou výdrž, kde MP4 není potřebná.
 
-### A. Hotová MP4 animace — 16
+### A. Hotová MP4 animace — 17
 
 | ID | Zobrazovaný název | START | HERO | END | Guide | Step | Muscle | MP4 | 30denní program | Spešly | Použití celkem | Priorita |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---:|---|
@@ -85,13 +85,13 @@ Klasifikace:
 | `dumbbell_pullover` | Pullover s činkou | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 3× (D4, D11, D25) | 3× (3A, 3B, 3C) | 6 | HOTOVO |
 | `standing_side_bend` | Úklony do stran ve stoje | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 5× (D4, D11, D20, D25, D30) | 1× (1B) | 6 | HOTOVO |
 | `frog` | Frog Pumps | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 4× (D5, D12, D22, D26) | 2× (2A, 2C) | 6 | HOTOVO |
+| `heeltaps` | Dotyky pat | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 4× (D6, D16, D23, D30) | 2× (1A, 1C) | 6 | HOTOVO |
 | `hip` | Most | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 4× (D1, D15, D19, D29) | 1× (2A) | 5 | HOTOVO |
 
-### B. Dynamické cviky bez MP4 — 32
+### B. Dynamické cviky bez MP4 — 31
 
 | ID | Zobrazovaný název | START | HERO | END | Guide | Step | Muscle | MP4 | 30denní program | Spešly | Použití celkem | Priorita |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---:|---|
-| `heeltaps` | Dotyky pat | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 4× (D6, D16, D23, D30) | 2× (1A, 1C) | 6 | VYSOKÁ |
 | `russian` | Rotace trupu v sedu | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 4× (D9, D13, D20, D23) | 2× (1A, 1B) | 6 | VYSOKÁ |
 | `standing_oblique` | Boční zkracovačky ve stoji | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | 4× (D9, D16, D23, D27) | 2× (1A, 1C) | 6 | VYSOKÁ |
 | `bicycle` | Bicycle Crunch | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | 4× (D6, D20, D23, D30) | 1× (1B) | 5 | VYSOKÁ |
@@ -156,25 +156,25 @@ Klasifikace:
 
 ## Stav animací a doporučené pořadí
 
-- Hotové animace: **16**
-- ACTIVE cviky bez MP4 celkem: **47**
-- Skutečně chybějící potřebné animace: **35** (dynamické cviky B + dynamická mobilita D1)
+- Hotové animace: **17**
+- ACTIVE cviky bez MP4 celkem: **46**
+- Skutečně chybějící potřebné animace: **34** (dynamické cviky B + dynamická mobilita D1)
 - Bez potřeby MP4: **12** (statické cviky C + statická protažení D2)
 
 ### Fyzické MP4 versus runtime
 
 V `Pilates Assets/02_Exercise_Cards/` bylo 2026-12-15 fyzicky nalezeno **85
-MP4** v 17 cvikových složkách. Pouze 16 z nich je hotových ve smyslu runtime
-mapování. Zbývajících **69 MP4 je nenapojených**; jde o pracovní generace,
+MP4** v 17 cvikových složkách. Pouze 17 z nich je hotových ve smyslu runtime
+mapování. Zbývajících **68 MP4 je nenapojených**; jde o pracovní generace,
 reference, střihy nebo kandidáty a bez individuálního approval se nesmějí
 označit za hotové ani automaticky smazat.
 
 Nenapojené MP4 podle složky: Chest Fly 9, Chest Press 3, Clamshell 3, Dead Bug
-10, Donkey Kick 9, Fire Hydrant 5, Frog Pumps 4, Glute Bridge 1, Heel Taps 6,
+10, Donkey Kick 9, Fire Hydrant 5, Frog Pumps 4, Glute Bridge 1, Heel Taps 5,
 Side Leg Lift 4 a Standing Side Bend 15. Ostatní cvikové složky s MP4 obsahují
 jen aktuálně namapovaný finální soubor.
 
-Další prioritní cvik pro animaci je `heeltaps` (Heel Taps). Samotné datum nebo
+Další prioritní cvik pro animaci je `russian` (Rotace trupu v sedu). Samotné datum nebo
 název `final`, `preview` či `candidate`
 není approval; rozhoduje explicitní schválení a runtime mapping.
 
@@ -182,18 +182,17 @@ Priorita vychází z charakteru pohybu a počtu zařazení: vysoká = 5+ použit
 
 ### VYSOKÁ
 
-1. `heeltaps` — Dotyky pat (30 dní 4×, Spešly 2×, celkem 6×)
-2. `russian` — Rotace trupu v sedu (30 dní 4×, Spešly 2×, celkem 6×)
-3. `standing_oblique` — Boční zkracovačky ve stoji (30 dní 4×, Spešly 2×, celkem 6×)
-4. `bicycle` — Bicycle Crunch (30 dní 4×, Spešly 1×, celkem 5×)
-5. `knee_pushup` — Kliky na kolenou (30 dní 3×, Spešly 2×, celkem 5×)
-6. `legraises` — Zvedání nohou (30 dní 4×, Spešly 1×, celkem 5×)
-7. `plie` — Plié dřep (30 dní 3×, Spešly 2×, celkem 5×)
-8. `raise` — Upažování s činkami (30 dní 2×, Spešly 3×, celkem 5×)
-9. `rollup` — Rolování do sedu (30 dní 4×, Spešly 1×, celkem 5×)
-10. `sidekick` — Side Kick (30 dní 4×, Spešly 1×, celkem 5×)
-11. `sideplank_reach` — Boční prkno s rotací (30 dní 3×, Spešly 2×, celkem 5×)
-12. `triceps_kickback` — Triceps Kickback (30 dní 3×, Spešly 2×, celkem 5×)
+1. `russian` — Rotace trupu v sedu (30 dní 4×, Spešly 2×, celkem 6×)
+2. `standing_oblique` — Boční zkracovačky ve stoji (30 dní 4×, Spešly 2×, celkem 6×)
+3. `bicycle` — Bicycle Crunch (30 dní 4×, Spešly 1×, celkem 5×)
+4. `knee_pushup` — Kliky na kolenou (30 dní 3×, Spešly 2×, celkem 5×)
+5. `legraises` — Zvedání nohou (30 dní 4×, Spešly 1×, celkem 5×)
+6. `plie` — Plié dřep (30 dní 3×, Spešly 2×, celkem 5×)
+7. `raise` — Upažování s činkami (30 dní 2×, Spešly 3×, celkem 5×)
+8. `rollup` — Rolování do sedu (30 dní 4×, Spešly 1×, celkem 5×)
+9. `sidekick` — Side Kick (30 dní 4×, Spešly 1×, celkem 5×)
+10. `sideplank_reach` — Boční prkno s rotací (30 dní 3×, Spešly 2×, celkem 5×)
+11. `triceps_kickback` — Triceps Kickback (30 dní 3×, Spešly 2×, celkem 5×)
 
 ### STŘEDNÍ
 
