@@ -2364,6 +2364,56 @@ const referenceExerciseAssets={
       mistakes:['Tahání hlavy rukama.','Zavírání loktů.','Rozhoupání trupu.','Pohyb nohou nebo pánve.']
     }
   },
+  double_crunch:{
+    start:'Pilates%20Assets/02_Exercise_Cards/Double%20Crunch/double_crunch_start.png',
+    hero:'Pilates%20Assets/02_Exercise_Cards/Double%20Crunch/double_crunch_hero.png',
+    end:'Pilates%20Assets/02_Exercise_Cards/Double%20Crunch/double_crunch_start.png',
+    guideCard:'Pilates%20Assets/02_Exercise_Cards/Double%20Crunch/double_crunch_guide_card_v01.png',
+    stepByStep:'Pilates%20Assets/02_Exercise_Cards/Double%20Crunch/double_crunch_step_by_step_v01.png',
+    subtitle:'Přímé břišní svaly • kontrola pánve',
+    miniSteps:[
+      {n:1,title:'START',caption:'Nohy v tabletop',photo:'start'},
+      {n:2,title:'ZKRÁCENÍ',caption:'Trup a pánev současně',photo:'hero'},
+      {n:3,title:'NÁVRAT',caption:'Kontrolovaně zpět',photo:'start'}
+    ],
+    steps:[
+      {title:'VÝCHOZÍ POLOHA',text:'Lehni si na záda, zvedni nohy do tabletop a ruce lehce polož za hlavu.',photo:'start'},
+      {title:'DVOJITÉ ZKRÁCENÍ',text:'S výdechem současně zvedni lopatky, přitáhni kolena k hrudníku a pánev mírně nadzvedni.',photo:'hero'},
+      {title:'KONTROLOVANÝ NÁVRAT',text:'S nádechem se vrať do výchozí polohy bez švihu a tahání za hlavu.',photo:'start'}
+    ],
+    info:{difficulty:'Střední',focus:'Přímé břišní svaly',knees:'Nohy v tabletop'},
+    breath:{inhale:'Při návratu',exhale:'Při zkrácení',tempo:'Pomalu a kontrolovaně'},
+    recommendations:{
+      feel:'Práci břicha při současném kontrolovaném pohybu trupu a pánve.',
+      watch:['Pohyb veď břichem.','Pánev zvedej jen mírně.','Krk nech dlouhý.'],
+      mistakes:['Tahání hlavy rukama.','Rozhoupání nohou.','Příliš velký zdvih pánve.']
+    }
+  },
+  single_leg_stretch:{
+    start:'Pilates%20Assets/02_Exercise_Cards/Single%20Leg%20Stretch/single_leg_stretch_start.png',
+    hero:'Pilates%20Assets/02_Exercise_Cards/Single%20Leg%20Stretch/single_leg_stretch_hero.png',
+    end:'Pilates%20Assets/02_Exercise_Cards/Single%20Leg%20Stretch/single_leg_stretch_start.png',
+    guideCard:'Pilates%20Assets/02_Exercise_Cards/Single%20Leg%20Stretch/single_leg_stretch_guide_card_v01.png',
+    stepByStep:'Pilates%20Assets/02_Exercise_Cards/Single%20Leg%20Stretch/single_leg_stretch_step_by_step_v01.png',
+    subtitle:'Břicho • stabilita pánve • koordinace',
+    miniSteps:[
+      {n:1,title:'START',caption:'Jedno koleno u hrudníku',photo:'start'},
+      {n:2,title:'VÝMĚNA',caption:'Plynulé střídání nohou',photo:'hero'},
+      {n:3,title:'NÁVRAT',caption:'Zpět do START',photo:'start'}
+    ],
+    steps:[
+      {title:'VÝCHOZÍ POLOHA',text:'Lehni si na záda, zvedni hlavu a lopatky. Jedno koleno přitáhni k hrudníku a druhou nohu natáhni šikmo nad podložku.',photo:'start'},
+      {title:'PLYNULÁ VÝMĚNA',text:'Vystřídej nohy a současně přesuň ruce na holeň pokrčené nohy. Trup drž ve stejné výšce.',photo:'hero'},
+      {title:'STABILNÍ STŘED',text:'Pokračuj plynule bez pohybu pánve a bez spouštění natažené nohy příliš nízko.',photo:'start'}
+    ],
+    info:{difficulty:'Střední',focus:'Břicho a stabilita pánve',knees:'Bez tlaku na kolena'},
+    breath:{inhale:'Plynule mezi výměnami',exhale:'Při přitažení kolena',tempo:'Plynule a kontrolovaně'},
+    recommendations:{
+      feel:'Stálou práci břicha při stabilní pánvi a střídání nohou.',
+      watch:['Pánev drž bez pohybu.','Trup zůstává ve stejné výšce.','Ramena drž daleko od uší.'],
+      mistakes:['Houpání pánve.','Spuštění nohy příliš nízko.','Tahání za pokrčenou nohu.']
+    }
+  },
   double_leg_stretch:{
     start:'Pilates%20Assets/02_Exercise_Cards/Double%20Leg%20Stretch/double_leg_stretch_start.png',
     hero:'Pilates%20Assets/02_Exercise_Cards/Double%20Leg%20Stretch/double_leg_stretch_hero.png',
@@ -2564,6 +2614,7 @@ const exerciseMuscleCardAssignments=Object.freeze({
   childs_pose:'back',
   clam:'glutes',
   deadbug:'core',
+  double_crunch:'tabletopCore',
   double_leg_stretch:'core',
   donkey:'glutes',
   dumbbell_pullover:'chestBack',
@@ -2600,6 +2651,7 @@ const exerciseMuscleCardAssignments=Object.freeze({
   russian:'coreObliques',
   scissors:'core',
   seated_knee_circles:'core',
+  single_leg_stretch:'core',
   sidekick:'glutesThighs',
   sideleg:'glutes',
   side_plank_knee_drive:'coreObliques',
@@ -4233,7 +4285,7 @@ function info(k,opts={}){
   scrollTop();
 }
 const exerciseLibraryCategories={
-  core:{title:'Břicho + pas',support:'Stabilita středu těla, břicho a pas.',icon:'core',ids:['tabletop_crunch','sideplank','kneeling_side_plank_leg_lift','side_plank_knee_drive','seated_knee_circles','deadbug','toetap','revcrunch','hollow','rollup','standing_side_bend','tap','glute_bridge_march','hip_march','standing_oblique','sideplank_reach','heeltaps','bicycle','hundred','scissors','russian','legraises','bird','bear_hover']},
+  core:{title:'Břicho + pas',support:'Stabilita středu těla, břicho a pas.',icon:'core',ids:['tabletop_crunch','double_crunch','single_leg_stretch','sideplank','kneeling_side_plank_leg_lift','side_plank_knee_drive','seated_knee_circles','deadbug','toetap','revcrunch','hollow','rollup','standing_side_bend','tap','glute_bridge_march','hip_march','standing_oblique','sideplank_reach','heeltaps','bicycle','hundred','scissors','russian','legraises','bird','bear_hover']},
   glutes:{title:'Hýždě',support:'Síla, stabilita a kontrola hýždí.',icon:'glutes',ids:['rdl','hydrant','clam','sideleg','sidekick','hip','plie','donkey','kneeling_hip_extension','prone_bent_knee_hip_extension','rainbow','abduction','hamstring_walkouts','frog','glute_bridge_march','bird','swimming']},
   legs:{title:'Nohy',support:'Stehna, kyčle a pevná opora.',icon:'legs',ids:['rdl','inner_thigh','supine_leg_open_close','sideleg','plie','hip_march','scissors','hip','abduction','hamstring_walkouts']},
   upper:{title:'Horní část + prsa',support:'Paže, ramena, hrudník a opora trupu.',icon:'upper',ids:['row','press','raise','hammer_curl','triceps_kickback','chest_press','chest_fly','knee_pushup','dumbbell_pullover','plank','tap','sideplank','sideplank_reach']},

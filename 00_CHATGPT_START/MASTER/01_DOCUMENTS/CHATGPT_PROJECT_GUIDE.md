@@ -34,13 +34,14 @@ lifecycle testům dne 2026-12-10.
 - `APP_VERSION`: `v59.207-dev`.
 - Lokální HTML používá `data.js?v=local-dev` a `app.js?v=local-dev`; Pages build
   vytváří deploymentové cache tokeny centrálně.
-- Lifecycle: **64 ACTIVE / 1 DRAFT / 6 INACTIVE**.
-- DRAFT: `banded_frog_pump`.
+- Lifecycle: **66 ACTIVE / 0 DRAFT / 7 INACTIVE**.
+- DRAFT: žádný.
 - INACTIVE: `band_pull_apart`, `bridge_band`, `calf_raise`,
-  `standing_hamstring_curl_band`, `straight_leg_ball_squeeze`, `swan`.
-- ACTIVE assety: START 64/64, HERO 64/64, END 64/64, Guide 64/64, Step 64/64,
-  Muscle Card 64/64.
-- Runtime MP4: **17/64**. Přesná tabulka a priority jsou v
+  `standing_hamstring_curl_band`, `straight_leg_ball_squeeze`, `swan`,
+  `banded_frog_pump`.
+- ACTIVE assety: START 66/66, HERO 66/66, END 66/66, Guide 66/66, Step 66/66,
+  Muscle Card 66/66.
+- Runtime MP4: **17/66**. Přesná tabulka a priority jsou v
   `EXERCISE_PROGRESS.md`.
 - Fyzicky je ve složkách cviků více pracovních MP4 než runtime mapování. Samotná
   existence MP4 neznamená schválenou animaci; za hotovou se považuje pouze
@@ -148,9 +149,8 @@ auditní provenance a rozhodnutí jsou uložené v
 
 ## 7. Tři schválené nové cviky
 
-Tyto tři cviky jsou schválené jako směr další práce. `tabletop_crunch` je již
-ACTIVE; `double_crunch` a `single_leg_stretch` se teprve dokončí. Cílem po
-jejich aktivaci je **66 ACTIVE cviků**.
+Tyto tři cviky jsou dokončené a ACTIVE. Cílový počet **66 ACTIVE cviků** je
+dosažen.
 
 ### `tabletop_crunch` — Tabletop Crunch
 
@@ -169,13 +169,15 @@ jejich aktivaci je **66 ACTIVE cviků**.
 
 - současná kontrolovaná flexe horní části trupu a zadní náklon/zvednutí pánve;
 - kombinuje horní zkracovačku s Reverse Crunch;
-- poloha paží a finální vizuální provedení nejsou rozhodnuté.
+- schválené START/HERO, Guide a Step jsou nasazené; END používá START;
+- používá schválenou existující kartu pro přímé a šikmé břišní svaly.
 
 ### `single_leg_stretch` — Single Leg Stretch
 
 - střídavé natahování nohou s horní částí trupu nahoře;
 - přímý břišní sval pracuje převážně izometricky;
-- finální vizuální provedení není rozhodnuté;
+- schválené START/HERO, Guide a Step jsou nasazené; END používá START;
+- používá schválenou existující kartu pro core;
 - nemá se vydávat za plnou náhradu dynamické flexe přímého břišního svalu.
 
 Dávkování všech tří se stanoví až při schvalování programů.
@@ -271,19 +273,16 @@ schválených podkladů. Commit ani push se neprovádí bez výslovného pokynu.
 
 ## 12. Nejbližší plán práce
 
-1. Dokončit `double_crunch`.
-2. Dokončit `single_leg_stretch`.
-3. Přesunout `banded_frog_pump` z DRAFT do INACTIVE.
-4. Zachovat původní 30denní program a provést v něm pouze jednotlivě a společně
+1. Zachovat původní 30denní program a provést v něm pouze jednotlivě a společně
    schválené výměny cviků.
-5. Sestavit nový samostatný 56denní program.
-6. Přizpůsobit aplikaci dvěma samostatným programům včetně odděleného progresu.
-7. Zkontrolovat Spešly a upravit je pouze podle samostatně schválených změn.
-8. Pokračovat ve zbývajících animacích podle skutečného využití cviků v nových
+2. Sestavit nový samostatný 56denní program.
+3. Přizpůsobit aplikaci dvěma samostatným programům včetně odděleného progresu.
+4. Zkontrolovat Spešly a upravit je pouze podle samostatně schválených změn.
+5. Pokračovat ve zbývajících animacích podle skutečného využití cviků v nových
    sestavách.
 
-Cílový lifecycle po dokončení prvních tří kroků je **66 ACTIVE / 0 DRAFT /
-7 INACTIVE**. Schválených runtime animací je nyní **17**; další pořadí se po
+Cílový lifecycle **66 ACTIVE / 0 DRAFT / 7 INACTIVE** je dosažen.
+Schválených runtime animací je nyní **17**; další pořadí se po
 schválení nových sestav přepočítá podle jejich skutečného využití.
 
 ## 13. Minimální balík pro nové ChatGPT vlákno

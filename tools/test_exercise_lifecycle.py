@@ -38,9 +38,7 @@ class ExerciseLifecycleTests(unittest.TestCase):
     def test_current_lifecycle_counts_and_program_scope(self) -> None:
         catalog = resolve_exercise_catalog(self.data, self.lifecycle)
         program_ids = set(visual_qa.active_ids_in_program_order(self.data))
-        expected_draft = {
-            "banded_frog_pump",
-        }
+        expected_draft = set()
         expected_inactive = [
             "swan",
             "standing_hamstring_curl_band",
@@ -48,12 +46,13 @@ class ExerciseLifecycleTests(unittest.TestCase):
             "straight_leg_ball_squeeze",
             "bridge_band",
             "band_pull_apart",
+            "banded_frog_pump",
         ]
         self.assertEqual(
             set(catalog.active_ids),
             set(self.data.get("exercises", {})) - set(expected_inactive),
         )
-        self.assertEqual(len(catalog.draft_ids), 1)
+        self.assertEqual(len(catalog.draft_ids), 0)
         self.assertEqual(set(catalog.draft_ids), expected_draft)
         self.assertEqual(catalog.inactive_ids, expected_inactive)
         self.assertTrue(program_ids.isdisjoint(catalog.draft_ids))
@@ -67,6 +66,8 @@ class ExerciseLifecycleTests(unittest.TestCase):
         self.assertNotIn("prone_bent_knee_hip_extension", catalog.draft_ids)
         self.assertIn("tabletop_crunch", catalog.active_ids)
         self.assertNotIn("tabletop_crunch", catalog.draft_ids)
+        self.assertIn("double_crunch", catalog.active_ids)
+        self.assertIn("single_leg_stretch", catalog.active_ids)
 
     def test_active_count_is_dynamic(self) -> None:
         baseline = resolve_exercise_catalog(self.data, self.lifecycle)

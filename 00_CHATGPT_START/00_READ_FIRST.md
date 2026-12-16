@@ -70,8 +70,8 @@ starších stavech a chatech nejsou autoritou; rozhoduje aktuální runtime a
 - Auditní program V5 je zamítnutý archivní podklad, nikoli implementační
   specifikace. Schválený směr je cíleně vylepšovat současný 30denní program a
   samostatně navrhnout nový 56denní program; viz `CHATGPT_PROJECT_GUIDE.md`.
-- `tabletop_crunch`, `double_crunch` a `single_leg_stretch` jsou plánované
-  koncepty se založenými složkami, nikoli runtime lifecycle položky.
+- `tabletop_crunch`, `double_crunch` a `single_leg_stretch` jsou dokončené
+  ACTIVE cviky; zatím nejsou zařazené v programu ani ve Spešlech.
 - Aktivní SOURCE používají unversioned názvy; `_v01`, `_v02` apod. nejsou
   výchozí naming pro nové SOURCE.
 - SOURCE vzniká a schvaluje se před Guide Card a Step by Step.

@@ -6,20 +6,20 @@ Zdroj pravdy: aktuální `data.js`, `exercise-lifecycle.js`, runtime mapy v `app
 
 ## Souhrn lifecycle a assetů
 
-- **ACTIVE: 64**
-- **DRAFT: 1** (`banded_frog_pump`)
-- **INACTIVE: 6** (`band_pull_apart, bridge_band, calf_raise, standing_hamstring_curl_band, straight_leg_ball_squeeze, swan`)
-- ACTIVE START: **64/64**
-- ACTIVE HERO: **64/64**
-- ACTIVE END: **64/64** (57× reuse START, 7× samostatný END)
-- ACTIVE Guide: **64/64**
-- ACTIVE Step: **64/64**
-- ACTIVE Muscle Card — platná runtime cesta: **64/64**
+- **ACTIVE: 66**
+- **DRAFT: 0**
+- **INACTIVE: 7** (`band_pull_apart, banded_frog_pump, bridge_band, calf_raise, standing_hamstring_curl_band, straight_leg_ball_squeeze, swan`)
+- ACTIVE START: **66/66**
+- ACTIVE HERO: **66/66**
+- ACTIVE END: **66/66** (59× reuse START, 7× samostatný END)
+- ACTIVE Guide: **66/66**
+- ACTIVE Step: **66/66**
+- ACTIVE Muscle Card — platná runtime cesta: **66/66**
 - ACTIVE Muscle Card — přesná anatomická shoda proti autoritativním profilům:
   **3/52 ověřeno**, **48/52 nesoulad nebo příliš široká karta**, **1/52 má
   přesnou kartu dostupnou, ale chybně přiřazenou**; dalších **12 ACTIVE** cviků
   zatím nemá v `MUSCLE_CARD_PROFILE_AUDIT.md` schválený profil
-- ACTIVE MP4: **17/64**
+- ACTIVE MP4: **17/66**
 
 `✓` znamená, že runtime cesta existuje a cílový soubor byl fyzicky nalezen. `✓ reuse` znamená, že END vědomě používá START. Kódy `D25P` nebo `2AP` označují závěrečné protažení dne či Spešlu. Spešly: 1 = Břicho + pas, 2 = Nohy + hýždě, 3 = Horní část těla.
 
@@ -27,7 +27,7 @@ Zdroj pravdy: aktuální `data.js`, `exercise-lifecycle.js`, runtime mapy v `app
 
 | ID | Název | Lifecycle | START | HERO | END | Guide | Step | Muscle | MP4 |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
-| `banded_frog_pump` | Frog Pumps s gumou | DRAFT | — | — | — | — | — | ✓ | — |
+| `banded_frog_pump` | Frog Pumps s gumou | INACTIVE | — | — | — | — | — | ✓ | — |
 | `band_pull_apart` | Band Pull Apart | INACTIVE | — | — | — | — | — | — | — |
 | `bridge_band` | Most s gumou | INACTIVE | — | — | — | — | — | — | — |
 | `calf_raise` | Calf Raise | INACTIVE | — | — | — | — | — | — | — |
@@ -37,10 +37,11 @@ Zdroj pravdy: aktuální `data.js`, `exercise-lifecycle.js`, runtime mapy v `app
 
 Žádný DRAFT ani INACTIVE cvik není zařazen v aktuálním 30denním programu nebo ve Spešlech.
 
-### Plánované koncepty mimo lifecycle
+### Nově dokončené ACTIVE cviky
 
-`double_crunch` a `single_leg_stretch` mají připravené canonical složky, ale
-nejsou v `data.js`, `exercise-lifecycle.js`, programu ani Spešlech.
+`double_crunch` a `single_leg_stretch` mají canonical START/HERO, END reuse
+START, Guide, Step, knihovní zobrazení, runtime metadata, camera class a
+existující schválenou Muscle Card. Nejsou zatím v programu ani Spešlech.
 Nezapočítávají se do ACTIVE/DRAFT/INACTIVE.
 
 `tabletop_crunch` má od 2026-12-11 schválené SOURCE
@@ -53,7 +54,7 @@ schválenou Muscle Card `core_primary_obliques_secondary_muscles_v01.png` s
 profilem A01 PRIMARY / A02 SECONDARY. MP4 zatím nemá a není zařazen v
 30denním programu ani ve Spešlech.
 
-## Audit animací 64 ACTIVE cviků
+## Audit animací 66 ACTIVE cviků
 
 Klasifikace:
 
@@ -84,7 +85,7 @@ Klasifikace:
 | `heeltaps` | Dotyky pat | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 4× (D6, D16, D23, D30) | 2× (1A, 1C) | 6 | HOTOVO |
 | `hip` | Most | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 4× (D1, D15, D19, D29) | 1× (2A) | 5 | HOTOVO |
 
-### B. Dynamické cviky bez MP4 — 32
+### B. Dynamické cviky bez MP4 — 34
 
 | ID | Zobrazovaný název | START | HERO | END | Guide | Step | Muscle | MP4 | 30denní program | Spešly | Použití celkem | Priorita |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---:|---|
@@ -104,6 +105,8 @@ Klasifikace:
 | `hundred` | Kmity pažemi vleže | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 3× (D6, D11, D20) | 1× (1A) | 4 | STŘEDNÍ |
 | `revcrunch` | Obrácené zkracovačky | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 3× (D2, D6, D13) | 1× (1A) | 4 | STŘEDNÍ |
 | `tabletop_crunch` | Tabletop Crunch | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | — | — | 0 | POZDĚJI PODLE NOVÝCH SESTAV |
+| `double_crunch` | Dvojitá zkracovačka | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | — | — | 0 | POZDĚJI PODLE NOVÝCH SESTAV |
+| `single_leg_stretch` | Střídavé natahování nohou | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | — | — | 0 | POZDĚJI PODLE NOVÝCH SESTAV |
 | `swimming` | Swimming | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 3× (D10, D18, D25) | 1× (3B) | 4 | STŘEDNÍ |
 | `toetap` | Střídavé spouštění špičky | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 3× (D2, D4, D13) | 1× (1B) | 4 | STŘEDNÍ |
 | `abduction` | Roznožování v mostu | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 3× (D5, D12, D19) | — | 3 | STŘEDNÍ |
@@ -154,8 +157,8 @@ Klasifikace:
 ## Stav animací a doporučené pořadí
 
 - Hotové animace: **17**
-- ACTIVE cviky bez MP4 celkem: **47**
-- Skutečně chybějící potřebné animace: **35** (dynamické cviky B + dynamická mobilita D1)
+- ACTIVE cviky bez MP4 celkem: **49**
+- Skutečně chybějící potřebné animace: **37** (dynamické cviky B + dynamická mobilita D1)
 - Bez potřeby MP4: **12** (statické cviky C + statická protažení D2)
 
 ### Fyzické MP4 versus runtime
@@ -238,13 +241,13 @@ Priorita vychází z charakteru pohybu a počtu zařazení: vysoká = 5+ použit
 ## Nesrovnalosti opravené v dokumentaci
 
 - Předchozí dokument uváděl 53 ACTIVE / 7 DRAFT / 1 INACTIVE; aktuální canonical lifecycle je 63 / 1 / 6.
-- Všech 64 ACTIVE cviků má platné runtime mapování na fyzicky existující Muscle
+- Všech 66 ACTIVE cviků má platné runtime mapování na fyzicky existující Muscle
   Card. To ale neznamená anatomické schválení: aktuální široké runtime kategorie
   neodpovídají u většiny původních 51 cviků přesným PRIMARY/SECONDARY profilům.
   Podrobný conformance audit je v `MUSCLE_CARD_PROFILE_AUDIT.md`.
 - Starý OPEN úkol pro Guide/Step u `kneeling_hip_extension` je uzavřen; oba soubory existují a runtime je používá.
 - Runtime obsahuje 16 platných MP4 mapování; všechna míří na fyzicky existující soubory a žádné nepatří neaktivnímu cviku.
-- DRAFT `banded_frog_pump` a všech šest INACTIVE cviků nejsou součástí programu ani Spešlů.
+- Všech sedm INACTIVE cviků včetně `banded_frog_pump` není součástí programu ani Spešlů.
 
 ## Metoda auditu
 
