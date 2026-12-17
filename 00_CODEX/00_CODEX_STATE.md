@@ -6,7 +6,7 @@
 - Aplikace: `APP_VERSION='v59.207-dev'`. Lokální `index.html` používá
   `data.js?v=local-dev` a `app.js?v=local-dev`; Pages build přidává deploymentové
   tokeny centrálně.
-- Runtime lifecycle: **66 ACTIVE / 0 DRAFT / 7 INACTIVE**. ACTIVE je dynamická
+- Runtime lifecycle: **67 ACTIVE / 0 DRAFT / 7 INACTIVE**. ACTIVE je dynamická
   množina všech metadata ID kromě explicitních DRAFT/INACTIVE; žádný pevný count
   není invariant. INACTIVE jsou `banded_frog_pump`, `band_pull_apart`,
   `bridge_band`, `calf_raise`, `standing_hamstring_curl_band`,
@@ -26,7 +26,8 @@
 - `tabletop_crunch`, `double_crunch` a `single_leg_stretch` jsou ACTIVE a mají
   START/HERO/END reuse START, Guide, Step, knihovní zobrazení a schválené
   existující Muscle Cards. `banded_frog_pump` je INACTIVE.
-- Schválený roadmap stav **66 ACTIVE / 0 DRAFT / 7 INACTIVE** je dosažen.
+- Aktuální lifecycle stav je **67 ACTIVE / 0 DRAFT / 7 INACTIVE**; nově je
+  dokončený `straight_leg_raise`.
 - Pořadí další práce: pouze společně schválené změny 30denního
   programu → nový 56denní program → UI a oddělený progres pro dva programy →
   kontrola Spešlů → další animace podle využití v nových sestavách.

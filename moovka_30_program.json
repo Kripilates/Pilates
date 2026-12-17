@@ -1,0 +1,1444 @@
+[
+  {
+    "day": 1,
+    "items": [
+      [
+        "plie",
+        {
+          "easy": "10×",
+          "medium": "12×",
+          "hard": "15×"
+        }
+      ],
+      [
+        "rdl",
+        {
+          "easy": "8×",
+          "medium": "11×",
+          "hard": "14×"
+        }
+      ],
+      [
+        "hydrant",
+        {
+          "easy": "8/8",
+          "medium": "10/10",
+          "hard": "12/12"
+        }
+      ],
+      [
+        "straight_leg_raise",
+        {
+          "easy": "8/8",
+          "medium": "10/10",
+          "hard": "12/12"
+        }
+      ],
+      [
+        "inner_thigh",
+        {
+          "easy": "8/8",
+          "medium": "10/10",
+          "hard": "12/12"
+        }
+      ],
+      [
+        "hip",
+        {
+          "easy": "10×",
+          "medium": "12×",
+          "hard": "15×"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 2,
+    "items": [
+      [
+        "sideplank",
+        {
+          "easy": "15 s/strana",
+          "medium": "20 s/strana",
+          "hard": "25 s/strana"
+        }
+      ],
+      [
+        "hip_march",
+        {
+          "easy": "7/7",
+          "medium": "9/9",
+          "hard": "11/11"
+        }
+      ],
+      [
+        "tabletop_crunch",
+        {
+          "easy": "8×",
+          "medium": "10×",
+          "hard": "12×"
+        }
+      ],
+      [
+        "revcrunch",
+        {
+          "easy": "8×",
+          "medium": "10×",
+          "hard": "12×"
+        }
+      ],
+      [
+        "hollow",
+        {
+          "easy": "15 s",
+          "medium": "20 s",
+          "hard": "30 s"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 3,
+    "items": [
+      [
+        "row",
+        {
+          "easy": "8×",
+          "medium": "11×",
+          "hard": "14×"
+        }
+      ],
+      [
+        "press",
+        {
+          "easy": "8×",
+          "medium": "9×",
+          "hard": "12×"
+        }
+      ],
+      [
+        "raise",
+        {
+          "easy": "8×",
+          "medium": "9×",
+          "hard": "12×"
+        }
+      ],
+      [
+        "triceps_kickback",
+        {
+          "easy": "8×",
+          "medium": "11×",
+          "hard": "14×"
+        }
+      ],
+      [
+        "bird",
+        {
+          "easy": "14× střídavě",
+          "medium": "18× střídavě",
+          "hard": "22× střídavě"
+        }
+      ],
+      [
+        "plank",
+        {
+          "easy": "15 s",
+          "medium": "20 s",
+          "hard": "30 s"
+        }
+      ],
+      [
+        "chest_fly",
+        {
+          "easy": "8×",
+          "medium": "9×",
+          "hard": "12×"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 4,
+    "items": [
+      [
+        "bird",
+        {
+          "easy": "16× střídavě",
+          "medium": "20× střídavě",
+          "hard": "24× střídavě"
+        }
+      ],
+      [
+        "clam",
+        {
+          "easy": "8/8",
+          "medium": "10/10",
+          "hard": "12/12"
+        }
+      ],
+      [
+        "chest_press",
+        {
+          "easy": "8×",
+          "medium": "11×",
+          "hard": "14×"
+        }
+      ],
+      [
+        "dumbbell_pullover",
+        {
+          "easy": "8×",
+          "medium": "11×",
+          "hard": "14×"
+        }
+      ],
+      [
+        "double_crunch",
+        {
+          "easy": "8×",
+          "medium": "10×",
+          "hard": "12×"
+        }
+      ],
+      [
+        "glute_bridge_march",
+        {
+          "easy": "8× střídavě",
+          "medium": "10× střídavě",
+          "hard": "14× střídavě"
+        }
+      ],
+      [
+        "rollup",
+        {
+          "easy": "4×",
+          "medium": "6×",
+          "hard": "8×"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 5,
+    "items": [
+      [
+        "plie",
+        {
+          "easy": "11×",
+          "medium": "13×",
+          "hard": "16×"
+        }
+      ],
+      [
+        "donkey",
+        {
+          "easy": "8/8",
+          "medium": "10/10",
+          "hard": "12/12"
+        }
+      ],
+      [
+        "rainbow",
+        {
+          "easy": "7/7",
+          "medium": "9/9",
+          "hard": "11/11"
+        }
+      ],
+      [
+        "sideleg",
+        {
+          "easy": "8/8",
+          "medium": "10/10",
+          "hard": "12/12"
+        }
+      ],
+      [
+        "abduction",
+        {
+          "easy": "10×",
+          "medium": "12×",
+          "hard": "15×"
+        }
+      ],
+      [
+        "frog",
+        {
+          "easy": "14×",
+          "medium": "17×",
+          "hard": "20×"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 6,
+    "items": [
+      [
+        "bear_hover",
+        {
+          "easy": "15 s",
+          "medium": "20 s",
+          "hard": "30 s"
+        }
+      ],
+      [
+        "sideplank_reach",
+        {
+          "easy": "5/5",
+          "medium": "7/7",
+          "hard": "9/9"
+        }
+      ],
+      [
+        "heeltaps",
+        {
+          "easy": "14× střídavě",
+          "medium": "18× střídavě",
+          "hard": "22× střídavě"
+        }
+      ],
+      [
+        "double_crunch",
+        {
+          "easy": "10×",
+          "medium": "12×",
+          "hard": "14×"
+        }
+      ],
+      [
+        "revcrunch",
+        {
+          "easy": "10×",
+          "medium": "12×",
+          "hard": "14×"
+        }
+      ],
+      [
+        "hundred",
+        {
+          "easy": "20 s",
+          "medium": "25 s",
+          "hard": "35 s"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 7,
+    "items": []
+  },
+  {
+    "day": 8,
+    "items": [
+      [
+        "plie",
+        {
+          "easy": "12×",
+          "medium": "14×",
+          "hard": "17×"
+        }
+      ],
+      [
+        "rdl",
+        {
+          "easy": "9×",
+          "medium": "12×",
+          "hard": "15×"
+        }
+      ],
+      [
+        "sidekick",
+        {
+          "easy": "7/7",
+          "medium": "9/9",
+          "hard": "11/11"
+        }
+      ],
+      [
+        "inner_thigh",
+        {
+          "easy": "9/9",
+          "medium": "11/11",
+          "hard": "13/13"
+        }
+      ],
+      [
+        "straight_leg_raise",
+        {
+          "easy": "9/9",
+          "medium": "11/11",
+          "hard": "13/13"
+        }
+      ],
+      [
+        "glute_bridge_march",
+        {
+          "easy": "10× střídavě",
+          "medium": "12× střídavě",
+          "hard": "16× střídavě"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 9,
+    "items": [
+      [
+        "sideplank_reach",
+        {
+          "easy": "7/7",
+          "medium": "9/9",
+          "hard": "11/11"
+        }
+      ],
+      [
+        "russian",
+        {
+          "easy": "14× střídavě",
+          "medium": "18× střídavě",
+          "hard": "22× střídavě"
+        }
+      ],
+      [
+        "toetap",
+        {
+          "easy": "14× střídavě",
+          "medium": "18× střídavě",
+          "hard": "22× střídavě"
+        }
+      ],
+      [
+        "legraises",
+        {
+          "easy": "8×",
+          "medium": "10×",
+          "hard": "12×"
+        }
+      ],
+      [
+        "single_leg_stretch",
+        {
+          "easy": "14× střídavě",
+          "medium": "18× střídavě",
+          "hard": "22× střídavě"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 10,
+    "items": [
+      [
+        "row",
+        {
+          "easy": "9×",
+          "medium": "12×",
+          "hard": "15×"
+        }
+      ],
+      [
+        "hammer_curl",
+        {
+          "easy": "8×",
+          "medium": "11×",
+          "hard": "14×"
+        }
+      ],
+      [
+        "triceps_kickback",
+        {
+          "easy": "10×",
+          "medium": "13×",
+          "hard": "16×"
+        }
+      ],
+      [
+        "knee_pushup",
+        {
+          "easy": "4×",
+          "medium": "6×",
+          "hard": "8×"
+        }
+      ],
+      [
+        "bird",
+        {
+          "easy": "18× střídavě",
+          "medium": "22× střídavě",
+          "hard": "26× střídavě"
+        }
+      ],
+      [
+        "swimming",
+        {
+          "easy": "20 s",
+          "medium": "25 s",
+          "hard": "35 s"
+        }
+      ],
+      [
+        "chest_press",
+        {
+          "easy": "9×",
+          "medium": "12×",
+          "hard": "15×"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 11,
+    "items": [
+      [
+        "raise",
+        {
+          "easy": "10×",
+          "medium": "11×",
+          "hard": "14×"
+        }
+      ],
+      [
+        "rdl",
+        {
+          "easy": "10×",
+          "medium": "13×",
+          "hard": "16×"
+        }
+      ],
+      [
+        "dumbbell_pullover",
+        {
+          "easy": "10×",
+          "medium": "13×",
+          "hard": "16×"
+        }
+      ],
+      [
+        "chest_fly",
+        {
+          "easy": "9×",
+          "medium": "10×",
+          "hard": "13×"
+        }
+      ],
+      [
+        "revcrunch",
+        {
+          "easy": "12×",
+          "medium": "14×",
+          "hard": "16×"
+        }
+      ],
+      [
+        "hundred",
+        {
+          "easy": "25 s",
+          "medium": "30 s",
+          "hard": "40 s"
+        }
+      ],
+      [
+        "scissors",
+        {
+          "easy": "14× střídavě",
+          "medium": "18× střídavě",
+          "hard": "22× střídavě"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 12,
+    "items": [
+      [
+        "kneeling_hip_extension",
+        {
+          "easy": "10×",
+          "medium": "12×",
+          "hard": "15×"
+        }
+      ],
+      [
+        "hydrant",
+        {
+          "easy": "9/9",
+          "medium": "11/11",
+          "hard": "13/13"
+        }
+      ],
+      [
+        "clam",
+        {
+          "easy": "10/10",
+          "medium": "12/12",
+          "hard": "14/14"
+        }
+      ],
+      [
+        "inner_thigh",
+        {
+          "easy": "10/10",
+          "medium": "12/12",
+          "hard": "14/14"
+        }
+      ],
+      [
+        "prone_bent_knee_hip_extension",
+        {
+          "easy": "8/8",
+          "medium": "10/10",
+          "hard": "12/12"
+        }
+      ],
+      [
+        "hip",
+        {
+          "easy": "12×",
+          "medium": "14×",
+          "hard": "17×"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 13,
+    "items": [
+      [
+        "half_kneeling_oblique_crunch",
+        {
+          "easy": "7/7",
+          "medium": "9/9",
+          "hard": "11/11"
+        }
+      ],
+      [
+        "toetap",
+        {
+          "easy": "18× střídavě",
+          "medium": "22× střídavě",
+          "hard": "26× střídavě"
+        }
+      ],
+      [
+        "tabletop_crunch",
+        {
+          "easy": "9×",
+          "medium": "11×",
+          "hard": "13×"
+        }
+      ],
+      [
+        "legraises",
+        {
+          "easy": "10×",
+          "medium": "12×",
+          "hard": "14×"
+        }
+      ],
+      [
+        "bicycle",
+        {
+          "easy": "14× střídavě",
+          "medium": "18× střídavě",
+          "hard": "22× střídavě"
+        }
+      ],
+      [
+        "hollow",
+        {
+          "easy": "20 s",
+          "medium": "25 s",
+          "hard": "35 s"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 14,
+    "items": []
+  },
+  {
+    "day": 15,
+    "items": [
+      [
+        "plie",
+        {
+          "easy": "13×",
+          "medium": "15×",
+          "hard": "18×"
+        }
+      ],
+      [
+        "rainbow",
+        {
+          "easy": "9/9",
+          "medium": "11/11",
+          "hard": "13/13"
+        }
+      ],
+      [
+        "sidekick",
+        {
+          "easy": "8/8",
+          "medium": "10/10",
+          "hard": "12/12"
+        }
+      ],
+      [
+        "inner_thigh",
+        {
+          "easy": "10/10",
+          "medium": "12/12",
+          "hard": "14/14"
+        }
+      ],
+      [
+        "supine_leg_open_close",
+        {
+          "easy": "10×",
+          "medium": "12×",
+          "hard": "15×"
+        }
+      ],
+      [
+        "straight_leg_raise",
+        {
+          "easy": "10/10",
+          "medium": "12/12",
+          "hard": "14/14"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 16,
+    "items": [
+      [
+        "standing_oblique",
+        {
+          "easy": "14× střídavě",
+          "medium": "18× střídavě",
+          "hard": "22× střídavě"
+        }
+      ],
+      [
+        "bear_hover",
+        {
+          "easy": "20 s",
+          "medium": "25 s",
+          "hard": "35 s"
+        }
+      ],
+      [
+        "sideplank",
+        {
+          "easy": "20 s/strana",
+          "medium": "25 s/strana",
+          "hard": "30 s/strana"
+        }
+      ],
+      [
+        "heeltaps",
+        {
+          "easy": "16× střídavě",
+          "medium": "20× střídavě",
+          "hard": "24× střídavě"
+        }
+      ],
+      [
+        "deadbug",
+        {
+          "easy": "14× střídavě",
+          "medium": "18× střídavě",
+          "hard": "22× střídavě"
+        }
+      ],
+      [
+        "double_crunch",
+        {
+          "easy": "12×",
+          "medium": "14×",
+          "hard": "16×"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 17,
+    "items": [
+      [
+        "row",
+        {
+          "easy": "10×",
+          "medium": "13×",
+          "hard": "16×"
+        }
+      ],
+      [
+        "press",
+        {
+          "easy": "10×",
+          "medium": "11×",
+          "hard": "14×"
+        }
+      ],
+      [
+        "hammer_curl",
+        {
+          "easy": "10×",
+          "medium": "13×",
+          "hard": "16×"
+        }
+      ],
+      [
+        "triceps_kickback",
+        {
+          "easy": "11×",
+          "medium": "14×",
+          "hard": "17×"
+        }
+      ],
+      [
+        "knee_pushup",
+        {
+          "easy": "5×",
+          "medium": "7×",
+          "hard": "9×"
+        }
+      ],
+      [
+        "chest_fly",
+        {
+          "easy": "10×",
+          "medium": "11×",
+          "hard": "14×"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 18,
+    "items": [
+      [
+        "rdl",
+        {
+          "easy": "10×",
+          "medium": "13×",
+          "hard": "16×"
+        }
+      ],
+      [
+        "plie",
+        {
+          "easy": "14×",
+          "medium": "16×",
+          "hard": "19×"
+        }
+      ],
+      [
+        "plank",
+        {
+          "easy": "20 s",
+          "medium": "25 s",
+          "hard": "35 s"
+        }
+      ],
+      [
+        "sidekick",
+        {
+          "easy": "8/8",
+          "medium": "10/10",
+          "hard": "12/12"
+        }
+      ],
+      [
+        "swimming",
+        {
+          "easy": "25 s",
+          "medium": "30 s",
+          "hard": "40 s"
+        }
+      ],
+      [
+        "chest_press",
+        {
+          "easy": "10×",
+          "medium": "13×",
+          "hard": "16×"
+        }
+      ],
+      [
+        "rollup",
+        {
+          "easy": "5×",
+          "medium": "7×",
+          "hard": "9×"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 19,
+    "items": [
+      [
+        "donkey",
+        {
+          "easy": "9/9",
+          "medium": "11/11",
+          "hard": "13/13"
+        }
+      ],
+      [
+        "clam",
+        {
+          "easy": "11/11",
+          "medium": "13/13",
+          "hard": "15/15"
+        }
+      ],
+      [
+        "frog",
+        {
+          "easy": "17×",
+          "medium": "20×",
+          "hard": "23×"
+        }
+      ],
+      [
+        "hip",
+        {
+          "easy": "13×",
+          "medium": "15×",
+          "hard": "18×"
+        }
+      ],
+      [
+        "supine_leg_open_close",
+        {
+          "easy": "13×",
+          "medium": "15×",
+          "hard": "18×"
+        }
+      ],
+      [
+        "hamstring_walkouts",
+        {
+          "easy": "4×",
+          "medium": "6×",
+          "hard": "8×"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 20,
+    "items": [
+      [
+        "tap",
+        {
+          "easy": "14× střídavě",
+          "medium": "18× střídavě",
+          "hard": "22× střídavě"
+        }
+      ],
+      [
+        "sideplank",
+        {
+          "easy": "20 s/strana",
+          "medium": "25 s/strana",
+          "hard": "30 s/strana"
+        }
+      ],
+      [
+        "bicycle",
+        {
+          "easy": "16× střídavě",
+          "medium": "20× střídavě",
+          "hard": "24× střídavě"
+        }
+      ],
+      [
+        "tabletop_crunch",
+        {
+          "easy": "11×",
+          "medium": "13×",
+          "hard": "15×"
+        }
+      ],
+      [
+        "single_leg_stretch",
+        {
+          "easy": "16× střídavě",
+          "medium": "20× střídavě",
+          "hard": "24× střídavě"
+        }
+      ],
+      [
+        "double_leg_stretch",
+        {
+          "easy": "8×",
+          "medium": "10×",
+          "hard": "12×"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 21,
+    "items": []
+  },
+  {
+    "day": 22,
+    "items": [
+      [
+        "rdl",
+        {
+          "easy": "11×",
+          "medium": "14×",
+          "hard": "17×"
+        }
+      ],
+      [
+        "hydrant",
+        {
+          "easy": "10/10",
+          "medium": "12/12",
+          "hard": "14/14"
+        }
+      ],
+      [
+        "straight_leg_raise",
+        {
+          "easy": "11/11",
+          "medium": "13/13",
+          "hard": "15/15"
+        }
+      ],
+      [
+        "hamstring_walkouts",
+        {
+          "easy": "5×",
+          "medium": "7×",
+          "hard": "9×"
+        }
+      ],
+      [
+        "glute_bridge_march",
+        {
+          "easy": "12× střídavě",
+          "medium": "14× střídavě",
+          "hard": "18× střídavě"
+        }
+      ],
+      [
+        "supine_leg_open_close",
+        {
+          "easy": "15×",
+          "medium": "17×",
+          "hard": "20×"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 23,
+    "items": [
+      [
+        "russian",
+        {
+          "easy": "18× střídavě",
+          "medium": "22× střídavě",
+          "hard": "26× střídavě"
+        }
+      ],
+      [
+        "heeltaps",
+        {
+          "easy": "18× střídavě",
+          "medium": "22× střídavě",
+          "hard": "26× střídavě"
+        }
+      ],
+      [
+        "tabletop_crunch",
+        {
+          "easy": "12×",
+          "medium": "14×",
+          "hard": "16×"
+        }
+      ],
+      [
+        "single_leg_stretch",
+        {
+          "easy": "18× střídavě",
+          "medium": "22× střídavě",
+          "hard": "26× střídavě"
+        }
+      ],
+      [
+        "double_leg_stretch",
+        {
+          "easy": "10×",
+          "medium": "12×",
+          "hard": "14×"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 24,
+    "items": [
+      [
+        "row",
+        {
+          "easy": "11×",
+          "medium": "14×",
+          "hard": "17×"
+        }
+      ],
+      [
+        "press",
+        {
+          "easy": "11×",
+          "medium": "12×",
+          "hard": "15×"
+        }
+      ],
+      [
+        "raise",
+        {
+          "easy": "11×",
+          "medium": "12×",
+          "hard": "15×"
+        }
+      ],
+      [
+        "knee_pushup",
+        {
+          "easy": "6×",
+          "medium": "8×",
+          "hard": "10×"
+        }
+      ],
+      [
+        "tap",
+        {
+          "easy": "18× střídavě",
+          "medium": "22× střídavě",
+          "hard": "26× střídavě"
+        }
+      ],
+      [
+        "chest_press",
+        {
+          "easy": "11×",
+          "medium": "14×",
+          "hard": "17×"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 25,
+    "items": [
+      [
+        "bird",
+        {
+          "easy": "18× střídavě",
+          "medium": "22× střídavě",
+          "hard": "26× střídavě"
+        }
+      ],
+      [
+        "bear_hover",
+        {
+          "easy": "25 s",
+          "medium": "30 s",
+          "hard": "40 s"
+        }
+      ],
+      [
+        "hydrant",
+        {
+          "easy": "11/11",
+          "medium": "13/13",
+          "hard": "15/15"
+        }
+      ],
+      [
+        "swimming",
+        {
+          "easy": "30 s",
+          "medium": "35 s",
+          "hard": "45 s"
+        }
+      ],
+      [
+        "dumbbell_pullover",
+        {
+          "easy": "12×",
+          "medium": "15×",
+          "hard": "18×"
+        }
+      ],
+      [
+        "chest_press",
+        {
+          "easy": "8×",
+          "medium": "10×",
+          "hard": "12×"
+        }
+      ],
+      [
+        "rollup",
+        {
+          "easy": "5×",
+          "medium": "7×",
+          "hard": "9×"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 26,
+    "items": [
+      [
+        "donkey",
+        {
+          "easy": "8/8",
+          "medium": "10/10",
+          "hard": "12/12"
+        }
+      ],
+      [
+        "kneeling_hip_extension",
+        {
+          "easy": "15×",
+          "medium": "17×",
+          "hard": "20×"
+        }
+      ],
+      [
+        "sideleg",
+        {
+          "easy": "8/8",
+          "medium": "10/10",
+          "hard": "12/12"
+        }
+      ],
+      [
+        "inner_thigh",
+        {
+          "easy": "8/8",
+          "medium": "10/10",
+          "hard": "12/12"
+        }
+      ],
+      [
+        "prone_bent_knee_hip_extension",
+        {
+          "easy": "8/8",
+          "medium": "10/10",
+          "hard": "12/12"
+        }
+      ],
+      [
+        "frog",
+        {
+          "easy": "19×",
+          "medium": "22×",
+          "hard": "25×"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 27,
+    "items": [
+      [
+        "standing_oblique",
+        {
+          "easy": "18× střídavě",
+          "medium": "22× střídavě",
+          "hard": "26× střídavě"
+        }
+      ],
+      [
+        "reverse_plank",
+        {
+          "easy": "15 s",
+          "medium": "20 s",
+          "hard": "30 s"
+        }
+      ],
+      [
+        "deadbug",
+        {
+          "easy": "16× střídavě",
+          "medium": "20× střídavě",
+          "hard": "24× střídavě"
+        }
+      ],
+      [
+        "legraises",
+        {
+          "easy": "12×",
+          "medium": "14×",
+          "hard": "16×"
+        }
+      ],
+      [
+        "single_leg_stretch",
+        {
+          "easy": "18× střídavě",
+          "medium": "22× střídavě",
+          "hard": "26× střídavě"
+        }
+      ],
+      [
+        "double_leg_stretch",
+        {
+          "easy": "12×",
+          "medium": "14×",
+          "hard": "16×"
+        }
+      ],
+      [
+        "rollup",
+        {
+          "easy": "6×",
+          "medium": "8×",
+          "hard": "10×"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 28,
+    "items": []
+  },
+  {
+    "day": 29,
+    "items": [
+      [
+        "rdl",
+        {
+          "easy": "12×",
+          "medium": "15×",
+          "hard": "18×"
+        }
+      ],
+      [
+        "row",
+        {
+          "easy": "12×",
+          "medium": "15×",
+          "hard": "18×"
+        }
+      ],
+      [
+        "hammer_curl",
+        {
+          "easy": "12×",
+          "medium": "15×",
+          "hard": "18×"
+        }
+      ],
+      [
+        "donkey",
+        {
+          "easy": "8/8",
+          "medium": "10/10",
+          "hard": "12/12"
+        }
+      ],
+      [
+        "sidekick",
+        {
+          "easy": "8/8",
+          "medium": "10/10",
+          "hard": "12/12"
+        }
+      ],
+      [
+        "hip",
+        {
+          "easy": "15×",
+          "medium": "17×",
+          "hard": "20×"
+        }
+      ],
+      [
+        "deadbug",
+        {
+          "easy": "18× střídavě",
+          "medium": "22× střídavě",
+          "hard": "26× střídavě"
+        }
+      ]
+    ]
+  },
+  {
+    "day": 30,
+    "items": [
+      [
+        "standing_side_bend",
+        {
+          "easy": "14× střídavě",
+          "medium": "18× střídavě",
+          "hard": "22× střídavě"
+        }
+      ],
+      [
+        "plie",
+        {
+          "easy": "10×",
+          "medium": "12×",
+          "hard": "15×"
+        }
+      ],
+      [
+        "plank",
+        {
+          "easy": "25 s",
+          "medium": "30 s",
+          "hard": "40 s"
+        }
+      ],
+      [
+        "chest_fly",
+        {
+          "easy": "8×",
+          "medium": "10×",
+          "hard": "12×"
+        }
+      ],
+      [
+        "bicycle",
+        {
+          "easy": "18× střídavě",
+          "medium": "22× střídavě",
+          "hard": "26× střídavě"
+        }
+      ],
+      [
+        "heeltaps",
+        {
+          "easy": "18× střídavě",
+          "medium": "22× střídavě",
+          "hard": "26× střídavě"
+        }
+      ],
+      [
+        "hamstring_walkouts",
+        {
+          "easy": "6×",
+          "medium": "8×",
+          "hard": "10×"
+        }
+      ]
+    ]
+  }
+]

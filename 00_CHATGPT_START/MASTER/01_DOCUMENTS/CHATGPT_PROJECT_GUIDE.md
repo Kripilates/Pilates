@@ -34,14 +34,14 @@ lifecycle testům dne 2026-12-10.
 - `APP_VERSION`: `v59.207-dev`.
 - Lokální HTML používá `data.js?v=local-dev` a `app.js?v=local-dev`; Pages build
   vytváří deploymentové cache tokeny centrálně.
-- Lifecycle: **66 ACTIVE / 0 DRAFT / 7 INACTIVE**.
+- Lifecycle: **67 ACTIVE / 0 DRAFT / 7 INACTIVE**.
 - DRAFT: žádný.
 - INACTIVE: `band_pull_apart`, `bridge_band`, `calf_raise`,
   `standing_hamstring_curl_band`, `straight_leg_ball_squeeze`, `swan`,
   `banded_frog_pump`.
-- ACTIVE assety: START 66/66, HERO 66/66, END 66/66, Guide 66/66, Step 66/66,
-  Muscle Card 66/66.
-- Runtime MP4: **17/66**. Přesná tabulka a priority jsou v
+- ACTIVE assety: START 67/67, HERO 67/67, END 67/67, Guide 67/67, Step 67/67,
+  Muscle Card 67/67.
+- Runtime MP4: **17/67**. Přesná tabulka a priority jsou v
   `EXERCISE_PROGRESS.md`.
 - Fyzicky je ve složkách cviků více pracovních MP4 než runtime mapování. Samotná
   existence MP4 neznamená schválenou animaci; za hotovou se považuje pouze
@@ -149,8 +149,8 @@ auditní provenance a rozhodnutí jsou uložené v
 
 ## 7. Tři schválené nové cviky
 
-Tyto tři cviky jsou dokončené a ACTIVE. Cílový počet **66 ACTIVE cviků** je
-dosažen.
+Tyto tři cviky jsou dokončené a ACTIVE. Spolu s následně dokončeným
+`straight_leg_raise` má katalog **67 ACTIVE cviků**.
 
 ### `tabletop_crunch` — Tabletop Crunch
 
@@ -281,7 +281,7 @@ schválených podkladů. Commit ani push se neprovádí bez výslovného pokynu.
 5. Pokračovat ve zbývajících animacích podle skutečného využití cviků v nových
    sestavách.
 
-Cílový lifecycle **66 ACTIVE / 0 DRAFT / 7 INACTIVE** je dosažen.
+Aktuální lifecycle **67 ACTIVE / 0 DRAFT / 7 INACTIVE** je dosažen.
 Schválených runtime animací je nyní **17**; další pořadí se po
 schválení nových sestav přepočítá podle jejich skutečného využití.
 
