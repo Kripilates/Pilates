@@ -2782,6 +2782,7 @@ const workoutExerciseVideoSources=Object.freeze({
   clam:'Pilates%20Assets/02_Exercise_Cards/Clamshell/Moovka_Clamshell_speed_125_preview.mp4',
   frog:'Pilates%20Assets/02_Exercise_Cards/Frog%20Pumps/Moovka_Frog_Pumps_START_HERO_START_preview.mp4',
   heeltaps:'Pilates%20Assets/02_Exercise_Cards/Heel%20Taps/Moovka_Heel_Taps_loop_smooth.mp4',
+  plie:'Pilates%20Assets/02_Exercise_Cards/Plie%20Squat/Moovka_Plie_Squat_loop_smooth.mp4',
   standing_side_bend:'Pilates%20Assets/02_Exercise_Cards/Standing%20Side%20Bend/Moovka_Standing_Side_Bend_loop_alternate_cut_v3.mp4'
 });
 function releaseWorkoutExerciseVideo(){

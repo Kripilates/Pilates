@@ -12,7 +12,7 @@
   `bridge_band`, `calf_raise`, `standing_hamstring_curl_band`,
   `straight_leg_ball_squeeze` a `swan`.
 - ACTIVE kompletnost: START/HERO/END/Guide/Step/Muscle Card **67/67**.
-- Runtime MP4 mapování: **17** fyzicky existujících videí. Ve cvikových složkách
+- Runtime MP4 mapování: **18** fyzicky existujících videí. Ve cvikových složkách
   jsou navíc pracovní a referenční MP4; jejich existence neznamená approval ani
   runtime použití. Přesná canonical inventura je v
   `00_CHATGPT_START/MASTER/01_DOCUMENTS/EXERCISE_PROGRESS.md`.
@@ -34,7 +34,7 @@
 - Pořadí další práce: pouze společně schválené změny 30denního
   programu → nový 56denní program → UI a oddělený progres pro dva programy →
   kontrola Spešlů → další animace podle využití v nových sestavách.
-- Runtime používá 17 schválených MP4 mapování a společný fallback na HERO.
+- Runtime používá 18 schválených MP4 mapování a společný fallback na HERO.
   Pro Kling jsou připravené Elementy Moovka Model a Moovka Studio; složité
   pohyby kombinují oba Elementy, START a pohybovou referenci, jednoduché pohyby
   mají preferovat úspornější Keyframes.

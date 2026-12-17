@@ -19,7 +19,7 @@ Zdroj pravdy: aktuální `data.js`, `exercise-lifecycle.js`, runtime mapy v `app
   **3/52 ověřeno**, **48/52 nesoulad nebo příliš široká karta**, **1/52 má
   přesnou kartu dostupnou, ale chybně přiřazenou**; dalších **12 ACTIVE** cviků
   zatím nemá v `MUSCLE_CARD_PROFILE_AUDIT.md` schválený profil
-- ACTIVE MP4: **17/67**
+- ACTIVE MP4: **18/67**
 
 `✓` znamená, že runtime cesta existuje a cílový soubor byl fyzicky nalezen. `✓ reuse` znamená, že END vědomě používá START. Kódy `D25P` nebo `2AP` označují závěrečné protažení dne či Spešlu. Spešly: 1 = Břicho + pas, 2 = Nohy + hýždě, 3 = Horní část těla.
 
@@ -63,7 +63,7 @@ Klasifikace:
 - **C — statický cvik:** dávka je výdrž v jedné poloze; MP4 není potřebná.
 - **D — protažení a mobilita:** rozděleno na dynamické provedení, kde animace pomůže, a statickou výdrž, kde MP4 není potřebná.
 
-### A. Hotová MP4 animace — 17
+### A. Hotová MP4 animace — 18
 
 | ID | Zobrazovaný název | START | HERO | END | Guide | Step | Muscle | MP4 | 30denní program | Spešly | Použití celkem | Priorita |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---:|---|
@@ -84,8 +84,9 @@ Klasifikace:
 | `frog` | Frog Pumps | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 3× (D5, D19, D26) | 2× (2A, 2C) | 5 | HOTOVO |
 | `heeltaps` | Dotyky pat | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 4× (D6, D16, D23, D30) | 2× (1A, 1C) | 6 | HOTOVO |
 | `hip` | Most | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 4× (D1, D12, D19, D29) | 1× (2A) | 5 | HOTOVO |
+| `plie` | Plié dřep | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 6× (D1, D5, D8, D15, D18, D30) | 2× (2B, 2C) | 8 | HOTOVO |
 
-### B. Dynamické cviky bez MP4 — 35
+### B. Dynamické cviky bez MP4 — 34
 
 | ID | Zobrazovaný název | START | HERO | END | Guide | Step | Muscle | MP4 | 30denní program | Spešly | Použití celkem | Priorita |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---:|---|
@@ -94,7 +95,6 @@ Klasifikace:
 | `bicycle` | Bicycle Crunch | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | 3× (D13, D20, D30) | 1× (1B) | 4 | VYSOKÁ |
 | `knee_pushup` | Kliky na kolenou | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 3× (D10, D17, D24) | 2× (3A, 3C) | 5 | VYSOKÁ |
 | `legraises` | Zvedání nohou | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 3× (D9, D13, D27) | 1× (1A) | 4 | VYSOKÁ |
-| `plie` | Plié dřep | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 6× (D1, D5, D8, D15, D18, D30) | 2× (2B, 2C) | 8 | VYSOKÁ |
 | `raise` | Upažování s činkami | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 3× (D3, D11, D24) | 3× (3A, 3B, 3C) | 6 | VYSOKÁ |
 | `rollup` | Rolování do sedu | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 4× (D4, D18, D25, D27) | 1× (1B) | 5 | VYSOKÁ |
 | `sidekick` | Side Kick | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | 4× (D8, D15, D18, D29) | 1× (2B) | 5 | VYSOKÁ |
@@ -157,9 +157,9 @@ Klasifikace:
 
 ## Stav animací a doporučené pořadí
 
-- Hotové animace: **17**
-- ACTIVE cviky bez MP4 celkem: **50**
-- Skutečně chybějící potřebné animace: **38** (dynamické cviky B + dynamická mobilita D1)
+- Hotové animace: **18**
+- ACTIVE cviky bez MP4 celkem: **49**
+- Skutečně chybějící potřebné animace: **37** (dynamické cviky B + dynamická mobilita D1)
 - Bez potřeby MP4: **12** (statické cviky C + statická protažení D2)
 
 ### Fyzické MP4 versus runtime
