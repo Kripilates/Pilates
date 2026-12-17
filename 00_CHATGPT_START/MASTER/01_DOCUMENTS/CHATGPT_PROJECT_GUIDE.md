@@ -43,6 +43,9 @@ lifecycle testům dne 2026-12-10.
   Muscle Card 67/67.
 - Runtime MP4: **17/67**. Přesná tabulka a priority jsou v
   `EXERCISE_PROGRESS.md`.
+- Items aktuálního 30denního programu odpovídají schválenému
+  `moovka_30_program.json`; názvy dní, poznámky, závěrečná protažení a systém
+  obtížností 2/3/3 zůstávají zachované.
 - Fyzicky je ve složkách cviků více pracovních MP4 než runtime mapování. Samotná
   existence MP4 neznamená schválenou animaci; za hotovou se považuje pouze
   fyzicky existující soubor uvedený v `workoutExerciseVideoSources` v `app.js`.

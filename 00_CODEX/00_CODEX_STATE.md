@@ -11,13 +11,16 @@
   není invariant. INACTIVE jsou `banded_frog_pump`, `band_pull_apart`,
   `bridge_band`, `calf_raise`, `standing_hamstring_curl_band`,
   `straight_leg_ball_squeeze` a `swan`.
-- ACTIVE kompletnost: START/HERO/END/Guide/Step/Muscle Card **64/64**.
+- ACTIVE kompletnost: START/HERO/END/Guide/Step/Muscle Card **67/67**.
 - Runtime MP4 mapování: **17** fyzicky existujících videí. Ve cvikových složkách
   jsou navíc pracovní a referenční MP4; jejich existence neznamená approval ani
   runtime použití. Přesná canonical inventura je v
   `00_CHATGPT_START/MASTER/01_DOCUMENTS/EXERCISE_PROGRESS.md`.
 - Produkční program: 30 dnů, 26 tréninkových + 4 rest, obtížnosti
   Lehká/Střední/Náročná a 2/3/3 kol. Spešly: 3 kategorie × A/B/C, každá 8 cviků.
+- Items 30denního programu byly 2026-12-17 nasazeny přesně podle
+  `moovka_30_program.json`; názvy dní, poznámky, závěrečná protažení a Spešly
+  zůstaly zachované.
 - Schválený směr je zachovat 30denní program s pouze cílenými úpravami a později
   přidat samostatný 56denní program (48 tréninkových + 8 rest, Střední/Náročná,
   3/3 kol). Konkrétní 56denní skladba ani UI nejsou schválené.
