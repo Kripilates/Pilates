@@ -31,7 +31,7 @@ lifecycle testům dne 2026-12-10.
 
 - Branch: `main`.
 - Ověřený HEAD při aktualizaci: `0b6319bea7f4d80dfa14fc0b12cbc8255ec816c2`.
-- `APP_VERSION`: `v59.207-dev`.
+- `APP_VERSION`: `v59.210-dev`.
 - Lokální HTML používá `data.js?v=local-dev` a `app.js?v=local-dev`; Pages build
   vytváří deploymentové cache tokeny centrálně.
 - Lifecycle: **67 ACTIVE / 0 DRAFT / 7 INACTIVE**.
@@ -41,7 +41,7 @@ lifecycle testům dne 2026-12-10.
   `banded_frog_pump`.
 - ACTIVE assety: START 67/67, HERO 67/67, END 67/67, Guide 67/67, Step 67/67,
   Muscle Card 67/67.
-- Runtime MP4: **20/67**. Přesná tabulka a priority jsou v
+- Runtime MP4: **21/67**. Přesná tabulka a priority jsou v
   `EXERCISE_PROGRESS.md`.
 - Items aktuálního 30denního programu odpovídají schválenému
   `moovka_30_program.json`; názvy dní, poznámky, závěrečná protažení a systém
