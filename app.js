@@ -1,6 +1,6 @@
 (function(){
 const app=document.getElementById('app'),data=window.PB40_DATA;
-const APP_VERSION='v59.207-dev';
+const APP_VERSION='v59.208-dev';
 const exerciseLifecycle=window.MOOVKA_EXERCISE_LIFECYCLE;
 if(!exerciseLifecycle||!Array.isArray(exerciseLifecycle.draft)||!Array.isArray(exerciseLifecycle.inactive))throw new Error('Chybí platný exercise lifecycle');
 const nonRuntimeExerciseIds=new Set([...(exerciseLifecycle.draft||[]),...(exerciseLifecycle.inactive||[])]);
@@ -2783,6 +2783,7 @@ const workoutExerciseVideoSources=Object.freeze({
   frog:'Pilates%20Assets/02_Exercise_Cards/Frog%20Pumps/Moovka_Frog_Pumps_START_HERO_START_preview.mp4',
   heeltaps:'Pilates%20Assets/02_Exercise_Cards/Heel%20Taps/Moovka_Heel_Taps_loop_smooth.mp4',
   plie:'Pilates%20Assets/02_Exercise_Cards/Plie%20Squat/Moovka_Plie_Squat_loop_smooth.mp4',
+  inner_thigh:'Pilates%20Assets/02_Exercise_Cards/Inner%20Thigh%20Lift/Moovka_Inner_Thigh_Lift_stable_soft.mp4',
   standing_side_bend:'Pilates%20Assets/02_Exercise_Cards/Standing%20Side%20Bend/Moovka_Standing_Side_Bend_loop_alternate_cut_v3.mp4'
 });
 function releaseWorkoutExerciseVideo(){

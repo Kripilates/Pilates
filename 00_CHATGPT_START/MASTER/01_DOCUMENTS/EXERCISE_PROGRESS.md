@@ -19,7 +19,7 @@ Zdroj pravdy: aktuální `data.js`, `exercise-lifecycle.js`, runtime mapy v `app
   **3/52 ověřeno**, **48/52 nesoulad nebo příliš široká karta**, **1/52 má
   přesnou kartu dostupnou, ale chybně přiřazenou**; dalších **12 ACTIVE** cviků
   zatím nemá v `MUSCLE_CARD_PROFILE_AUDIT.md` schválený profil
-- ACTIVE MP4: **18/67**
+- ACTIVE MP4: **19/67**
 
 `✓` znamená, že runtime cesta existuje a cílový soubor byl fyzicky nalezen. `✓ reuse` znamená, že END vědomě používá START. Kódy `D25P` nebo `2AP` označují závěrečné protažení dne či Spešlu. Spešly: 1 = Břicho + pas, 2 = Nohy + hýždě, 3 = Horní část těla.
 
@@ -63,7 +63,7 @@ Klasifikace:
 - **C — statický cvik:** dávka je výdrž v jedné poloze; MP4 není potřebná.
 - **D — protažení a mobilita:** rozděleno na dynamické provedení, kde animace pomůže, a statickou výdrž, kde MP4 není potřebná.
 
-### A. Hotová MP4 animace — 18
+### A. Hotová MP4 animace — 19
 
 | ID | Zobrazovaný název | START | HERO | END | Guide | Step | Muscle | MP4 | 30denní program | Spešly | Použití celkem | Priorita |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---:|---|
@@ -85,8 +85,9 @@ Klasifikace:
 | `heeltaps` | Dotyky pat | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 4× (D6, D16, D23, D30) | 2× (1A, 1C) | 6 | HOTOVO |
 | `hip` | Most | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 4× (D1, D12, D19, D29) | 1× (2A) | 5 | HOTOVO |
 | `plie` | Plié dřep | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 6× (D1, D5, D8, D15, D18, D30) | 2× (2B, 2C) | 8 | HOTOVO |
+| `inner_thigh` | Zdvihy spodní nohy | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | ✓ | 5× (D1, D8, D12, D15, D26) | 1× (2B) | 6 | HOTOVO |
 
-### B. Dynamické cviky bez MP4 — 34
+### B. Dynamické cviky bez MP4 — 33
 
 | ID | Zobrazovaný název | START | HERO | END | Guide | Step | Muscle | MP4 | 30denní program | Spešly | Použití celkem | Priorita |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---|---|---:|---|
@@ -113,7 +114,6 @@ Klasifikace:
 | `abduction` | Roznožování v mostu | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 1× (D5) | — | 1 | STŘEDNÍ |
 | `hammer_curl` | Kladivový zdvih | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 3× (D10, D17, D29) | 2× (3B, 3C) | 5 | STŘEDNÍ |
 | `hip_march` | Střídavé zvedání nohou vleže | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 1× (D2) | — | 1 | STŘEDNÍ |
-| `inner_thigh` | Zdvihy spodní nohy | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 5× (D1, D8, D12, D15, D26) | 1× (2B) | 6 | STŘEDNÍ |
 | `kneeling_hip_extension` | Zdvih pánve do vysokého kleku | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 2× (D12, D26) | 2× (2A, 2B) | 4 | STŘEDNÍ |
 | `scissors` | Nůžky | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 1× (D11) | 1× (1C) | 2 | STŘEDNÍ |
 | `tap` | Dotyky ramen v prkně | ✓ | ✓ | ✓ reuse | ✓ | ✓ | ✓ | — | 2× (D20, D24) | 1× (3C) | 3 | STŘEDNÍ |
@@ -157,9 +157,9 @@ Klasifikace:
 
 ## Stav animací a doporučené pořadí
 
-- Hotové animace: **18**
-- ACTIVE cviky bez MP4 celkem: **49**
-- Skutečně chybějící potřebné animace: **37** (dynamické cviky B + dynamická mobilita D1)
+- Hotové animace: **19**
+- ACTIVE cviky bez MP4 celkem: **48**
+- Skutečně chybějící potřebné animace: **36** (dynamické cviky B + dynamická mobilita D1)
 - Bez potřeby MP4: **12** (statické cviky C + statická protažení D2)
 
 ### Fyzické MP4 versus runtime

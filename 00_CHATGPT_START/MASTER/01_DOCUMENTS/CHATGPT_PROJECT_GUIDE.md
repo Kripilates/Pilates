@@ -41,7 +41,7 @@ lifecycle testům dne 2026-12-10.
   `banded_frog_pump`.
 - ACTIVE assety: START 67/67, HERO 67/67, END 67/67, Guide 67/67, Step 67/67,
   Muscle Card 67/67.
-- Runtime MP4: **18/67**. Přesná tabulka a priority jsou v
+- Runtime MP4: **19/67**. Přesná tabulka a priority jsou v
   `EXERCISE_PROGRESS.md`.
 - Items aktuálního 30denního programu odpovídají schválenému
   `moovka_30_program.json`; názvy dní, poznámky, závěrečná protažení a systém
