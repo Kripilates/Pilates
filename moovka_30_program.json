@@ -1070,19 +1070,19 @@
         }
       ],
       [
-        "single_leg_stretch",
+        "revcrunch",
         {
-          "easy": "18× střídavě",
-          "medium": "22× střídavě",
-          "hard": "26× střídavě"
+          "easy": "14×",
+          "medium": "16×",
+          "hard": "18×"
         }
       ],
       [
-        "double_leg_stretch",
+        "hundred",
         {
-          "easy": "10×",
-          "medium": "12×",
-          "hard": "14×"
+          "easy": "30 s",
+          "medium": "35 s",
+          "hard": "45 s"
         }
       ]
     ]
