@@ -39,6 +39,7 @@ let sideNoticeDone='', sideNoticeNext='';
 const WORKOUT_RESUME_KEY='pb40-workout-resume-v1';
 const SPECIAL_HISTORY_KEY='pb40-special-history-v1';
 const SPECIAL_RESUME_KEY='pb40-special-resume-v1';
+const EXERCISE_TIME_PREFIX='moovka-exercise-time-v1:';
 const SPECIAL_VARIANT_ORDER=Object.freeze(['A','B','C']);
 const restKey=d=>`pb40-rest-d${d}`;
 const autoLogMetaKey=d=>`pb40-log-auto-${d}`;
@@ -192,13 +193,13 @@ function continueWorkoutFromDialog(){
   document.querySelector('.workoutExitOverlay')?.remove();
   workoutExitDialogOpen=false;
   armWorkoutHistoryGuard();
-  workoutPaused=workoutExitWasPaused;
   resumeActiveWorkoutTime();
   resumeWorkoutTimer();
 }
 function exitWorkoutToDay(){
   document.querySelector('.workoutExitOverlay')?.remove();
   workoutExitDialogOpen=false;
+  workoutPaused=workoutExitWasPaused;
   const specialCategory=workoutContext?.specialCategory||'';
   saveWorkoutResumeState();
   clearInterval(timer);
@@ -437,7 +438,7 @@ function normalizeSpecialResumeState(state){
     workoutContext:{kind:'special',specialCategory:categoryId,specialVariant:variantId,
       title:selected.category.title,difficulty,startedAt:Number(state.workoutContext?.startedAt)||Date.now(),
       activeElapsedMs:Math.max(0,Number(state.activeElapsedMs??state.workoutContext?.activeElapsedMs)||0),activeSince:null,
-      totalSets,items,stretch},
+      totalSets,items,stretch,exerciseTiming:normalizeExerciseTiming(state.workoutContext?.exerciseTiming)},
     savedAt:cleanText(state.savedAt,40)||new Date().toISOString()
   };
 }
@@ -451,7 +452,9 @@ function saveSpecialWorkoutResumeState(){
     category:workoutContext.specialCategory,variant:workoutContext.specialVariant,
     currentExercise,workoutCurrentSet,workoutTotalSets,workoutPhase,workoutLeft,workoutFinalStretch,workoutAuto,
     workoutPaused,sideNoticeDone,sideNoticeNext,difficulty:workoutContext.difficulty,
-    activeElapsedMs:activeWorkoutElapsedMs(),workoutContext,savedAt:new Date().toISOString()
+    activeElapsedMs:activeWorkoutElapsedMs(),
+    workoutContext:{...workoutContext,exerciseTiming:exerciseTimingSnapshot()},
+    savedAt:new Date().toISOString()
   });
   if(state)localStorage.setItem(SPECIAL_RESUME_KEY,JSON.stringify(state));
 }
@@ -465,6 +468,7 @@ function activeWorkoutElapsedMs(at=Date.now()){
     : accumulated;
 }
 function pauseActiveWorkoutTime(at=Date.now()){
+  pauseExerciseTiming();
   if(!workoutContext)return 0;
   workoutContext.activeElapsedMs=activeWorkoutElapsedMs(at);
   workoutContext.activeSince=null;
@@ -473,6 +477,58 @@ function pauseActiveWorkoutTime(at=Date.now()){
 function resumeActiveWorkoutTime(at=Date.now()){
   if(!workoutContext||!workoutRunning||workoutPaused||document.visibilityState!=='visible')return;
   if(!(Number(workoutContext.activeSince)>0))workoutContext.activeSince=at;
+  syncExerciseTiming();
+}
+function exerciseTimingSlot(){
+  if(!workoutContext||!workoutRunning||!['work','left','right','confirm'].includes(workoutPhase))return null;
+  const [exerciseId,dose]=currentWorkoutEntry();
+  if(!exerciseId)return null;
+  // The runtime's first side ("left") is displayed as the right side.
+  const side=workoutPhase==='left'?'right':workoutPhase==='right'?'left':null;
+  const special=isSpecialWorkout();
+  const day=special?null:currentDay+1;
+  const scope=special?`${workoutContext.specialCategory}:${workoutContext.specialVariant}`:`day:${day}`;
+  const position=workoutFinalStretch?'stretch':currentExercise;
+  const key=`${EXERCISE_TIME_PREFIX}${scope}:${workoutContext.startedAt}:${workoutCurrentSet}:${position}:${exerciseId}:${side||'both'}`;
+  return {key,exerciseId,day,difficulty:workoutContext.difficulty,set:workoutCurrentSet,side,dose,
+    ...(special?{category:workoutContext.specialCategory,variant:workoutContext.specialVariant}:{})};
+}
+function exerciseTimingSnapshot(){
+  const timing=workoutContext?.exerciseTiming;
+  if(!timing)return null;
+  const elapsedMs=timing.elapsedMs+(timing.since===null?0:Math.max(0,performance.now()-timing.since));
+  return {key:timing.key,elapsedMs,since:null};
+}
+function normalizeExerciseTiming(timing){
+  if(typeof timing?.key!=='string'||!Number.isFinite(timing.elapsedMs)||timing.elapsedMs<0)return null;
+  return {key:timing.key,elapsedMs:timing.elapsedMs,since:null};
+}
+function pauseExerciseTiming(){
+  if(workoutContext?.exerciseTiming?.since!=null)workoutContext.exerciseTiming=exerciseTimingSnapshot();
+}
+function syncExerciseTiming(){
+  if(!workoutContext)return;
+  const slot=exerciseTimingSlot();
+  if(!slot){
+    workoutContext.exerciseTiming=null;
+    return;
+  }
+  if(!isWorkoutScreenActive()||workoutPaused||workoutExitDialogOpen||document.visibilityState!=='visible')return;
+  const timing=workoutContext.exerciseTiming;
+  if(timing?.key!==slot.key)workoutContext.exerciseTiming={key:slot.key,elapsedMs:0,since:performance.now()};
+  else if(timing.since===null)timing.since=performance.now();
+}
+function recordExerciseTiming(){
+  const slot=exerciseTimingSlot();
+  const timing=exerciseTimingSnapshot();
+  if(!slot||timing?.key!==slot.key||timing.elapsedMs<=0)return;
+  workoutContext.exerciseTiming=null;
+  const {key,...fields}=slot;
+  try{
+    if(localStorage.getItem(key)===null){
+      localStorage.setItem(key,JSON.stringify({...fields,date:todayKey(),seconds:Math.round(timing.elapsedMs/10)/100}));
+    }
+  }catch(e){console.warn('Čas cviku se nepodařilo uložit.',e);}
 }
 const key=(d,i)=>`pb40-d${d}-e${i}`; // SAME KEYS as V3_full: progress stays
 const done=(d,i)=>localStorage.getItem(key(d,i))==='1';
@@ -3123,6 +3179,24 @@ function exportProgress(){
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),500);
 }
+function exportExerciseTimes(){
+  const records=[];
+  for(let i=0;i<localStorage.length;i++){
+    const key=localStorage.key(i);
+    if(!key?.startsWith(EXERCISE_TIME_PREFIX))continue;
+    try{records.push(JSON.parse(localStorage.getItem(key)));}
+    catch(e){continue;}
+  }
+  const blob=new Blob([JSON.stringify({version:1,records},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=url;
+  link.download='moovka-casy-cviku.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30_000);
+}
 function allowedBackupKey(k){
   return /^pb40-d\d+-e\d+$/.test(k) ||
     /^pb40-rest-d\d+$/.test(k) ||
@@ -3614,8 +3688,10 @@ function normalizeWorkoutResumeState(state){
     workoutContext:{
       ...context,
       dayIndex,
+      startedAt:Number(context.startedAt)||Date.now(),
       activeElapsedMs,
       activeSince:null,
+      exerciseTiming:normalizeExerciseTiming(context.exerciseTiming),
       totalSets,
       items:context.items||resolvedDayItems(dayIndex,context.difficulty),
       stretch:context.stretch||resolvedDayStretch(dayIndex,context.difficulty)
@@ -3642,7 +3718,8 @@ function saveWorkoutResumeState(){
   const resumeContext={
     ...workoutContext,
     activeElapsedMs:activeWorkoutElapsedMs(),
-    activeSince:null
+    activeSince:null,
+    exerciseTiming:exerciseTimingSnapshot()
   };
   const state=normalizeWorkoutResumeState({
     dayIndex:currentDay,
@@ -3697,6 +3774,8 @@ function restoreWorkoutState(state){
   workoutAuto=saved.workoutAuto;
   workoutPaused=saved.workoutPaused;
   workoutContext=saved.workoutContext;
+  workoutPaused=workoutPaused&&shouldRunWorkoutTimer();
+  workoutPausedByDetail=false;
   sideNoticeDone=saved.sideNoticeDone;
   sideNoticeNext=saved.sideNoticeNext;
   sideNoticeUntil=0;
@@ -3725,6 +3804,8 @@ function restoreSpecialWorkoutState(state){
   workoutAuto=saved.workoutAuto;
   workoutPaused=saved.workoutPaused;
   workoutContext=saved.workoutContext;
+  workoutPaused=workoutPaused&&shouldRunWorkoutTimer();
+  workoutPausedByDetail=false;
   sideNoticeDone=saved.sideNoticeDone;
   sideNoticeNext=saved.sideNoticeNext;
   sideNoticeUntil=0;
@@ -3782,6 +3863,7 @@ function beginCurrentExercise(){
   clearInterval(timer);
   workoutRunning=true;
   workoutPaused=false;
+  workoutPausedByDetail=false;
   workoutPhase='prep';
   workoutLeft=WORKOUT_PREP_SECONDS;
   resumeActiveWorkoutTime();
@@ -3956,7 +4038,12 @@ function showAutoTrain(opts={}){
     if(isSpecialWorkout())return showSpecialCategory(workoutContext.specialCategory);
     day(currentDay);return;
   }
-  if(workoutPhase==='roundRest')return showSeriesRest();
+  if(workoutPhase==='roundRest'){
+    syncExerciseTiming();
+    showSeriesRest();
+    saveWorkoutResumeState();
+    return;
+  }
   const [k,dose]=currentWorkoutEntry(),ex=data.exercises[k],info=sideInfo(dose);
   if(!ex){day(currentDay);return;}
   const totalItems=dayObj.items.length*workoutTotalSets;
@@ -4003,6 +4090,7 @@ function showAutoTrain(opts={}){
       headerPanel.innerHTML=workoutHeaderHtml;
     }
     const controls=existing.querySelector('.trainControls'); if(controls)controls.innerHTML=controlsHtml;
+    syncExerciseTiming();
     saveWorkoutResumeState();
     return;
   }
@@ -4025,6 +4113,7 @@ function showAutoTrain(opts={}){
     <div class="row trainControls">${controlsHtml}</div>
   </section>`);
   activateWorkoutExerciseVideo();
+  syncExerciseTiming();
   saveWorkoutResumeState();
   if(!existing||opts.resetScroll)scrollTop();
 }
@@ -4058,6 +4147,7 @@ function startNextExerciseOrRound(){
   if(workoutTransitionLock)return;
   workoutTransitionLock=true;
   setTimeout(()=>{workoutTransitionLock=false;},300);
+  recordExerciseTiming();
   if(workoutFinalStretch){
     finishWorkoutDay();
     return;
@@ -4100,6 +4190,7 @@ function advanceAutoPhase(){
     return;
   }
   if(workoutPhase==='left'){
+    recordExerciseTiming();
     sideNoticeDone=currentSideLabel(info);
     sideNoticeNext=oppositeSideLabel(sideNoticeDone);
     sideNoticeUntil=Date.now()+1100;
@@ -4121,6 +4212,7 @@ function advanceAutoPhase(){
   if(workoutPhase==='right' || workoutPhase==='work'){
     if(info.timed){
       if(workoutFinalStretch){
+        recordExerciseTiming();
         finishWorkoutDay();
         return;
       }
@@ -4541,7 +4633,7 @@ function showStats(){
   setAppView('stats');
   lastMode='stats';setNav('library');const s=statsData(),elapsedTime=formatElapsedMinutes(completedWorkoutElapsedMinutes());
   app.innerHTML=`<section class="card myProgress"><button class="libraryBack appBackButton" type="button" data-action="history-back">${lineIcon('backArrow')}<span>Zpět</span></button><div class="myProgressHeader"><h2>Můj pokrok</h2></div><div class="myProgressProgram"><strong><b>${s.percent}</b><span>%</span></strong><small>programu</small></div><div class="progress" aria-label="Dokončeno ${s.percent} % programu"><div class="bar" style="width:${s.percent}%"></div></div>
-  <div class="myProgressStats" aria-label="Statistiky programu"><div><b>${s.daysComplete}</b><span>hotových dní</span></div><div><b>${s.complete}</b><span>cviků</span></div><div><b>${elapsedTime}</b><span>odcvičeno</span></div></div><div class="row myProgressActions"><button data-action="progress"><span>${lineIcon('measure')}Měření pokroku</span>${lineIcon('chevron')}</button></div></section>${workoutNotesHistory()}`;
+  <div class="myProgressStats" aria-label="Statistiky programu"><div><b>${s.daysComplete}</b><span>hotových dní</span></div><div><b>${s.complete}</b><span>cviků</span></div><div><b>${elapsedTime}</b><span>odcvičeno</span></div></div><div class="row myProgressActions"><button data-action="progress"><span>${lineIcon('measure')}Měření pokroku</span>${lineIcon('chevron')}</button><button type="button" data-action="export-exercise-times">Export časů cviků</button></div></section>${workoutNotesHistory()}`;
 }
 function renderAppState(state){
   if(!state?.pb40App)return home();
@@ -4669,6 +4761,7 @@ app.addEventListener('click',e=>{
   if(a==='progress')return progressTracker();
   if(a==='save-measure')return saveMeasureFromForm();
   if(a==='export-progress')return exportProgress();
+  if(a==='export-exercise-times')return exportExerciseTimes();
   if(a==='save-workout-note')return saveWorkoutNote();
   if(a==='toggle-finish-note'){
     const field=document.querySelector('.finishNoteField');
@@ -4747,7 +4840,16 @@ app.addEventListener('click',e=>{
   if(a==='continue-workout')return continueWorkoutFromDialog();
   if(a==='confirm-stop-auto')return exitWorkoutToDay();
   if(a==='reset-day'){resetDayProgress(Number(t.dataset.day));return day(Number(t.dataset.day));}
-  if(a==='prev'){if(currentExercise>0)currentExercise--;return openCurrentTraining();}
+  if(a==='prev'){
+    if(currentExercise>0){
+      currentExercise--;
+      if(workoutRunning){
+        beginCurrentExercise();
+        return void requestWorkoutWakeLock();
+      }
+    }
+    return openCurrentTraining();
+  }
   if(a==='train-current')return openCurrentTraining();
 });
 app.addEventListener('change',e=>{if(e.target&&e.target.id==='backup-file')importProgressFile(e.target.files[0]);});
