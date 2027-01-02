@@ -13,7 +13,17 @@ from generate_library_thumbnails import generate
 from generate_visual_qa import REPO
 
 
-ROOT_FILES = ("index.html", "app.js", "data.js", "exercise-lifecycle.js", "style.css", "manifest.json", "sw.js", ".nojekyll")
+RUNTIME_FILES = (
+    "index.html",
+    "app.js",
+    "data.js",
+    "exercise-lifecycle.js",
+    "style.css",
+    "manifest.json",
+    "sw.js",
+    ".nojekyll",
+    "Pilates Assets/Moovka_56denni_program_V3_data.json",
+)
 RUNTIME_DIRECTORIES = (
     Path("assets"),
     Path("Pilates Assets/01_Master_Reference"),
@@ -42,11 +52,13 @@ def build(output_dir: Path, cache_dir: Path, deployment_id: str) -> None:
         shutil.rmtree(output_dir)
     output_dir.mkdir(parents=True)
 
-    for name in ROOT_FILES:
+    for name in RUNTIME_FILES:
         source = REPO / name
         if not source.is_file():
             raise RuntimeError(f"Chybí runtime soubor: {source}")
-        shutil.copy2(source, output_dir / name)
+        destination = output_dir / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, destination)
     for relative in RUNTIME_DIRECTORIES:
         source = REPO / relative
         if not source.is_dir():

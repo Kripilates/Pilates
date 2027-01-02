@@ -3191,6 +3191,13 @@ main button:not(.primary):not(.active),
 .difficultyHint{margin:12px 0 0;text-align:center;color:var(--muted);font-size:14px}
 .planDifficultyHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .planDifficultyHead h2{margin:0}
+.exerciseHold{
+  margin:4px 0 8px;
+  font-size:clamp(12px,2.7vw,14px);
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+.workoutHeaderText .exerciseHold{margin-bottom:0}
 .difficultyControl{position:relative;display:inline-block;max-width:100%;z-index:5}
 .difficultyControl summary{
   min-height:42px;
