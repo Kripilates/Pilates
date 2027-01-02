@@ -1,0 +1,2984 @@
+{
+  "id": "program56-v3",
+  "label": "56denní program",
+  "revision": "V3",
+  "program": {
+    "defaultDifficulty": "medium",
+    "difficulties": {
+      "medium": {
+        "label": "Střední",
+        "sets": 3,
+        "recommended": true
+      },
+      "hard": {
+        "label": "Náročná",
+        "sets": 3
+      }
+    }
+  },
+  "days": [
+    {
+      "day": 1,
+      "title": "Den 1 • Nohy a hýždě A",
+      "items": [
+        [
+          "plie",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ],
+        [
+          "rdl",
+          {
+            "medium": "11×",
+            "hard": "13×"
+          }
+        ],
+        [
+          "donkey",
+          {
+            "medium": "9/9",
+            "hard": "11/11"
+          }
+        ],
+        [
+          "clam",
+          {
+            "medium": "8/8",
+            "hard": "10/10"
+          }
+        ],
+        [
+          "hip",
+          {
+            "medium": "11×",
+            "hard": "13×"
+          }
+        ]
+      ],
+      "holds": {
+        "clam": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v otevření, bez otočení pánve"
+        },
+        "hip": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "nahoře, hýždě aktivní"
+        }
+      },
+      "stretch": [
+        "figure_four",
+        "40 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 21,
+        "hard": 23
+      }
+    },
+    {
+      "day": 2,
+      "title": "Den 2 • Břicho a pas A",
+      "items": [
+        [
+          "standing_oblique",
+          {
+            "medium": "18× střídavě",
+            "hard": "20× střídavě"
+          }
+        ],
+        [
+          "deadbug",
+          {
+            "medium": "16× střídavě",
+            "hard": "18× střídavě"
+          }
+        ],
+        [
+          "tabletop_crunch",
+          {
+            "medium": "10×",
+            "hard": "11×"
+          }
+        ],
+        [
+          "single_leg_stretch",
+          {
+            "medium": "18× střídavě",
+            "hard": "20× střídavě"
+          }
+        ],
+        [
+          "heeltaps",
+          {
+            "medium": "18× střídavě",
+            "hard": "20× střídavě"
+          }
+        ]
+      ],
+      "holds": {
+        "deadbug": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v natažení, bedra stabilní"
+        },
+        "tabletop_crunch": {
+          "medium": 0,
+          "hard": 1,
+          "cue": "v krátkém zdvihu lopatek"
+        }
+      },
+      "stretch": [
+        "supine_twist",
+        "35 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 18,
+        "hard": 20
+      }
+    },
+    {
+      "day": 3,
+      "title": "Den 3 • Horní část těla A",
+      "items": [
+        [
+          "row",
+          {
+            "medium": "11×",
+            "hard": "13×"
+          }
+        ],
+        [
+          "raise",
+          {
+            "medium": "8×",
+            "hard": "10×"
+          }
+        ],
+        [
+          "bird",
+          {
+            "medium": "16× střídavě",
+            "hard": "16× střídavě"
+          }
+        ],
+        [
+          "chest_press",
+          {
+            "medium": "10×",
+            "hard": "12×"
+          }
+        ],
+        [
+          "hip_march",
+          {
+            "medium": "9/9",
+            "hard": "11/11"
+          }
+        ]
+      ],
+      "holds": {
+        "bird": {
+          "medium": 0,
+          "hard": 1,
+          "cue": "v natažení opačné ruky a nohy, bez rotace trupu"
+        }
+      },
+      "stretch": [
+        "chest_opener",
+        "40 s (v sedu)"
+      ],
+      "estimatedMinutes": {
+        "medium": 17,
+        "hard": 20
+      }
+    },
+    {
+      "day": 4,
+      "title": "Den 4 • Nohy a hýždě B",
+      "items": [
+        [
+          "plie",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ],
+        [
+          "sideleg",
+          {
+            "medium": "8/8",
+            "hard": "9/9"
+          }
+        ],
+        [
+          "inner_thigh",
+          {
+            "medium": "9/9",
+            "hard": "9/9"
+          }
+        ],
+        [
+          "supine_leg_open_close",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ],
+        [
+          "glute_bridge_march",
+          {
+            "medium": "10× střídavě",
+            "hard": "12× střídavě"
+          }
+        ],
+        [
+          "frog",
+          {
+            "medium": "16×",
+            "hard": "19×"
+          }
+        ]
+      ],
+      "holds": {
+        "sideleg": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "nahoře, pánev rovně"
+        },
+        "inner_thigh": {
+          "medium": 0,
+          "hard": 1,
+          "cue": "v horní pozici spodní nohy"
+        }
+      },
+      "stretch": [
+        "hamstring_supine",
+        "40 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 20,
+        "hard": 23
+      }
+    },
+    {
+      "day": 5,
+      "title": "Den 5 • Břicho a pas B",
+      "items": [
+        [
+          "standing_side_bend",
+          {
+            "medium": "16× střídavě",
+            "hard": "18× střídavě"
+          }
+        ],
+        [
+          "rollup",
+          {
+            "medium": "6×",
+            "hard": "7×"
+          }
+        ],
+        [
+          "toetap",
+          {
+            "medium": "18× střídavě",
+            "hard": "20× střídavě"
+          }
+        ],
+        [
+          "revcrunch",
+          {
+            "medium": "10×",
+            "hard": "11×"
+          }
+        ],
+        [
+          "bicycle",
+          {
+            "medium": "18× střídavě",
+            "hard": "20× střídavě"
+          }
+        ],
+        [
+          "hollow",
+          {
+            "medium": "15 s",
+            "hard": "20 s"
+          }
+        ]
+      ],
+      "holds": {
+        "revcrunch": {
+          "medium": 0,
+          "hard": 1,
+          "cue": "v malém odlepení pánve od podložky"
+        }
+      },
+      "stretch": [
+        "sphinx",
+        "40 s"
+      ],
+      "estimatedMinutes": {
+        "medium": 18,
+        "hard": 21
+      }
+    },
+    {
+      "day": 6,
+      "title": "Den 6 • Horní část těla B",
+      "items": [
+        [
+          "hammer_curl",
+          {
+            "medium": "11×",
+            "hard": "13×"
+          }
+        ],
+        [
+          "triceps_kickback",
+          {
+            "medium": "10×",
+            "hard": "12×"
+          }
+        ],
+        [
+          "knee_pushup",
+          {
+            "medium": "5×",
+            "hard": "6×"
+          }
+        ],
+        [
+          "catcow",
+          {
+            "medium": "20 s",
+            "hard": "20 s"
+          }
+        ],
+        [
+          "swimming",
+          {
+            "medium": "25 s",
+            "hard": "30 s"
+          }
+        ]
+      ],
+      "holds": {},
+      "stretch": [
+        "thread",
+        "40 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 15,
+        "hard": 16
+      }
+    },
+    {
+      "day": 7,
+      "title": "Den 7 • regenerace",
+      "items": [],
+      "holds": {},
+      "stretch": null
+    },
+    {
+      "day": 8,
+      "title": "Den 8 • Nohy a hýždě A",
+      "items": [
+        [
+          "rdl",
+          {
+            "medium": "11×",
+            "hard": "13×"
+          }
+        ],
+        [
+          "kneeling_hip_extension",
+          {
+            "medium": "12×",
+            "hard": "12×"
+          }
+        ],
+        [
+          "hydrant",
+          {
+            "medium": "9/9",
+            "hard": "11/11"
+          }
+        ],
+        [
+          "sideleg",
+          {
+            "medium": "8/8",
+            "hard": "9/9"
+          }
+        ],
+        [
+          "frog",
+          {
+            "medium": "16×",
+            "hard": "19×"
+          }
+        ]
+      ],
+      "holds": {
+        "kneeling_hip_extension": {
+          "medium": 0,
+          "hard": 1,
+          "cue": "ve vysokém kleku, neutrální pánev"
+        },
+        "sideleg": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "nahoře, pánev rovně"
+        }
+      },
+      "stretch": [
+        "childs_pose",
+        "40 s"
+      ],
+      "estimatedMinutes": {
+        "medium": 20,
+        "hard": 22
+      }
+    },
+    {
+      "day": 9,
+      "title": "Den 9 • Břicho a pas A",
+      "items": [
+        [
+          "standing_side_bend",
+          {
+            "medium": "16× střídavě",
+            "hard": "18× střídavě"
+          }
+        ],
+        [
+          "deadbug",
+          {
+            "medium": "16× střídavě",
+            "hard": "18× střídavě"
+          }
+        ],
+        [
+          "double_crunch",
+          {
+            "medium": "10×",
+            "hard": "11×"
+          }
+        ],
+        [
+          "single_leg_stretch",
+          {
+            "medium": "18× střídavě",
+            "hard": "20× střídavě"
+          }
+        ],
+        [
+          "scissors",
+          {
+            "medium": "16× střídavě",
+            "hard": "18× střídavě"
+          }
+        ]
+      ],
+      "holds": {
+        "deadbug": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v natažení, bedra stabilní"
+        },
+        "double_crunch": {
+          "medium": 0,
+          "hard": 1,
+          "cue": "v kontrolovaném zkrácení"
+        }
+      },
+      "stretch": [
+        "mermaid",
+        "35 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 18,
+        "hard": 20
+      }
+    },
+    {
+      "day": 10,
+      "title": "Den 10 • Horní část těla A",
+      "items": [
+        [
+          "row",
+          {
+            "medium": "11×",
+            "hard": "13×"
+          }
+        ],
+        [
+          "press",
+          {
+            "medium": "9×",
+            "hard": "11×"
+          }
+        ],
+        [
+          "bird",
+          {
+            "medium": "16× střídavě",
+            "hard": "18× střídavě"
+          }
+        ],
+        [
+          "chest_press",
+          {
+            "medium": "10×",
+            "hard": "12×"
+          }
+        ],
+        [
+          "hip_march",
+          {
+            "medium": "9/9",
+            "hard": "9/9"
+          }
+        ]
+      ],
+      "holds": {
+        "hip_march": {
+          "medium": 0,
+          "hard": 1,
+          "cue": "s kolenem nad kyčlí, bez pohybu pánve"
+        }
+      },
+      "stretch": [
+        "chest_opener",
+        "40 s (v sedu)"
+      ],
+      "estimatedMinutes": {
+        "medium": 17,
+        "hard": 19
+      }
+    },
+    {
+      "day": 11,
+      "title": "Den 11 • Nohy a hýždě B",
+      "items": [
+        [
+          "plie",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ],
+        [
+          "clam",
+          {
+            "medium": "8/8",
+            "hard": "10/10"
+          }
+        ],
+        [
+          "sidekick",
+          {
+            "medium": "8/8",
+            "hard": "9/9"
+          }
+        ],
+        [
+          "inner_thigh",
+          {
+            "medium": "9/9",
+            "hard": "11/11"
+          }
+        ],
+        [
+          "hamstring_walkouts",
+          {
+            "medium": "6×",
+            "hard": "7×"
+          }
+        ],
+        [
+          "hip",
+          {
+            "medium": "11×",
+            "hard": "13×"
+          }
+        ]
+      ],
+      "holds": {
+        "clam": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v otevření, bez otočení pánve"
+        },
+        "hip": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "nahoře, hýždě aktivní"
+        }
+      },
+      "stretch": [
+        "hamstring_supine",
+        "40 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 23,
+        "hard": 26
+      }
+    },
+    {
+      "day": 12,
+      "title": "Den 12 • Břicho a pas B",
+      "items": [
+        [
+          "standing_oblique",
+          {
+            "medium": "18× střídavě",
+            "hard": "20× střídavě"
+          }
+        ],
+        [
+          "russian",
+          {
+            "medium": "16× střídavě",
+            "hard": "18× střídavě"
+          }
+        ],
+        [
+          "tabletop_crunch",
+          {
+            "medium": "10×",
+            "hard": "11×"
+          }
+        ],
+        [
+          "bicycle",
+          {
+            "medium": "18× střídavě",
+            "hard": "20× střídavě"
+          }
+        ],
+        [
+          "toetap",
+          {
+            "medium": "18× střídavě",
+            "hard": "20× střídavě"
+          }
+        ],
+        [
+          "legraises",
+          {
+            "medium": "10×",
+            "hard": "12×"
+          }
+        ]
+      ],
+      "holds": {
+        "tabletop_crunch": {
+          "medium": 0,
+          "hard": 1,
+          "cue": "v krátkém zdvihu lopatek"
+        }
+      },
+      "stretch": [
+        "supine_twist",
+        "35 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 19,
+        "hard": 21
+      }
+    },
+    {
+      "day": 13,
+      "title": "Den 13 • Horní část těla B",
+      "items": [
+        [
+          "hammer_curl",
+          {
+            "medium": "11×",
+            "hard": "13×"
+          }
+        ],
+        [
+          "plank",
+          {
+            "medium": "20 s",
+            "hard": "25 s"
+          }
+        ],
+        [
+          "swimming",
+          {
+            "medium": "25 s",
+            "hard": "30 s"
+          }
+        ],
+        [
+          "chest_fly",
+          {
+            "medium": "8×",
+            "hard": "10×"
+          }
+        ],
+        [
+          "heeltaps",
+          {
+            "medium": "18× střídavě",
+            "hard": "20× střídavě"
+          }
+        ]
+      ],
+      "holds": {},
+      "stretch": [
+        "catcow",
+        "40 s"
+      ],
+      "estimatedMinutes": {
+        "medium": 14,
+        "hard": 16
+      }
+    },
+    {
+      "day": 14,
+      "title": "Den 14 • regenerace",
+      "items": [],
+      "holds": {},
+      "stretch": null
+    },
+    {
+      "day": 15,
+      "title": "Den 15 • Nohy a hýždě A",
+      "items": [
+        [
+          "plie",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ],
+        [
+          "rdl",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ],
+        [
+          "donkey",
+          {
+            "medium": "9/9",
+            "hard": "10/10"
+          }
+        ],
+        [
+          "inner_thigh",
+          {
+            "medium": "10/10",
+            "hard": "12/12"
+          }
+        ],
+        [
+          "glute_bridge_march",
+          {
+            "medium": "10× střídavě",
+            "hard": "12× střídavě"
+          }
+        ]
+      ],
+      "holds": {
+        "donkey": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v horní pohodlné pozici, bez prohnutí beder"
+        },
+        "glute_bridge_march": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "po zvednutí jedné nohy, pánev rovně"
+        }
+      },
+      "stretch": [
+        "figure_four",
+        "40 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 21,
+        "hard": 23
+      }
+    },
+    {
+      "day": 16,
+      "title": "Den 16 • Břicho a pas A",
+      "items": [
+        [
+          "standing_oblique",
+          {
+            "medium": "20× střídavě",
+            "hard": "22× střídavě"
+          }
+        ],
+        [
+          "rollup",
+          {
+            "medium": "6×",
+            "hard": "7×"
+          }
+        ],
+        [
+          "deadbug",
+          {
+            "medium": "16× střídavě",
+            "hard": "18× střídavě"
+          }
+        ],
+        [
+          "bicycle",
+          {
+            "medium": "20× střídavě",
+            "hard": "22× střídavě"
+          }
+        ],
+        [
+          "revcrunch",
+          {
+            "medium": "10×",
+            "hard": "12×"
+          }
+        ]
+      ],
+      "holds": {
+        "deadbug": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v natažení, bedra stabilní"
+        },
+        "revcrunch": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v malém odlepení pánve od podložky"
+        }
+      },
+      "stretch": [
+        "sphinx",
+        "40 s"
+      ],
+      "estimatedMinutes": {
+        "medium": 20,
+        "hard": 22
+      }
+    },
+    {
+      "day": 17,
+      "title": "Den 17 • Horní část těla A",
+      "items": [
+        [
+          "row",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ],
+        [
+          "raise",
+          {
+            "medium": "9×",
+            "hard": "11×"
+          }
+        ],
+        [
+          "bird",
+          {
+            "medium": "16× střídavě",
+            "hard": "18× střídavě"
+          }
+        ],
+        [
+          "catcow",
+          {
+            "medium": "20 s",
+            "hard": "20 s"
+          }
+        ],
+        [
+          "dumbbell_pullover",
+          {
+            "medium": "11×",
+            "hard": "13×"
+          }
+        ]
+      ],
+      "holds": {
+        "bird": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v natažení opačné ruky a nohy, bez rotace trupu"
+        }
+      },
+      "stretch": [
+        "thread",
+        "40 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 18,
+        "hard": 20
+      }
+    },
+    {
+      "day": 18,
+      "title": "Den 18 • Nohy a hýždě B",
+      "items": [
+        [
+          "plie",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ],
+        [
+          "prone_bent_knee_hip_extension",
+          {
+            "medium": "10/10",
+            "hard": "12/12"
+          }
+        ],
+        [
+          "sideleg",
+          {
+            "medium": "9/9",
+            "hard": "10/10"
+          }
+        ],
+        [
+          "clam",
+          {
+            "medium": "8/8",
+            "hard": "10/10"
+          }
+        ],
+        [
+          "straight_leg_raise",
+          {
+            "medium": "10/10",
+            "hard": "12/12"
+          }
+        ],
+        [
+          "abduction",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ]
+      ],
+      "holds": {
+        "sideleg": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "nahoře, pánev rovně"
+        },
+        "clam": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v otevření, bez otočení pánve"
+        }
+      },
+      "stretch": [
+        "hamstring_supine",
+        "40 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 23,
+        "hard": 26
+      }
+    },
+    {
+      "day": 19,
+      "title": "Den 19 • Břicho a pas B",
+      "items": [
+        [
+          "half_kneeling_oblique_crunch",
+          {
+            "medium": "8/8",
+            "hard": "10/10"
+          }
+        ],
+        [
+          "tabletop_crunch",
+          {
+            "medium": "10×",
+            "hard": "11×"
+          }
+        ],
+        [
+          "double_leg_stretch",
+          {
+            "medium": "11×",
+            "hard": "13×"
+          }
+        ],
+        [
+          "single_leg_stretch",
+          {
+            "medium": "20× střídavě",
+            "hard": "22× střídavě"
+          }
+        ],
+        [
+          "heeltaps",
+          {
+            "medium": "20× střídavě",
+            "hard": "22× střídavě"
+          }
+        ],
+        [
+          "hollow",
+          {
+            "medium": "20 s",
+            "hard": "25 s"
+          }
+        ]
+      ],
+      "holds": {
+        "tabletop_crunch": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v krátkém zdvihu lopatek"
+        }
+      },
+      "stretch": [
+        "mermaid",
+        "35 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 19,
+        "hard": 21
+      }
+    },
+    {
+      "day": 20,
+      "title": "Den 20 • Horní část těla B",
+      "items": [
+        [
+          "triceps_kickback",
+          {
+            "medium": "11×",
+            "hard": "13×"
+          }
+        ],
+        [
+          "reverse_plank",
+          {
+            "medium": "15 s",
+            "hard": "20 s"
+          }
+        ],
+        [
+          "swimming",
+          {
+            "medium": "30 s",
+            "hard": "35 s"
+          }
+        ],
+        [
+          "chest_press",
+          {
+            "medium": "11×",
+            "hard": "13×"
+          }
+        ],
+        [
+          "hip_march",
+          {
+            "medium": "8/8",
+            "hard": "9/9"
+          }
+        ]
+      ],
+      "holds": {
+        "hip_march": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "s kolenem nad kyčlí, bez pohybu pánve"
+        }
+      },
+      "stretch": [
+        "chest_opener",
+        "40 s (v sedu)"
+      ],
+      "estimatedMinutes": {
+        "medium": 16,
+        "hard": 17
+      }
+    },
+    {
+      "day": 21,
+      "title": "Den 21 • regenerace",
+      "items": [],
+      "holds": {},
+      "stretch": null
+    },
+    {
+      "day": 22,
+      "title": "Den 22 • Nohy a hýždě A",
+      "items": [
+        [
+          "rdl",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ],
+        [
+          "kneeling_hip_extension",
+          {
+            "medium": "13×",
+            "hard": "15×"
+          }
+        ],
+        [
+          "rainbow",
+          {
+            "medium": "9/9",
+            "hard": "11/11"
+          }
+        ],
+        [
+          "clam",
+          {
+            "medium": "8/8",
+            "hard": "10/10"
+          }
+        ],
+        [
+          "supine_leg_open_close",
+          {
+            "medium": "11×",
+            "hard": "13×"
+          }
+        ]
+      ],
+      "holds": {
+        "clam": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v otevření, bez otočení pánve"
+        },
+        "supine_leg_open_close": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v pohodlném otevření, ne v krajní poloze"
+        }
+      },
+      "stretch": [
+        "childs_pose",
+        "40 s"
+      ],
+      "estimatedMinutes": {
+        "medium": 21,
+        "hard": 24
+      }
+    },
+    {
+      "day": 23,
+      "title": "Den 23 • Břicho a pas A",
+      "items": [
+        [
+          "standing_side_bend",
+          {
+            "medium": "18× střídavě",
+            "hard": "20× střídavě"
+          }
+        ],
+        [
+          "deadbug",
+          {
+            "medium": "16× střídavě",
+            "hard": "18× střídavě"
+          }
+        ],
+        [
+          "tabletop_crunch",
+          {
+            "medium": "11×",
+            "hard": "13×"
+          }
+        ],
+        [
+          "scissors",
+          {
+            "medium": "18× střídavě",
+            "hard": "20× střídavě"
+          }
+        ],
+        [
+          "revcrunch",
+          {
+            "medium": "10×",
+            "hard": "12×"
+          }
+        ]
+      ],
+      "holds": {
+        "deadbug": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v natažení, bedra stabilní"
+        },
+        "revcrunch": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v malém odlepení pánve od podložky"
+        }
+      },
+      "stretch": [
+        "supine_twist",
+        "35 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 19,
+        "hard": 20
+      }
+    },
+    {
+      "day": 24,
+      "title": "Den 24 • Horní část těla A",
+      "items": [
+        [
+          "row",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ],
+        [
+          "tap",
+          {
+            "medium": "18× střídavě",
+            "hard": "20× střídavě"
+          }
+        ],
+        [
+          "catcow",
+          {
+            "medium": "20 s",
+            "hard": "20 s"
+          }
+        ],
+        [
+          "chest_fly",
+          {
+            "medium": "9×",
+            "hard": "11×"
+          }
+        ],
+        [
+          "hip_march",
+          {
+            "medium": "8/8",
+            "hard": "9/9"
+          }
+        ]
+      ],
+      "holds": {
+        "hip_march": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "s kolenem nad kyčlí, bez pohybu pánve"
+        }
+      },
+      "stretch": [
+        "thread",
+        "40 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 17,
+        "hard": 18
+      }
+    },
+    {
+      "day": 25,
+      "title": "Den 25 • Nohy a hýždě B",
+      "items": [
+        [
+          "plie",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ],
+        [
+          "sidekick",
+          {
+            "medium": "9/9",
+            "hard": "10/10"
+          }
+        ],
+        [
+          "inner_thigh",
+          {
+            "medium": "10/10",
+            "hard": "12/12"
+          }
+        ],
+        [
+          "straight_leg_raise",
+          {
+            "medium": "9/9",
+            "hard": "10/10"
+          }
+        ],
+        [
+          "hamstring_walkouts",
+          {
+            "medium": "6×",
+            "hard": "7×"
+          }
+        ],
+        [
+          "hip",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ]
+      ],
+      "holds": {
+        "straight_leg_raise": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v kontrolovaném zdvihu bez švihu"
+        },
+        "hip": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "nahoře, hýždě aktivní"
+        }
+      },
+      "stretch": [
+        "figure_four",
+        "40 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 25,
+        "hard": 27
+      }
+    },
+    {
+      "day": 26,
+      "title": "Den 26 • Břicho a pas B",
+      "items": [
+        [
+          "standing_oblique",
+          {
+            "medium": "20× střídavě",
+            "hard": "22× střídavě"
+          }
+        ],
+        [
+          "russian",
+          {
+            "medium": "18× střídavě",
+            "hard": "20× střídavě"
+          }
+        ],
+        [
+          "double_crunch",
+          {
+            "medium": "10×",
+            "hard": "12×"
+          }
+        ],
+        [
+          "toetap",
+          {
+            "medium": "20× střídavě",
+            "hard": "22× střídavě"
+          }
+        ],
+        [
+          "legraises",
+          {
+            "medium": "11×",
+            "hard": "13×"
+          }
+        ],
+        [
+          "heeltaps",
+          {
+            "medium": "20× střídavě",
+            "hard": "22× střídavě"
+          }
+        ]
+      ],
+      "holds": {
+        "double_crunch": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v kontrolovaném zkrácení"
+        }
+      },
+      "stretch": [
+        "mermaid",
+        "35 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 21,
+        "hard": 23
+      }
+    },
+    {
+      "day": 27,
+      "title": "Den 27 • Horní část těla B",
+      "items": [
+        [
+          "hammer_curl",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ],
+        [
+          "swimming",
+          {
+            "medium": "30 s",
+            "hard": "35 s"
+          }
+        ],
+        [
+          "sideplank",
+          {
+            "medium": "20 s/strana",
+            "hard": "25 s/strana"
+          }
+        ],
+        [
+          "chest_press",
+          {
+            "medium": "11×",
+            "hard": "13×"
+          }
+        ],
+        [
+          "hip_march",
+          {
+            "medium": "8/8",
+            "hard": "9/9"
+          }
+        ]
+      ],
+      "holds": {
+        "hip_march": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "s kolenem nad kyčlí, bez pohybu pánve"
+        }
+      },
+      "stretch": [
+        "chest_opener",
+        "40 s (v sedu)"
+      ],
+      "estimatedMinutes": {
+        "medium": 18,
+        "hard": 20
+      }
+    },
+    {
+      "day": 28,
+      "title": "Den 28 • regenerace",
+      "items": [],
+      "holds": {},
+      "stretch": null
+    },
+    {
+      "day": 29,
+      "title": "Den 29 • Nohy a hýždě A",
+      "items": [
+        [
+          "plie",
+          {
+            "medium": "13×",
+            "hard": "15×"
+          }
+        ],
+        [
+          "rdl",
+          {
+            "medium": "13×",
+            "hard": "15×"
+          }
+        ],
+        [
+          "hydrant",
+          {
+            "medium": "9/9",
+            "hard": "11/11"
+          }
+        ],
+        [
+          "inner_thigh",
+          {
+            "medium": "9/9",
+            "hard": "10/10"
+          }
+        ],
+        [
+          "glute_bridge_march",
+          {
+            "medium": "14× střídavě",
+            "hard": "16× střídavě"
+          }
+        ]
+      ],
+      "holds": {
+        "hydrant": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "při unožení, bez otočení pánve"
+        },
+        "inner_thigh": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v horní pozici spodní nohy"
+        }
+      },
+      "stretch": [
+        "hamstring_supine",
+        "40 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 22,
+        "hard": 24
+      }
+    },
+    {
+      "day": 30,
+      "title": "Den 30 • Břicho a pas A",
+      "items": [
+        [
+          "standing_oblique",
+          {
+            "medium": "20× střídavě",
+            "hard": "22× střídavě"
+          }
+        ],
+        [
+          "deadbug",
+          {
+            "medium": "16× střídavě",
+            "hard": "16× střídavě"
+          }
+        ],
+        [
+          "single_leg_stretch",
+          {
+            "medium": "20× střídavě",
+            "hard": "22× střídavě"
+          }
+        ],
+        [
+          "double_leg_stretch",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ],
+        [
+          "tabletop_crunch",
+          {
+            "medium": "11×",
+            "hard": "12×"
+          }
+        ]
+      ],
+      "holds": {
+        "deadbug": {
+          "medium": 1,
+          "hard": 2,
+          "cue": "v natažení, bedra stabilní"
+        },
+        "tabletop_crunch": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v krátkém zdvihu lopatek"
+        }
+      },
+      "stretch": [
+        "supine_twist",
+        "35 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 21,
+        "hard": 23
+      }
+    },
+    {
+      "day": 31,
+      "title": "Den 31 • Horní část těla A",
+      "items": [
+        [
+          "row",
+          {
+            "medium": "11×",
+            "hard": "13×"
+          }
+        ],
+        [
+          "press",
+          {
+            "medium": "11×",
+            "hard": "13×"
+          }
+        ],
+        [
+          "bird",
+          {
+            "medium": "20× střídavě",
+            "hard": "22× střídavě"
+          }
+        ],
+        [
+          "chest_press",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ],
+        [
+          "heeltaps",
+          {
+            "medium": "22× střídavě",
+            "hard": "24× střídavě"
+          }
+        ]
+      ],
+      "holds": {
+        "row": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "u trupu, lopatky pod kontrolou"
+        }
+      },
+      "stretch": [
+        "chest_opener",
+        "40 s (v sedu)"
+      ],
+      "estimatedMinutes": {
+        "medium": 18,
+        "hard": 20
+      }
+    },
+    {
+      "day": 32,
+      "title": "Den 32 • Nohy a hýždě B",
+      "items": [
+        [
+          "prone_bent_knee_hip_extension",
+          {
+            "medium": "10/10",
+            "hard": "12/12"
+          }
+        ],
+        [
+          "sideleg",
+          {
+            "medium": "9/9",
+            "hard": "9/9"
+          }
+        ],
+        [
+          "clam",
+          {
+            "medium": "11/11",
+            "hard": "13/13"
+          }
+        ],
+        [
+          "straight_leg_raise",
+          {
+            "medium": "10/10",
+            "hard": "12/12"
+          }
+        ],
+        [
+          "hip",
+          {
+            "medium": "13×",
+            "hard": "13×"
+          }
+        ],
+        [
+          "supine_leg_open_close",
+          {
+            "medium": "15×",
+            "hard": "17×"
+          }
+        ]
+      ],
+      "holds": {
+        "sideleg": {
+          "medium": 1,
+          "hard": 2,
+          "cue": "nahoře, pánev rovně"
+        },
+        "hip": {
+          "medium": 1,
+          "hard": 2,
+          "cue": "nahoře, hýždě aktivní"
+        }
+      },
+      "stretch": [
+        "figure_four",
+        "40 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 25,
+        "hard": 28
+      }
+    },
+    {
+      "day": 33,
+      "title": "Den 33 • Břicho a pas B",
+      "items": [
+        [
+          "standing_side_bend",
+          {
+            "medium": "18× střídavě",
+            "hard": "20× střídavě"
+          }
+        ],
+        [
+          "russian",
+          {
+            "medium": "20× střídavě",
+            "hard": "22× střídavě"
+          }
+        ],
+        [
+          "rollup",
+          {
+            "medium": "7×",
+            "hard": "8×"
+          }
+        ],
+        [
+          "toetap",
+          {
+            "medium": "22× střídavě",
+            "hard": "24× střídavě"
+          }
+        ],
+        [
+          "bicycle",
+          {
+            "medium": "22× střídavě",
+            "hard": "24× střídavě"
+          }
+        ],
+        [
+          "hollow",
+          {
+            "medium": "20 s",
+            "hard": "25 s"
+          }
+        ]
+      ],
+      "holds": {},
+      "stretch": [
+        "sphinx",
+        "40 s"
+      ],
+      "estimatedMinutes": {
+        "medium": 21,
+        "hard": 23
+      }
+    },
+    {
+      "day": 34,
+      "title": "Den 34 • Horní část těla B",
+      "items": [
+        [
+          "triceps_kickback",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ],
+        [
+          "knee_pushup",
+          {
+            "medium": "7×",
+            "hard": "8×"
+          }
+        ],
+        [
+          "swimming",
+          {
+            "medium": "30 s",
+            "hard": "35 s"
+          }
+        ],
+        [
+          "chest_fly",
+          {
+            "medium": "10×",
+            "hard": "12×"
+          }
+        ],
+        [
+          "hip_march",
+          {
+            "medium": "8/8",
+            "hard": "10/10"
+          }
+        ]
+      ],
+      "holds": {
+        "hip_march": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "s kolenem nad kyčlí, bez pohybu pánve"
+        }
+      },
+      "stretch": [
+        "thread",
+        "40 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 18,
+        "hard": 20
+      }
+    },
+    {
+      "day": 35,
+      "title": "Den 35 • regenerace",
+      "items": [],
+      "holds": {},
+      "stretch": null
+    },
+    {
+      "day": 36,
+      "title": "Den 36 • Nohy a hýždě A",
+      "items": [
+        [
+          "rdl",
+          {
+            "medium": "13×",
+            "hard": "15×"
+          }
+        ],
+        [
+          "kneeling_hip_extension",
+          {
+            "medium": "15×",
+            "hard": "17×"
+          }
+        ],
+        [
+          "donkey",
+          {
+            "medium": "10/10",
+            "hard": "12/12"
+          }
+        ],
+        [
+          "sideleg",
+          {
+            "medium": "9/9",
+            "hard": "9/9"
+          }
+        ],
+        [
+          "abduction",
+          {
+            "medium": "12×",
+            "hard": "13×"
+          }
+        ]
+      ],
+      "holds": {
+        "sideleg": {
+          "medium": 1,
+          "hard": 2,
+          "cue": "nahoře, pánev rovně"
+        },
+        "abduction": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "při mírném otevření kolen, pánev stabilní"
+        }
+      },
+      "stretch": [
+        "childs_pose",
+        "40 s"
+      ],
+      "estimatedMinutes": {
+        "medium": 22,
+        "hard": 24
+      }
+    },
+    {
+      "day": 37,
+      "title": "Den 37 • Břicho a pas A",
+      "items": [
+        [
+          "standing_side_bend",
+          {
+            "medium": "18× střídavě",
+            "hard": "20× střídavě"
+          }
+        ],
+        [
+          "deadbug",
+          {
+            "medium": "16× střídavě",
+            "hard": "16× střídavě"
+          }
+        ],
+        [
+          "double_crunch",
+          {
+            "medium": "11×",
+            "hard": "13×"
+          }
+        ],
+        [
+          "single_leg_stretch",
+          {
+            "medium": "20× střídavě",
+            "hard": "22× střídavě"
+          }
+        ],
+        [
+          "legraises",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ]
+      ],
+      "holds": {
+        "deadbug": {
+          "medium": 1,
+          "hard": 2,
+          "cue": "v natažení, bedra stabilní"
+        },
+        "double_crunch": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v kontrolovaném zkrácení"
+        }
+      },
+      "stretch": [
+        "mermaid",
+        "35 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 20,
+        "hard": 22
+      }
+    },
+    {
+      "day": 38,
+      "title": "Den 38 • Horní část těla A",
+      "items": [
+        [
+          "row",
+          {
+            "medium": "13×",
+            "hard": "15×"
+          }
+        ],
+        [
+          "hammer_curl",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ],
+        [
+          "bird",
+          {
+            "medium": "20× střídavě",
+            "hard": "22× střídavě"
+          }
+        ],
+        [
+          "catcow",
+          {
+            "medium": "20 s",
+            "hard": "20 s"
+          }
+        ],
+        [
+          "dumbbell_pullover",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ]
+      ],
+      "holds": {
+        "hammer_curl": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v horní části zdvihu, lokty u těla"
+        }
+      },
+      "stretch": [
+        "chest_opener",
+        "40 s (v sedu)"
+      ],
+      "estimatedMinutes": {
+        "medium": 19,
+        "hard": 21
+      }
+    },
+    {
+      "day": 39,
+      "title": "Den 39 • Nohy a hýždě B",
+      "items": [
+        [
+          "plie",
+          {
+            "medium": "13×",
+            "hard": "15×"
+          }
+        ],
+        [
+          "sidekick",
+          {
+            "medium": "9/9",
+            "hard": "10/10"
+          }
+        ],
+        [
+          "clam",
+          {
+            "medium": "9/9",
+            "hard": "9/9"
+          }
+        ],
+        [
+          "inner_thigh",
+          {
+            "medium": "11/11",
+            "hard": "13/13"
+          }
+        ],
+        [
+          "hamstring_walkouts",
+          {
+            "medium": "7×",
+            "hard": "8×"
+          }
+        ],
+        [
+          "frog",
+          {
+            "medium": "17×",
+            "hard": "19×"
+          }
+        ]
+      ],
+      "holds": {
+        "clam": {
+          "medium": 1,
+          "hard": 2,
+          "cue": "v otevření, bez otočení pánve"
+        },
+        "frog": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "nahoře v mostu, bez pružení"
+        }
+      },
+      "stretch": [
+        "figure_four",
+        "40 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 26,
+        "hard": 29
+      }
+    },
+    {
+      "day": 40,
+      "title": "Den 40 • Břicho a pas B",
+      "items": [
+        [
+          "standing_oblique",
+          {
+            "medium": "20× střídavě",
+            "hard": "22× střídavě"
+          }
+        ],
+        [
+          "tabletop_crunch",
+          {
+            "medium": "11×",
+            "hard": "12×"
+          }
+        ],
+        [
+          "double_leg_stretch",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ],
+        [
+          "revcrunch",
+          {
+            "medium": "11×",
+            "hard": "12×"
+          }
+        ],
+        [
+          "heeltaps",
+          {
+            "medium": "22× střídavě",
+            "hard": "24× střídavě"
+          }
+        ],
+        [
+          "hollow",
+          {
+            "medium": "20 s",
+            "hard": "25 s"
+          }
+        ]
+      ],
+      "holds": {
+        "tabletop_crunch": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v krátkém zdvihu lopatek"
+        },
+        "revcrunch": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v malém odlepení pánve od podložky"
+        }
+      },
+      "stretch": [
+        "supine_twist",
+        "35 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 21,
+        "hard": 22
+      }
+    },
+    {
+      "day": 41,
+      "title": "Den 41 • Horní část těla B",
+      "items": [
+        [
+          "raise",
+          {
+            "medium": "10×",
+            "hard": "12×"
+          }
+        ],
+        [
+          "bear_hover",
+          {
+            "medium": "25 s",
+            "hard": "30 s"
+          }
+        ],
+        [
+          "swimming",
+          {
+            "medium": "30 s",
+            "hard": "35 s"
+          }
+        ],
+        [
+          "chest_fly",
+          {
+            "medium": "10×",
+            "hard": "12×"
+          }
+        ],
+        [
+          "hip_march",
+          {
+            "medium": "8/8",
+            "hard": "10/10"
+          }
+        ]
+      ],
+      "holds": {
+        "hip_march": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "s kolenem nad kyčlí, bez pohybu pánve"
+        }
+      },
+      "stretch": [
+        "childs_pose",
+        "40 s"
+      ],
+      "estimatedMinutes": {
+        "medium": 16,
+        "hard": 19
+      }
+    },
+    {
+      "day": 42,
+      "title": "Den 42 • regenerace",
+      "items": [],
+      "holds": {},
+      "stretch": null
+    },
+    {
+      "day": 43,
+      "title": "Den 43 • Nohy a hýždě A",
+      "items": [
+        [
+          "plie",
+          {
+            "medium": "14×",
+            "hard": "16×"
+          }
+        ],
+        [
+          "rdl",
+          {
+            "medium": "14×",
+            "hard": "16×"
+          }
+        ],
+        [
+          "rainbow",
+          {
+            "medium": "10/10",
+            "hard": "12/12"
+          }
+        ],
+        [
+          "inner_thigh",
+          {
+            "medium": "9/9",
+            "hard": "10/10"
+          }
+        ],
+        [
+          "hip",
+          {
+            "medium": "12×",
+            "hard": "13×"
+          }
+        ]
+      ],
+      "holds": {
+        "inner_thigh": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v horní pozici spodní nohy"
+        },
+        "hip": {
+          "medium": 2,
+          "hard": 2,
+          "cue": "nahoře, hýždě aktivní"
+        }
+      },
+      "stretch": [
+        "hamstring_supine",
+        "40 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 24,
+        "hard": 26
+      }
+    },
+    {
+      "day": 44,
+      "title": "Den 44 • Břicho a pas A",
+      "items": [
+        [
+          "standing_oblique",
+          {
+            "medium": "22× střídavě",
+            "hard": "24× střídavě"
+          }
+        ],
+        [
+          "rollup",
+          {
+            "medium": "8×",
+            "hard": "9×"
+          }
+        ],
+        [
+          "tabletop_crunch",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ],
+        [
+          "bicycle",
+          {
+            "medium": "22× střídavě",
+            "hard": "24× střídavě"
+          }
+        ],
+        [
+          "deadbug",
+          {
+            "medium": "14× střídavě",
+            "hard": "16× střídavě"
+          }
+        ]
+      ],
+      "holds": {
+        "tabletop_crunch": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v krátkém zdvihu lopatek"
+        },
+        "deadbug": {
+          "medium": 2,
+          "hard": 2,
+          "cue": "v natažení, bedra stabilní"
+        }
+      },
+      "stretch": [
+        "sphinx",
+        "40 s"
+      ],
+      "estimatedMinutes": {
+        "medium": 22,
+        "hard": 24
+      }
+    },
+    {
+      "day": 45,
+      "title": "Den 45 • Horní část těla A",
+      "items": [
+        [
+          "row",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ],
+        [
+          "plank",
+          {
+            "medium": "30 s",
+            "hard": "35 s"
+          }
+        ],
+        [
+          "catcow",
+          {
+            "medium": "20 s",
+            "hard": "20 s"
+          }
+        ],
+        [
+          "chest_press",
+          {
+            "medium": "13×",
+            "hard": "15×"
+          }
+        ],
+        [
+          "heeltaps",
+          {
+            "medium": "22× střídavě",
+            "hard": "24× střídavě"
+          }
+        ]
+      ],
+      "holds": {
+        "row": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "u trupu, lopatky pod kontrolou"
+        }
+      },
+      "stretch": [
+        "thread",
+        "40 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 17,
+        "hard": 18
+      }
+    },
+    {
+      "day": 46,
+      "title": "Den 46 • Nohy a hýždě B",
+      "items": [
+        [
+          "prone_bent_knee_hip_extension",
+          {
+            "medium": "9/9",
+            "hard": "11/11"
+          }
+        ],
+        [
+          "sideleg",
+          {
+            "medium": "8/8",
+            "hard": "9/9"
+          }
+        ],
+        [
+          "sidekick",
+          {
+            "medium": "10/10",
+            "hard": "11/11"
+          }
+        ],
+        [
+          "straight_leg_raise",
+          {
+            "medium": "11/11",
+            "hard": "13/13"
+          }
+        ],
+        [
+          "abduction",
+          {
+            "medium": "15×",
+            "hard": "17×"
+          }
+        ],
+        [
+          "supine_leg_open_close",
+          {
+            "medium": "16×",
+            "hard": "18×"
+          }
+        ]
+      ],
+      "holds": {
+        "prone_bent_knee_hip_extension": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v malém zdvihu, bez prohnutí beder"
+        },
+        "sideleg": {
+          "medium": 2,
+          "hard": 2,
+          "cue": "nahoře, pánev rovně"
+        }
+      },
+      "stretch": [
+        "figure_four",
+        "40 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 27,
+        "hard": 30
+      }
+    },
+    {
+      "day": 47,
+      "title": "Den 47 • Břicho a pas B",
+      "items": [
+        [
+          "half_kneeling_oblique_crunch",
+          {
+            "medium": "9/9",
+            "hard": "11/11"
+          }
+        ],
+        [
+          "russian",
+          {
+            "medium": "22× střídavě",
+            "hard": "24× střídavě"
+          }
+        ],
+        [
+          "double_crunch",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ],
+        [
+          "toetap",
+          {
+            "medium": "22× střídavě",
+            "hard": "24× střídavě"
+          }
+        ],
+        [
+          "single_leg_stretch",
+          {
+            "medium": "22× střídavě",
+            "hard": "24× střídavě"
+          }
+        ],
+        [
+          "hollow",
+          {
+            "medium": "25 s",
+            "hard": "30 s"
+          }
+        ]
+      ],
+      "holds": {
+        "double_crunch": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v kontrolovaném zkrácení"
+        }
+      },
+      "stretch": [
+        "mermaid",
+        "35 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 22,
+        "hard": 24
+      }
+    },
+    {
+      "day": 48,
+      "title": "Den 48 • Horní část těla B",
+      "items": [
+        [
+          "hammer_curl",
+          {
+            "medium": "13×",
+            "hard": "15×"
+          }
+        ],
+        [
+          "triceps_kickback",
+          {
+            "medium": "13×",
+            "hard": "15×"
+          }
+        ],
+        [
+          "reverse_plank",
+          {
+            "medium": "20 s",
+            "hard": "25 s"
+          }
+        ],
+        [
+          "swimming",
+          {
+            "medium": "35 s",
+            "hard": "40 s"
+          }
+        ],
+        [
+          "heeltaps",
+          {
+            "medium": "22× střídavě",
+            "hard": "24× střídavě"
+          }
+        ]
+      ],
+      "holds": {
+        "hammer_curl": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v horní části zdvihu, lokty u těla"
+        }
+      },
+      "stretch": [
+        "chest_opener",
+        "40 s (v sedu)"
+      ],
+      "estimatedMinutes": {
+        "medium": 17,
+        "hard": 18
+      }
+    },
+    {
+      "day": 49,
+      "title": "Den 49 • regenerace",
+      "items": [],
+      "holds": {},
+      "stretch": null
+    },
+    {
+      "day": 50,
+      "title": "Den 50 • Nohy a hýždě A",
+      "items": [
+        [
+          "rdl",
+          {
+            "medium": "14×",
+            "hard": "16×"
+          }
+        ],
+        [
+          "kneeling_hip_extension",
+          {
+            "medium": "15×",
+            "hard": "16×"
+          }
+        ],
+        [
+          "hydrant",
+          {
+            "medium": "11/11",
+            "hard": "13/13"
+          }
+        ],
+        [
+          "clam",
+          {
+            "medium": "8/8",
+            "hard": "9/9"
+          }
+        ],
+        [
+          "glute_bridge_march",
+          {
+            "medium": "14× střídavě",
+            "hard": "16× střídavě"
+          }
+        ]
+      ],
+      "holds": {
+        "kneeling_hip_extension": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "ve vysokém kleku, neutrální pánev"
+        },
+        "clam": {
+          "medium": 2,
+          "hard": 2,
+          "cue": "v otevření, bez otočení pánve"
+        }
+      },
+      "stretch": [
+        "childs_pose",
+        "40 s"
+      ],
+      "estimatedMinutes": {
+        "medium": 23,
+        "hard": 25
+      }
+    },
+    {
+      "day": 51,
+      "title": "Den 51 • Břicho a pas A",
+      "items": [
+        [
+          "standing_side_bend",
+          {
+            "medium": "20× střídavě",
+            "hard": "22× střídavě"
+          }
+        ],
+        [
+          "deadbug",
+          {
+            "medium": "14× střídavě",
+            "hard": "16× střídavě"
+          }
+        ],
+        [
+          "tabletop_crunch",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ],
+        [
+          "heeltaps",
+          {
+            "medium": "22× střídavě",
+            "hard": "24× střídavě"
+          }
+        ],
+        [
+          "legraises",
+          {
+            "medium": "14×",
+            "hard": "16×"
+          }
+        ]
+      ],
+      "holds": {
+        "deadbug": {
+          "medium": 2,
+          "hard": 2,
+          "cue": "v natažení, bedra stabilní"
+        },
+        "tabletop_crunch": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v krátkém zdvihu lopatek"
+        }
+      },
+      "stretch": [
+        "supine_twist",
+        "35 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 21,
+        "hard": 23
+      }
+    },
+    {
+      "day": 52,
+      "title": "Den 52 • Horní část těla A",
+      "items": [
+        [
+          "row",
+          {
+            "medium": "14×",
+            "hard": "16×"
+          }
+        ],
+        [
+          "press",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ],
+        [
+          "bird",
+          {
+            "medium": "16× střídavě",
+            "hard": "18× střídavě"
+          }
+        ],
+        [
+          "catcow",
+          {
+            "medium": "20 s",
+            "hard": "20 s"
+          }
+        ],
+        [
+          "dumbbell_pullover",
+          {
+            "medium": "13×",
+            "hard": "15×"
+          }
+        ]
+      ],
+      "holds": {
+        "bird": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v natažení opačné ruky a nohy, bez rotace trupu"
+        }
+      },
+      "stretch": [
+        "chest_opener",
+        "40 s (v sedu)"
+      ],
+      "estimatedMinutes": {
+        "medium": 19,
+        "hard": 20
+      }
+    },
+    {
+      "day": 53,
+      "title": "Den 53 • Nohy a hýždě B",
+      "items": [
+        [
+          "plie",
+          {
+            "medium": "14×",
+            "hard": "16×"
+          }
+        ],
+        [
+          "sideleg",
+          {
+            "medium": "8/8",
+            "hard": "9/9"
+          }
+        ],
+        [
+          "inner_thigh",
+          {
+            "medium": "11/11",
+            "hard": "13/13"
+          }
+        ],
+        [
+          "straight_leg_raise",
+          {
+            "medium": "11/11",
+            "hard": "13/13"
+          }
+        ],
+        [
+          "hamstring_walkouts",
+          {
+            "medium": "8×",
+            "hard": "9×"
+          }
+        ],
+        [
+          "hip",
+          {
+            "medium": "12×",
+            "hard": "13×"
+          }
+        ]
+      ],
+      "holds": {
+        "sideleg": {
+          "medium": 2,
+          "hard": 2,
+          "cue": "nahoře, pánev rovně"
+        },
+        "hip": {
+          "medium": 2,
+          "hard": 2,
+          "cue": "nahoře, hýždě aktivní"
+        }
+      },
+      "stretch": [
+        "hamstring_supine",
+        "40 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 26,
+        "hard": 29
+      }
+    },
+    {
+      "day": 54,
+      "title": "Den 54 • Břicho a pas B",
+      "items": [
+        [
+          "standing_oblique",
+          {
+            "medium": "22× střídavě",
+            "hard": "24× střídavě"
+          }
+        ],
+        [
+          "russian",
+          {
+            "medium": "22× střídavě",
+            "hard": "24× střídavě"
+          }
+        ],
+        [
+          "rollup",
+          {
+            "medium": "8×",
+            "hard": "9×"
+          }
+        ],
+        [
+          "single_leg_stretch",
+          {
+            "medium": "22× střídavě",
+            "hard": "24× střídavě"
+          }
+        ],
+        [
+          "revcrunch",
+          {
+            "medium": "12×",
+            "hard": "14×"
+          }
+        ],
+        [
+          "bicycle",
+          {
+            "medium": "22× střídavě",
+            "hard": "24× střídavě"
+          }
+        ]
+      ],
+      "holds": {
+        "revcrunch": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "v malém odlepení pánve od podložky"
+        }
+      },
+      "stretch": [
+        "sphinx",
+        "40 s"
+      ],
+      "estimatedMinutes": {
+        "medium": 23,
+        "hard": 25
+      }
+    },
+    {
+      "day": 55,
+      "title": "Den 55 • Horní část těla B",
+      "items": [
+        [
+          "triceps_kickback",
+          {
+            "medium": "13×",
+            "hard": "15×"
+          }
+        ],
+        [
+          "swimming",
+          {
+            "medium": "35 s",
+            "hard": "40 s"
+          }
+        ],
+        [
+          "sideplank_reach",
+          {
+            "medium": "9/9",
+            "hard": "11/11"
+          }
+        ],
+        [
+          "chest_fly",
+          {
+            "medium": "10×",
+            "hard": "12×"
+          }
+        ],
+        [
+          "hip_march",
+          {
+            "medium": "8/8",
+            "hard": "10/10"
+          }
+        ]
+      ],
+      "holds": {
+        "hip_march": {
+          "medium": 1,
+          "hard": 1,
+          "cue": "s kolenem nad kyčlí, bez pohybu pánve"
+        }
+      },
+      "stretch": [
+        "thread",
+        "40 s/strana"
+      ],
+      "estimatedMinutes": {
+        "medium": 20,
+        "hard": 23
+      }
+    },
+    {
+      "day": 56,
+      "title": "Den 56 • regenerace",
+      "items": [],
+      "holds": {},
+      "stretch": null
+    }
+  ]
+}
