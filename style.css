@@ -3191,41 +3191,29 @@ main button:not(.primary):not(.active),
 .difficultyHint{margin:12px 0 0;text-align:center;color:var(--muted);font-size:14px}
 .planDifficultyHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .planDifficultyHead h2{margin:0}
-.programSelector{min-width:0}
-.programSelector h2{
-  margin:0 0 8px;
-  font-size:clamp(17px,4vw,21px);
-}
-.programSelectorGrid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:8px;
-}
-.programSelectorCard{
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  gap:2px;
-  min-width:0;
-  padding:8px 10px;
-  border:2px solid var(--line);
+.planProgramSwitch{
+  display:inline-flex;
+  gap:3px;
+  margin-bottom:12px;
+  padding:3px;
+  border:1px solid var(--line);
   border-radius:14px;
-  background:var(--card);
+  background:var(--soft);
+}
+.planProgramSwitch button{
+  min-width:72px;
+  min-height:40px;
+  padding:7px 12px;
+  border:1px solid transparent;
+  border-radius:10px;
+  background:transparent;
   color:var(--text);
-  text-align:left;
-  box-shadow:none;
+  font-size:14px;
 }
-.programSelectorCard[aria-pressed="true"]{border-color:var(--p)}
-.programSelectorCard strong{font-size:clamp(17px,4vw,21px);line-height:1.15}
-.programSelectorCard span{font-size:clamp(12px,3.2vw,14px);line-height:1.2}
-.programSelectorCard .programSelectorStatus{
-  margin-top:auto;
-  padding-top:3px;
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.2;
+.planProgramSwitch button[aria-pressed="true"]{
+  border-color:var(--p);
+  background:var(--p2);
 }
-.programSelector + .planIntro{margin-top:12px}
 .exerciseHold{
   margin:4px 0 8px;
   font-size:clamp(12px,2.7vw,14px);
@@ -5781,6 +5769,46 @@ body.dark .programCompletionContent{
   display:grid;
   gap:24px;
   min-width:0;
+}
+.homePrograms{display:grid;gap:10px;min-width:0}
+.homePrograms > h2{margin:0 2px;font-size:clamp(19px,5vw,25px)}
+.homeProgramCard{
+  --program-accent:var(--p);
+  display:grid;
+  gap:8px;
+  padding:14px;
+  border:1px solid color-mix(in srgb,var(--program-accent) 32%,var(--line));
+  border-radius:22px;
+  background:color-mix(in srgb,var(--card) 90%,var(--program-accent));
+}
+.homeProgramCard--basic{--program-accent:var(--danger)}
+.homeProgramCardHeading,.homeProgramCardProgress{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.homeProgramCardHeading h3{margin:0;font-size:clamp(18px,5vw,24px);line-height:1.2}
+.homeProgramCardHeading span{
+  flex:none;
+  padding:4px 8px;
+  border-radius:999px;
+  background:var(--card);
+  font-size:12px;
+  font-weight:800;
+}
+.homeProgramCardStatus{margin:0;color:var(--muted);font-size:13px;line-height:1.35}
+.homeProgramCardProgress .progress{flex:1;height:6px;margin:0;background:var(--card)}
+.homeProgramCardProgress .bar{background:var(--program-accent)}
+.homeProgramCardProgress b{font-size:13px;white-space:nowrap}
+.homeProgramCard button{
+  justify-self:start;
+  min-height:44px;
+  padding:8px 14px;
+  border-color:color-mix(in srgb,var(--program-accent) 55%,var(--line));
+  background:color-mix(in srgb,var(--card) 76%,var(--program-accent));
+  color:var(--text);
+  box-shadow:none;
 }
 .homePhotoHero{
   position:relative;

@@ -651,6 +651,9 @@ function streak(){
 }
 function monthName(d){return d.toLocaleDateString('cs-CZ',{month:'long',year:'numeric'});}
 function planDayTitle(title){return String(title||'').replace(/^Den\s+\d+\s*(?:[•·-]\s*)?/i,'');}
+function displayProgramDayTitle(title,programId=activeProgramId){
+  return programId===PROGRAM_56?String(title||'').replace(/\s+[AB]\s*$/u,''):title;
+}
 function monthOffsetDate(year,month,offset){return new Date(year,month+offset,1);}
 function isFutureMonth(year,month){
   const now=new Date();
@@ -3362,18 +3365,25 @@ async function activateProgram(id){
   if(id===PROGRAM_56&&!getProgramDifficulty())setProgramDifficulty(data.program.defaultDifficulty);
   return true;
 }
-async function selectProgram(id,view){
-  if(workoutRunning||(!programLoadFailed&&id===activeProgramId)||![PROGRAM_30,PROGRAM_56].includes(id))return;
+async function switchProgram(id){
+  if(workoutRunning||![PROGRAM_30,PROGRAM_56].includes(id))return false;
+  if(id===activeProgramId&&!programLoadFailed)return true;
   try{
-    if(!await activateProgram(id))return;
+    if(!await activateProgram(id))return false;
     localStorage.setItem(ACTIVE_PROGRAM_KEY,id);
     currentDay=0;
     currentExercise=0;
     workoutContext=null;
     programLoadFailed=false;
+    return true;
   }catch(e){
     programLoadFailed=true;
+    return false;
   }
+}
+async function selectProgram(id,view){
+  if(id===activeProgramId&&!programLoadFailed)return;
+  await switchProgram(id);
   if(workoutRunning)return;
   if(view==='plan')return days();
   if(view==='onboarding'&&onboardingSession){
@@ -3385,41 +3395,57 @@ async function selectProgram(id,view){
 function programControl(view){
   return `<details class="difficultyControl"${programLoadFailed?' open':''}><summary>Program: <b>${programLabel()}</b><span aria-hidden="true">▾</span></summary><div class="difficultyMenu" aria-label="Vybrat program">${[[PROGRAM_30,30],[PROGRAM_56,56]].map(([id,length])=>`<button type="button" class="${id===activeProgramId?'selected':''}" aria-pressed="${id===activeProgramId}" data-action="select-program" data-program="${id}" data-view="${view}"><b>${length}denní program</b></button>`).join('')}${programLoadFailed?'<p role="status">56denní program se nepodařilo načíst. Zkus to znovu.</p>':''}</div></details>`;
 }
-function programCardStatus(source,programId){
-  if(isProgramComplete(source,programId))return 'Dokončeno';
-  const {complete,total}=statsData(source,programId);
-  if(complete){
-    const percent=Math.round(1000*complete/total)/10;
-    return `${percent.toLocaleString('cs-CZ')} % hotovo`;
-  }
-  if(localStorage.getItem(programKey(WORKOUT_RESUME_KEY,programId))
-    ||source.days.some((day,di)=>!day.items.length&&restDone(di,programId)))return 'Rozpracováno';
-  return 'Připraveno k zahájení';
+function planProgramSwitch(){
+  return `<div class="planProgramSwitch" role="group" aria-label="Tréninkový program">
+    ${[[PROGRAM_30,'30 dní'],[PROGRAM_56,'56 dní']].map(([id,label])=>`<button type="button" aria-pressed="${id===activeProgramId}" data-action="select-program" data-program="${id}" data-view="plan">${label}</button>`).join('')}
+  </div>${programLoadFailed?'<p class="muted" role="status">56denní program se nepodařilo načíst.</p>':''}`;
 }
-function programSelector(view){
-  const programs=[
-    [PROGRAM_30,30,'Základní program',baseData],
-    [PROGRAM_56,56,'Navazující program',activeProgramId===PROGRAM_56?data:null]
-  ];
-  return `<section class="programSelector" aria-labelledby="programSelectorTitle">
-    <h2 id="programSelectorTitle">Tréninkové programy</h2>
-    <div class="programSelectorGrid">${programs.map(([id,length,label,source])=>`
-      <button class="programSelectorCard" type="button" aria-pressed="${id===activeProgramId}" data-action="select-program" data-program="${id}" data-view="${view}">
-        <strong>${length} dní</strong><span>${label}</span>
-        <small class="programSelectorStatus">${source?programCardStatus(source,id):'…'}</small>
-      </button>`).join('')}</div>
-    ${programLoadFailed?'<p class="muted" role="status">56denní program se nepodařilo načíst.</p>':''}
-  </section>`;
+function homeProgramState(source,programId){
+  const {complete,percent}=statsData(source,programId);
+  const resume=loadWorkoutResumeState(source,programId);
+  const finished=!resume&&isProgramComplete(source,programId);
+  const started=Boolean(resume||complete||source.days.some((day,di)=>!day.items.length&&restDone(di,programId)));
+  const next=resume?.dayIndex??source.days.findIndex((_,di)=>!isProgramDayComplete(di,source,programId));
+  return {percent,resume,finished,started,next};
 }
-function showOtherProgramProgress(){
+function homeProgramCard(id,source,error=false){
+  const basic=id===PROGRAM_30;
+  const state=source?homeProgramState(source,id):null;
+  const status=state
+    ? state.finished?'Dokončeno':state.started?'Rozpracováno':'Připraveno k zahájení'
+    : error?'Program se nepodařilo načíst.':'Načítání programu…';
+  const day=state&&!state.finished?source.days[state.next]:null;
+  const focus=day?planDayTitle(displayProgramDayTitle(day.title,id)):'';
+  const series=state?.resume?` · Série ${state.resume.workoutCurrentSet}/${state.resume.workoutTotalSets}`:'';
+  const action=state?.finished?'Zobrazit dokončený plán':state?.started?'Pokračovat v tréninku':'Začít program';
+  return `<article class="homeProgramCard homeProgramCard--${basic?'basic':'followup'}" data-home-program="${id}">
+    <div class="homeProgramCardHeading"><h3>${basic?'Základní program':'Navazující program'}</h3><span>${basic?'30 dní':'56 dní'}</span></div>
+    <p class="homeProgramCardStatus"${!source?' role="status"':''}>${status}${focus?` · Den ${state.next+1}: ${esc(focus)}`:''}${series}</p>
+    ${state?`<div class="homeProgramCardProgress"><div class="progress" role="progressbar" aria-label="Podíl dokončených cviků v programu" aria-valuenow="${state.percent}"><div class="bar" style="width:${state.percent}%"></div></div><b>${state.percent} %</b></div>`:''}
+    ${state?`<button class="primary" type="button" data-action="open-home-program" data-program="${id}">${action}</button>`
+      :error?'<button type="button" data-action="reload-home-program">Zkusit znovu</button>':''}
+  </article>`;
+}
+function showFollowupProgramCard(){
   if(activeProgramId===PROGRAM_56)return;
-  const status=app.querySelector(`.programSelectorCard[data-program="${PROGRAM_56}"] .programSelectorStatus`);
-  if(!status)return;
+  const card=app.querySelector(`[data-home-program="${PROGRAM_56}"]`);
+  if(!card)return;
   loadProgram56().then(program=>{
-    if(status.isConnected)status.textContent=programCardStatus(program,PROGRAM_56);
+    if(card.isConnected)card.outerHTML=homeProgramCard(PROGRAM_56,program);
   }).catch(()=>{
-    if(status.isConnected)status.textContent='Pokrok nedostupný';
+    if(card.isConnected)card.outerHTML=homeProgramCard(PROGRAM_56,null,true);
   });
+}
+async function openHomeProgram(id){
+  if(!await switchProgram(id)){
+    if(!workoutRunning)home();
+    return;
+  }
+  const state=homeProgramState(data,activeProgramId);
+  if(state.resume)return restoreWorkoutState(state.resume);
+  if(state.finished)return days();
+  if(!data.days[state.next].items.length)return day(state.next);
+  return startTraining(state.next,true);
 }
 function intro(){
   setAppView('intro');
@@ -3500,53 +3526,23 @@ function home(){
   if(maybeStartRequiredOnboarding())return;
   setAppView('home');
   lastMode='home';setNav('home');
-  const resumeState=activeWorkoutResumeState();
-  const programComplete=!resumeState&&isProgramComplete();
-  const n=resumeState?resumeState.dayIndex:nextDayIndex(),day=data.days[n],totalN=day.items.length,ln=latestNote(),summary=statsData();
-  const isRestDay=!totalN;
-  const dayFocus=planDayTitle(day.title);
-  const resumeExercise=resumeState?data.exercises[resumeState.workoutContext?.items?.[resumeState.currentExercise]?.[0]]?.name:'';
-  const ctaAction=programComplete?'days':isRestDay?'complete-rest-day':'start-auto';
-  const ctaLabel=resumeState?'Pokračovat →':programComplete?'Zobrazit dokončený plán →':isRestDay?'✓ Dokončit den volna':'Začít trénink →';
-  const heroEyebrow=resumeState?'POKRAČUJ V TRÉNINKU':programComplete?programLabel().toUpperCase():`DEN ${n+1}`;
-  const heroTitle=programComplete?'Program dokončen':isRestDay?'Den volna':dayFocus;
-  const visibleHeroTitle=resumeState?(resumeExercise||'Aktuální cvik'):heroTitle;
-  const heroDetail=resumeState?`<span class="resumeSeriesCount">${resumeState.workoutCurrentSet}/${resumeState.workoutTotalSets} série</span>`:programComplete?'Všechny dny máš hotové.':isRestDay?'Regenerace je součást programu. Dej si volno nebo lehkou procházku.':`${estimatedWorkoutMinutes(n)} min`;
-  const actionHtml=resumeState
-    ? `<button class="primary cta" data-action="resume-workout" data-day="${n}">${ctaLabel}</button><button class="homeHeroSecondary" data-action="restart-workout" data-day="${n}">Začít znovu</button>`
-    : `<button class="primary cta" data-action="${ctaAction}"${programComplete?'':` data-day="${n}"`}>${ctaLabel}</button>`;
-  const fallbackExerciseId=resolvedDayItems(n)?.[0]?.[0]||'';
-  const heroExerciseId=resumeState?(resumeState.workoutContext?.items?.[resumeState.currentExercise]?.[0]||fallbackExerciseId):(!programComplete&&!isRestDay?fallbackExerciseId:'');
-  const heroPhotoSrc=heroExerciseId?deploymentImageUrl(v22ImageSrc(heroExerciseId)):'';
-  const heroPhoto=heroPhotoSrc?`<img class="homeHeroPhoto${resumeState?' homeHeroPhoto--resume':''}" loading="eager" fetchpriority="high" src="${esc(heroPhotoSrc)}" alt="${esc(data.exercises[heroExerciseId]?.name||visibleHeroTitle)}">`:'';
-  const homeEquipmentItems=!resumeState&&!programComplete&&!isRestDay
-    ? [...resolvedDayItems(n),...(resolvedDayStretch(n)?[resolvedDayStretch(n)]:[])]
-    : [];
-  const heroEquipment=!resumeState&&!programComplete&&!isRestDay
-    ? `<p class="homeMainEquipment">${homeEquipmentSummary(homeEquipmentItems)}</p>`
-    : '';
-  const heroCopy=resumeState
-    ? `<div class="homeResumeMeta"><p class="eyebrow">${heroEyebrow}</p><p class="homeMainDetail">${heroDetail}</p></div><h2>${esc(visibleHeroTitle)}</h2>`
-    : `<p class="eyebrow">${heroEyebrow}</p><h2>${esc(visibleHeroTitle)}</h2><p class="homeMainDetail">${heroDetail}</p>${heroEquipment}`;
+  const ln=latestNote(),summary=statsData();
   const focusCards=homeFocusCards.map(({id,label,image})=>{
     const src=deploymentImageUrl(image);
     return `<button class="homeFocusCard" type="button" data-action="special-category" data-category="${id}" aria-label="${esc(label)} – vybrat trénink"><img loading="lazy" src="${esc(src)}" alt=""><span><strong>${esc(label)}</strong></span></button>`;
   }).join('');
   const completedTrainingLabel=czechCountLabel(summary.daysComplete,'dokončený trénink','dokončené tréninky','dokončených tréninků');
   app.innerHTML=`<div class="homeDashboard">
-    ${programSelector('home')}
-    <section class="homePhotoHero${heroPhoto?' hasPhoto':' homePhotoHero--brand'}${resumeState?' homePhotoHero--resume':''}${programComplete?' homePhotoHero--complete':''}">
-      ${heroPhoto}
-      <div class="homeHeroContent">
-        ${heroCopy}
-        <div class="homeMainActions${resumeState?' homeMainActions--resume':''}">${actionHtml}</div>
-      </div>
+    <section class="homePrograms" aria-labelledby="homeProgramsTitle">
+      <h2 id="homeProgramsTitle">Tréninkové programy</h2>
+      ${homeProgramCard(PROGRAM_30,baseData)}
+      ${homeProgramCard(PROGRAM_56,activeProgramId===PROGRAM_56?data:null)}
     </section>
     <section class="homeFocusSection" aria-labelledby="homeFocusTitle"><div class="homeSectionHead"><p>Pro tebe</p><h2 id="homeFocusTitle">Vyber si trénink</h2></div><div class="homeFocusRail">${focusCards}</div></section>
     <section class="homeProgressSection" aria-labelledby="homeProgressTitle"><div class="homeSectionHead"><h2 id="homeProgressTitle">Tvůj pokrok</h2></div><button class="homeProgramProgress" type="button" data-action="stats"><span><strong>${summary.percent} % programu</strong><small>${summary.daysComplete} ${completedTrainingLabel}</small></span><b aria-hidden="true">→</b></button></section>
     ${ln?.text?`<section class="homeUserNote"><small>Poslední poznámka</small><p>${esc(ln.text)}</p></section>`:''}
   </div>`;
-  showOtherProgramProgress();
+  showFollowupProgramCard();
   scrollTop();
 }
 
@@ -3671,9 +3667,8 @@ function days(){
     {title:'4. etapa · Finále',from:21,to:30}
   ];
   const groups=stages.map(group=>({...group,days:data.days.slice(group.from,group.to).map((d,index)=>({d,di:group.from+index}))}));
-  app.innerHTML=`${difficultyMigrationNotice()}${programSelector('plan')}<section class="card planIntro"><div class="planDifficultyHead"><h2>Plán na ${data.days.length} dní</h2>${difficultyControl('plan')}</div><p class="muted">${programComplete?'Program je dokončený. Výsledky v historii, kalendáři a měřeních zůstávají uložené.':'Vyber den nebo pokračuj tam, kde máš rozcvičeno. Hotové dny se propisují do pokroku i kalendáře.'}</p><button class="primary cta" data-action="${nextAction}"${programComplete?'':` data-day="${nextIndex}"`}>${nextLabel}</button></section>
-  ${groups.map(group=>{const active=group.days.filter(({d})=>d.items.length);return `<section class="card weekBlock"><div class="topLine stageHead"><h2>${group.title}</h2><span class="pill">${active.filter(({di})=>pct(di)===100).length}/${active.length} hotovo</span></div><div class="dayGrid">${group.days.map(({d,di})=>{const total=d.items.length,display=planDisplayProgress(di),pc=pct(di),rest=!total,status=rest?'Regenerace':pc===100?`Splněno ${display.total} z ${display.total}`:display.done>0?`Splněno ${display.done} z ${display.total}`:'';return `<article class="dayCard ${pc===100&&total?'complete':''} ${rest?'restDay':''}" data-action="day" data-day="${di}"><div class="dayNum">${di+1}</div><div class="dayInfo"><h3>${planDayTitle(d.title)}</h3>${status?`<p>${status}</p>`:''}<div class="progress"><div class="bar" style="width:${rest?100:display.percent}%"></div></div></div><div class="dayState">${rest?'☁':pc===100?'✓':'›'}</div></article>`;}).join('')}</div></section>`;}).join('')}`;
-  showOtherProgramProgress();
+  app.innerHTML=`${difficultyMigrationNotice()}<section class="card planIntro">${planProgramSwitch()}<div class="planDifficultyHead"><h2>Plán na ${data.days.length} dní</h2>${difficultyControl('plan')}</div><p class="muted">${programComplete?'Program je dokončený. Výsledky v historii, kalendáři a měřeních zůstávají uložené.':'Vyber den nebo pokračuj tam, kde máš rozcvičeno. Hotové dny se propisují do pokroku i kalendáře.'}</p><button class="primary cta" data-action="${nextAction}"${programComplete?'':` data-day="${nextIndex}"`}>${nextLabel}</button></section>
+  ${groups.map(group=>{const active=group.days.filter(({d})=>d.items.length);return `<section class="card weekBlock"><div class="topLine stageHead"><h2>${group.title}</h2><span class="pill">${active.filter(({di})=>pct(di)===100).length}/${active.length} hotovo</span></div><div class="dayGrid">${group.days.map(({d,di})=>{const total=d.items.length,display=planDisplayProgress(di),pc=pct(di),rest=!total,status=rest?'Regenerace':pc===100?`Splněno ${display.total} z ${display.total}`:display.done>0?`Splněno ${display.done} z ${display.total}`:'';return `<article class="dayCard ${pc===100&&total?'complete':''} ${rest?'restDay':''}" data-action="day" data-day="${di}"><div class="dayNum">${di+1}</div><div class="dayInfo"><h3>${esc(planDayTitle(displayProgramDayTitle(d.title)))}</h3>${status?`<p>${status}</p>`:''}<div class="progress"><div class="bar" style="width:${rest?100:display.percent}%"></div></div></div><div class="dayState">${rest?'☁':pc===100?'✓':'›'}</div></article>`;}).join('')}</div></section>`;}).join('')}`;
   scrollTop();
 }
 
@@ -3691,11 +3686,6 @@ function dayEquipment(items){
     (exercise?.equipment||[]).forEach(item=>gear.add(equipmentLabels[item]||item));
   });
   return [...gear];
-}
-function homeEquipmentSummary(items){
-  const gear=dayEquipment(items);
-  if(!gear.length)return 'Bez pomůcek';
-  return `Pomůcky: ${gear.map(item=>esc(item.charAt(0).toLocaleLowerCase('cs-CZ')+item.slice(1))).join(' · ')}`;
 }
 function dayEquipmentSection(items){
   const gear=dayEquipment(items);
@@ -3753,7 +3743,7 @@ function day(di,opts={}){
   const specialOptions={specialCategory:opts.specialCategory,specialVariant:opts.specialVariant};
   app.innerHTML=`${difficultyMigrationNotice()}<section class="dashboardHero dayHero${special?' specialDayHero':''}">
     <div class="topLine dayHeroNavRow">${specialBack}${special?'':`<span class="pill dayHeroStatusBadge">${countDone(di)}/${day.items.length||0} hotovo</span>`}</div>
-    <h2>${esc(day.title)}</h2>${day.note?`<p class="muted">${esc(day.note)}</p>`:''}
+    <h2>${esc(special?day.title:displayProgramDayTitle(day.title))}</h2>${day.note?`<p class="muted">${esc(day.note)}</p>`:''}
     ${dayCompactInfo(di,equipmentItems,special?{duration:specialDuration}:{} )}
     <div class="progress"><div class="bar" style="width:${special?specialProgress:pct(di)}%"></div></div>
     ${day.items.length?trainingActions:`<p class="muted">Dnes volno.</p><button class="primary cta" data-action="complete-rest-day" data-day="${di}">${restDone(di)?'Den volna dokončen':'✓ Dokončit den volna'}</button>`}
@@ -3812,7 +3802,9 @@ function normalizeWorkoutResumeState(state,source=data){
   if(!state||typeof state!=='object')return null;
   const dayIndex=Number(state.dayIndex);
   if(!Number.isInteger(dayIndex)||dayIndex<0||dayIndex>=source.days.length)return null;
-  const defaultDifficulty=source===baseData?specialDifficultyPreference():effectiveProgramDifficulty();
+  const programId=source===baseData?PROGRAM_30:PROGRAM_56;
+  const preference=localStorage.getItem(programKey(PROGRAM_DIFFICULTY_KEY,programId));
+  const defaultDifficulty=source.program.difficulties[preference]?preference:source.program.defaultDifficulty;
   const context=state.workoutContext&&typeof state.workoutContext==='object'?state.workoutContext:createWorkoutContext(dayIndex,source,defaultDifficulty);
   const difficulty=source.program.difficulties[context.difficulty]?context.difficulty:defaultDifficulty;
   const items=context.items||resolvedDayItems(dayIndex,difficulty,source);
@@ -3854,8 +3846,8 @@ function normalizeWorkoutResumeState(state,source=data){
     savedAt:cleanText(state.savedAt,40)||new Date().toISOString()
   };
 }
-function loadWorkoutResumeState(){
-  try{return normalizeWorkoutResumeState(JSON.parse(localStorage.getItem(programKey(WORKOUT_RESUME_KEY))||'null'))}
+function loadWorkoutResumeState(source=data,programId=activeProgramId){
+  try{return normalizeWorkoutResumeState(JSON.parse(localStorage.getItem(programKey(WORKOUT_RESUME_KEY,programId))||'null'),source)}
   catch(e){return null}
 }
 function activeWorkoutResumeState(){
@@ -4468,7 +4460,7 @@ function doneNext(mark=true){
       </div>
     </div>
     <div class="finishContent">
-      <p class="finishDayMeta">${specialContext?`Spešl trénink \u2022 ${esc(dayTitle)}`:`Den ${currentDay+1} \u2022 ${esc(dayTitle)}`}</p>
+      <p class="finishDayMeta">${specialContext?`Spešl trénink \u2022 ${esc(dayTitle)}`:`Den ${currentDay+1} \u2022 ${esc(displayProgramDayTitle(dayTitle))}`}</p>
       <div class="finishSummary" aria-label="Souhrn tr\u00e9ninku">
         <div><b>${completedCount}</b><span>${czechCountLabel(completedCount,'cvik','cviky','cvik\u016f')}</span></div>
         <div><b>${workoutTotalSets}</b><span>${czechCountLabel(workoutTotalSets,'s\u00e9rie','s\u00e9rie','s\u00e9ri\u00ed')}</span></div>
@@ -4666,7 +4658,8 @@ function calendarWorkoutRecordHtml(record,index,total){
   const dayNumber=Number.isInteger(storedDayNumber)&&storedDayNumber>0
     ? storedDayNumber
     : Number.isInteger(legacyDay)&&legacyDay>=0?legacyDay+1:null;
-  const dayTitle=typeof record?.programDayTitle==='string'?record.programDayTitle.trim():'';
+  const dayTitle=typeof record?.programDayTitle==='string'
+    ?displayProgramDayTitle(record.programDayTitle.trim(),record.programId||PROGRAM_30):'';
   const dayLabel=(record.programId===PROGRAM_56?'56denní program · ':'')+(dayNumber?`Den ${dayNumber}${dayTitle?` · ${esc(dayTitle)}`:''}`:(dayTitle?esc(dayTitle):''));
   const elapsedMinutes=Number(record?.elapsedMinutes);
   const timeHtml=Number.isFinite(elapsedMinutes)&&elapsedMinutes>0
@@ -4918,6 +4911,8 @@ app.addEventListener('click',e=>{
   if(a==='onboarding-complete-plan')return completeOnboarding('plan');
   if(a==='days')return days();
   if(a==='select-program')return selectProgram(t.dataset.program,t.dataset.view);
+  if(a==='open-home-program')return openHomeProgram(t.dataset.program);
+  if(a==='reload-home-program')return showFollowupProgramCard();
   if(a==='stats')return showStats();
   if(a==='calendar')return calendar();
   if(a==='progress')return progressTracker();
