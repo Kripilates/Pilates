@@ -45,10 +45,10 @@ const PROGRAM_30='program30';
 const PROGRAM_56='program56-v3';
 const ACTIVE_PROGRAM_KEY='moovka-active-program';
 let activeProgramId=PROGRAM_30,program56Request,programLoadFailed=false;
-const programKey=key=>activeProgramId===PROGRAM_56?`${PROGRAM_56}:${key}`:key;
+const programKey=(key,programId=activeProgramId)=>programId===PROGRAM_56?`${PROGRAM_56}:${key}`:key;
 const programLabel=()=>`${data.days.length}denní program`;
 const SPECIAL_VARIANT_ORDER=Object.freeze(['A','B','C']);
-const restKey=d=>programKey(`pb40-rest-d${d}`);
+const restKey=(d,programId)=>programKey(`pb40-rest-d${d}`,programId);
 const autoLogMetaKey=d=>`pb40-log-auto-${d}`;
 const manualLogMetaKey=d=>`pb40-log-manual-${d}`;
 const WORKOUT_PREP_SECONDS=10;
@@ -556,8 +556,8 @@ function recordExerciseTiming(){
     }
   }catch(e){console.warn('Čas cviku se nepodařilo uložit.',e);}
 }
-const key=(d,i)=>programKey(`pb40-d${d}-e${i}`);
-const done=(d,i)=>localStorage.getItem(key(d,i))==='1';
+const key=(d,i,programId)=>programKey(`pb40-d${d}-e${i}`,programId);
+const done=(d,i,programId)=>localStorage.getItem(key(d,i,programId))==='1';
 const setDone=(d,i)=>{localStorage.setItem(key(d,i),'1');};
 const favKey=k=>`pb40-fav-${k}`;
 const isFav=k=>localStorage.getItem(favKey(k))==='1';
@@ -815,10 +815,10 @@ function setNav(a){
     const el=$(`nav-${n}`); if(el) el.classList.toggle('active',n===a);
   });
 }
-function pct(di){
-  const items=data.days[di].items;
-  if(!items.length)return restDone(di)?100:0;
-  let n=0;items.forEach((_,i)=>{if(done(di,i))n++});
+function pct(di,source=data,programId=activeProgramId){
+  const items=source.days[di].items;
+  if(!items.length)return restDone(di,programId)?100:0;
+  let n=0;items.forEach((_,i)=>{if(done(di,i,programId))n++});
   return Math.round(n/items.length*100);
 }
 function countDone(di){let n=0;data.days[di].items.forEach((_,i)=>{if(done(di,i))n++});return n}
@@ -842,16 +842,16 @@ function planDisplayProgress(di){
   const doneCount=resume.workoutFinalStretch?total:(currentSet-1)*workoutItemCount+currentItem;
   return {done:doneCount,total,percent:Math.round(doneCount/total*100)};
 }
-function restDone(di){return localStorage.getItem(restKey(di))==='1';}
+function restDone(di,programId){return localStorage.getItem(restKey(di,programId))==='1';}
 function setRestDone(di){localStorage.setItem(restKey(di),'1');}
-function hasLaterProgramProgress(di){
-  return data.days.some((day,index)=>index>di&&(day.items.length?day.items.some((_,i)=>done(index,i)):restDone(index)));
+function hasLaterProgramProgress(di,source,programId){
+  return source.days.some((day,index)=>index>di&&(day.items.length?day.items.some((_,i)=>done(index,i,programId)):restDone(index,programId)));
 }
-function isProgramDayComplete(di){
-  const day=data.days[di];
+function isProgramDayComplete(di,source=data,programId=activeProgramId){
+  const day=source.days[di];
   if(!day)return false;
-  if(!day.items.length)return restDone(di)||hasLaterProgramProgress(di);
-  return pct(di)===100;
+  if(!day.items.length)return restDone(di,programId)||hasLaterProgramProgress(di,source,programId);
+  return pct(di,source,programId)===100;
 }
 function resetDayProgress(di){
   (data.days[di]?.items||[]).forEach((_,i)=>localStorage.removeItem(key(di,i)));
@@ -867,16 +867,16 @@ function completeWorkoutDayProgress(di=currentDay,completion={}){
   markProgramDayComplete(di,completion);
   clearWorkoutResumeState();
 }
-function statsData(){
+function statsData(source=data,programId=activeProgramId){
   let total=0,complete=0,daysComplete=0;
-  data.days.forEach((d,di)=>{
-    if(d.items.length&&pct(di)===100)daysComplete++;
-    d.items.forEach((_,i)=>{total++;if(done(di,i))complete++});
+  source.days.forEach((d,di)=>{
+    if(d.items.length&&pct(di,source,programId)===100)daysComplete++;
+    d.items.forEach((_,i)=>{total++;if(done(di,i,programId))complete++});
   });
   return{total,complete,daysComplete,percent:total?Math.round(complete/total*100):0};
 }
-function isProgramComplete(){
-  return data.days.length>0&&data.days.every((_,di)=>isProgramDayComplete(di));
+function isProgramComplete(source=data,programId=activeProgramId){
+  return source.days.length>0&&source.days.every((_,di)=>isProgramDayComplete(di,source,programId));
 }
 function resetProgramCycleProgress(){
   const progressKeys=[];
@@ -3385,6 +3385,42 @@ async function selectProgram(id,view){
 function programControl(view){
   return `<details class="difficultyControl"${programLoadFailed?' open':''}><summary>Program: <b>${programLabel()}</b><span aria-hidden="true">▾</span></summary><div class="difficultyMenu" aria-label="Vybrat program">${[[PROGRAM_30,30],[PROGRAM_56,56]].map(([id,length])=>`<button type="button" class="${id===activeProgramId?'selected':''}" aria-pressed="${id===activeProgramId}" data-action="select-program" data-program="${id}" data-view="${view}"><b>${length}denní program</b></button>`).join('')}${programLoadFailed?'<p role="status">56denní program se nepodařilo načíst. Zkus to znovu.</p>':''}</div></details>`;
 }
+function programCardStatus(source,programId){
+  if(isProgramComplete(source,programId))return 'Dokončeno';
+  const {complete,total}=statsData(source,programId);
+  if(complete){
+    const percent=Math.round(1000*complete/total)/10;
+    return `${percent.toLocaleString('cs-CZ')} % hotovo`;
+  }
+  if(localStorage.getItem(programKey(WORKOUT_RESUME_KEY,programId))
+    ||source.days.some((day,di)=>!day.items.length&&restDone(di,programId)))return 'Rozpracováno';
+  return 'Připraveno k zahájení';
+}
+function programSelector(view){
+  const programs=[
+    [PROGRAM_30,30,'Základní program',baseData],
+    [PROGRAM_56,56,'Navazující program',activeProgramId===PROGRAM_56?data:null]
+  ];
+  return `<section class="programSelector" aria-labelledby="programSelectorTitle">
+    <h2 id="programSelectorTitle">Tréninkové programy</h2>
+    <div class="programSelectorGrid">${programs.map(([id,length,label,source])=>`
+      <button class="programSelectorCard" type="button" aria-pressed="${id===activeProgramId}" data-action="select-program" data-program="${id}" data-view="${view}">
+        <strong>${length} dní</strong><span>${label}</span>
+        <small class="programSelectorStatus">${source?programCardStatus(source,id):'…'}</small>
+      </button>`).join('')}</div>
+    ${programLoadFailed?'<p class="muted" role="status">56denní program se nepodařilo načíst.</p>':''}
+  </section>`;
+}
+function showOtherProgramProgress(){
+  if(activeProgramId===PROGRAM_56)return;
+  const status=app.querySelector(`.programSelectorCard[data-program="${PROGRAM_56}"] .programSelectorStatus`);
+  if(!status)return;
+  loadProgram56().then(program=>{
+    if(status.isConnected)status.textContent=programCardStatus(program,PROGRAM_56);
+  }).catch(()=>{
+    if(status.isConnected)status.textContent='Pokrok nedostupný';
+  });
+}
 function intro(){
   setAppView('intro');
   lastMode='intro';setNav('library');
@@ -3498,6 +3534,7 @@ function home(){
   }).join('');
   const completedTrainingLabel=czechCountLabel(summary.daysComplete,'dokončený trénink','dokončené tréninky','dokončených tréninků');
   app.innerHTML=`<div class="homeDashboard">
+    ${programSelector('home')}
     <section class="homePhotoHero${heroPhoto?' hasPhoto':' homePhotoHero--brand'}${resumeState?' homePhotoHero--resume':''}${programComplete?' homePhotoHero--complete':''}">
       ${heroPhoto}
       <div class="homeHeroContent">
@@ -3506,9 +3543,10 @@ function home(){
       </div>
     </section>
     <section class="homeFocusSection" aria-labelledby="homeFocusTitle"><div class="homeSectionHead"><p>Pro tebe</p><h2 id="homeFocusTitle">Vyber si trénink</h2></div><div class="homeFocusRail">${focusCards}</div></section>
-    <section class="homeProgressSection" aria-labelledby="homeProgressTitle"><div class="homeSectionHead"><h2 id="homeProgressTitle">Tvůj pokrok</h2>${programControl('home')}</div><button class="homeProgramProgress" type="button" data-action="stats"><span><strong>${summary.percent} % programu</strong><small>${summary.daysComplete} ${completedTrainingLabel}</small></span><b aria-hidden="true">→</b></button></section>
+    <section class="homeProgressSection" aria-labelledby="homeProgressTitle"><div class="homeSectionHead"><h2 id="homeProgressTitle">Tvůj pokrok</h2></div><button class="homeProgramProgress" type="button" data-action="stats"><span><strong>${summary.percent} % programu</strong><small>${summary.daysComplete} ${completedTrainingLabel}</small></span><b aria-hidden="true">→</b></button></section>
     ${ln?.text?`<section class="homeUserNote"><small>Poslední poznámka</small><p>${esc(ln.text)}</p></section>`:''}
   </div>`;
+  showOtherProgramProgress();
   scrollTop();
 }
 
@@ -3633,8 +3671,9 @@ function days(){
     {title:'4. etapa · Finále',from:21,to:30}
   ];
   const groups=stages.map(group=>({...group,days:data.days.slice(group.from,group.to).map((d,index)=>({d,di:group.from+index}))}));
-  app.innerHTML=`${difficultyMigrationNotice()}<section class="card planIntro"><div class="planDifficultyHead"><h2>Plán na ${data.days.length} dní</h2>${difficultyControl('plan')}</div>${programControl('plan')}<p class="muted">${programComplete?'Program je dokončený. Výsledky v historii, kalendáři a měřeních zůstávají uložené.':'Vyber den nebo pokračuj tam, kde máš rozcvičeno. Hotové dny se propisují do pokroku i kalendáře.'}</p><button class="primary cta" data-action="${nextAction}"${programComplete?'':` data-day="${nextIndex}"`}>${nextLabel}</button></section>
+  app.innerHTML=`${difficultyMigrationNotice()}${programSelector('plan')}<section class="card planIntro"><div class="planDifficultyHead"><h2>Plán na ${data.days.length} dní</h2>${difficultyControl('plan')}</div><p class="muted">${programComplete?'Program je dokončený. Výsledky v historii, kalendáři a měřeních zůstávají uložené.':'Vyber den nebo pokračuj tam, kde máš rozcvičeno. Hotové dny se propisují do pokroku i kalendáře.'}</p><button class="primary cta" data-action="${nextAction}"${programComplete?'':` data-day="${nextIndex}"`}>${nextLabel}</button></section>
   ${groups.map(group=>{const active=group.days.filter(({d})=>d.items.length);return `<section class="card weekBlock"><div class="topLine stageHead"><h2>${group.title}</h2><span class="pill">${active.filter(({di})=>pct(di)===100).length}/${active.length} hotovo</span></div><div class="dayGrid">${group.days.map(({d,di})=>{const total=d.items.length,display=planDisplayProgress(di),pc=pct(di),rest=!total,status=rest?'Regenerace':pc===100?`Splněno ${display.total} z ${display.total}`:display.done>0?`Splněno ${display.done} z ${display.total}`:'';return `<article class="dayCard ${pc===100&&total?'complete':''} ${rest?'restDay':''}" data-action="day" data-day="${di}"><div class="dayNum">${di+1}</div><div class="dayInfo"><h3>${planDayTitle(d.title)}</h3>${status?`<p>${status}</p>`:''}<div class="progress"><div class="bar" style="width:${rest?100:display.percent}%"></div></div></div><div class="dayState">${rest?'☁':pc===100?'✓':'›'}</div></article>`;}).join('')}</div></section>`;}).join('')}`;
+  showOtherProgramProgress();
   scrollTop();
 }
 
